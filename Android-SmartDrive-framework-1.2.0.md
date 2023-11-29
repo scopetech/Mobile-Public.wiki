@@ -141,7 +141,7 @@ BLEManager.retrieveInstance(context).startForegroundBluetoothService()
 
 ```kotlin
 SCPSmartDriveManager.getInstance(context).tripRecordingOnlyWhenBeaconInRange = false
-PrefUtil.setString(SharedConstants.PREFERENCES_CONFIG_TYPE, ConfigType.BLE.name)
+PrefUtil.setString(SharedConstants.PREFERENCES_CONFIG_TYPE, ConfigType.SMART.name)
 ```
 
 ####		2.1.3. Auto Sending
