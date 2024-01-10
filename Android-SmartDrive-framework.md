@@ -8,7 +8,7 @@ While the target audience is coders/developers, it brings better understanding f
 * with MHub837s (BLE device from ScopeTechnology).
 * without any BLE device (called "Smart" solution).
 
-[https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes](Version Release Notes)
+[Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)
 
 ## 1. Installation Guide
 
