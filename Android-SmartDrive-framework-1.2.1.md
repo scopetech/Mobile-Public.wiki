@@ -265,6 +265,19 @@ SmartDriveUtils.setBooleanPreference(
 )
 ```
 
+> [!TIP]
+> If you want to detect events based on minimum speed, make sure you are using library version v1.2.1+
+
+```kotlin
+SmartDriveUtils.setFloatPreference(
+    context,
+    MHubConstants.DISTRACTION_DETECTION_MINIMUM_SPEED_PREF,
+    5.0f // If user speed is below 5km/h -> ignore events
+)
+```
+
+
+
 
 ## 3. Trip Recording
 ###	3.1. Start SmartDrive
