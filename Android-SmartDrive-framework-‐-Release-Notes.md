@@ -14,3 +14,5 @@ Introducing new configuration for [Distracted Driving](https://github.com/scopet
 - "minimumSpeed" value is now taken into account when event validation happens. If you set minimum speed as `5.0f` value, which means that minimum speed is `5km/h`, any event that is detected with lower speed will be ignored.
 
 ## **v1.2.0** - 07 Dec, 2023
+
+- Major code refactoring
