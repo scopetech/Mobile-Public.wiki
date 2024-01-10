@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.2.0 (21 Nov, 2023)
+# SmartDrive SDK Documentation - v1.2.1 (10 Jan, 2024)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -91,7 +91,7 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.1.0' 
+implementation 'com.scopetechnology:smartdrive:1.2.1' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.1.9' 
