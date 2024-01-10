@@ -94,10 +94,10 @@ repositories {
 implementation 'com.scopetechnology:smartdrive:1.2.1' 
 
 // the following line is needed to send trips to server 
-implementation 'com.scopetechnology:portal-api-base:1.1.9' 
+implementation 'com.scopetechnology:portal-api-base:1.2.0' 
 
 // the following line is needed to access some helper classes. 
-implementation 'com.scopetechnology:shared-classes:1.0.29' 
+implementation 'com.scopetechnology:shared-classes:1.1.0' 
 ```
 
 > [!IMPORTANT]
