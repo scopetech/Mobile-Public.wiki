@@ -9,6 +9,6 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 > [!IMPORTANT]
 > **LATEST VERSION**
 
-Introducing new configuration for [Distracted Driving](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework#220-distracted-driving).
+Introducing new configuration for [Distracted Driving](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework#216-distracted-driving).
 
 - "minimumSpeed" value is now taken into account when event validation happens. If you set minimum speed as `5` value, which means that minimum speed is `5km/h`, any event that is detected with lower speed will be ignored.
