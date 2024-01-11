@@ -136,6 +136,12 @@ SCPSmartDriveManager.sharedInstance().setDistractedDriverDetectionEnabled(true)
 SCPSmartDriveManager.sharedInstance().getDistractedDriverManager()?.setPhoneUseDetectionEnabled(true)
 SCPSmartDriveManager.sharedInstance().getDistractedDriverManager()?.setPhoneCallDetectionEnabled(true)
 ```
+> [!TIP]
+> If you want to detect events based on minimum speed, make sure you are using library version v1.0.21+
+
+```swift
+SCPSmartDriveManager.sharedInstance().getDistractedDriverManager()?.setMinimumSpeedToDetectDistraction(5) // If user speed is below 5km/h -> ignore events
+```
 
 
 ## 3. Trip Recording
