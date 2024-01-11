@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.0.19 (21 Nov, 2023)
+# SmartDrive SDK Documentation - v1.0.21 (11 Jan, 2024)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
