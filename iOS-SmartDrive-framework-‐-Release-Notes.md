@@ -4,10 +4,14 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.0.21** - 11 Jan, 2024
+## **v1.0.22** - 16 Jan, 2024
 
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+- Bug fix related to missing Distracted Driving events
+
+## **v1.0.21** - 11 Jan, 2024
 
 Introducing new configuration for [Distracted Driving](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework#216-distracted-driving).
 
