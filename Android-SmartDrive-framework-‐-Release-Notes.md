@@ -4,10 +4,16 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.2.1** - 10 Jan, 2024
+## **v1.3.2** - 30 Jan, 2024
 
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+Bugfix version for v1.2.1 for distracted driving. 
+
+- Previous version had a bug where even defined "minimumSpeed" was not taken into account in reality. This version makes sure speed validation is done correctly. Developers need to update version number and that is it - no other changes in code are needed.
+
+## **v1.2.1** - 10 Jan, 2024
 
 Introducing new configuration for [Distracted Driving](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework#220-distracted-driving).
 
