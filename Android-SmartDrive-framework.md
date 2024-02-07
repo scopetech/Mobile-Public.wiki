@@ -217,28 +217,28 @@ Real time trip sending configuration by default is disabled. It is used to displ
 
 ```kotlin
 private fun setupRealtimeTripSending(context: Context) {
-        try {
-            val mProfilerConfiguration = MProfilerConfiguration(
-                "", // serviceURL
-                "", // serviceProvider
-                "", // apiKey
-                "", // wpiURL
-                "", // wpiUser
-                "", // wpiPassword
-                "" // templateID
-            )
-
-            SCPSmartDriveManager.getInstance(context).setupProfilerConfiguration(mProfilerConfiguration)
-        } catch (exception: IllegalArgumentException) {
-            Timber.e(exception.localizedMessage)
-        }
-
-        SmartDriveUtils.setBooleanPreference(
-            context,
-            MHubConstants.PREF_REAL_TIME_TRIP_DATA_SENDING_ENABLED,
-            true
+    try {
+        val mProfilerConfiguration = MProfilerConfiguration(
+            "", // serviceURL
+            "", // serviceProvider
+            "", // apiKey
+            "", // wpiURL
+            "", // wpiUser
+            "", // wpiPassword
+            "" // templateID
         )
+
+        SCPSmartDriveManager.getInstance(context).setupProfilerConfiguration(mProfilerConfiguration)
+    } catch (exception: IllegalArgumentException) {
+        Timber.e(exception.localizedMessage)
     }
+
+    SmartDriveUtils.setBooleanPreference(
+        context,
+        MHubConstants.PREF_REAL_TIME_TRIP_DATA_SENDING_ENABLED,
+        true
+    )
+}
 ```
 
 > [!NOTE]
