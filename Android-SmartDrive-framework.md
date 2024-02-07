@@ -216,13 +216,33 @@ with (SCPSmartDriveManager.getInstance(context)) {
 Real time trip sending configuration by default is disabled. It is used to display trip that are still in progress in real time (unfinished trips). 
 
 ```kotlin
-val realTimeTripDataSendingEnabled = true
-SmartDriveUtils.setBooleanPreference(
-     context,
-     MHubConstants.PREF_REAL_TIME_TRIP_DATA_SENDING_ENABLED,
-     realTimeTripDataSendingEnabled
-)
+private fun setupRealtimeTripSending(context: Context) {
+        try {
+            val mProfilerConfiguration = MProfilerConfiguration(
+                "", // serviceURL
+                "", // serviceProvider
+                "", // apiKey
+                "", // wpiURL
+                "", // wpiUser
+                "", // wpiPassword
+                "" // templateID
+            )
+
+            SCPSmartDriveManager.getInstance(context).setupProfilerConfiguration(mProfilerConfiguration)
+        } catch (exception: IllegalArgumentException) {
+            Timber.e(exception.localizedMessage)
+        }
+
+        SmartDriveUtils.setBooleanPreference(
+            context,
+            MHubConstants.PREF_REAL_TIME_TRIP_DATA_SENDING_ENABLED,
+            true
+        )
+    }
 ```
+
+> [!NOTE]
+> To get MProfiler Configuration values, kindly ask Scope support.
 
 ####		2.1.9. Accident Detection 
 When enabled, framework will be able to detect if driver has encountered serious accident. SDK will display a fragment view with a timer to the user. If user is not able to take action while timer runs out, we will call configured emergency phone number.
