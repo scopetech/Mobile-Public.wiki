@@ -172,9 +172,25 @@ Configuration:
 ```swift
 // Provide MProfiler credentials first: service url, api key, service provider. 
 let params = ["SCP_MP_SERVICE_URL" : "<YOUR_SERVICE_URL_HERE>" + "messages",
-                      "SCP_MP_API_KEY" : "<YOUR_API_KEY_HERE>",
-                      "SCP_MP_SERVICE_PROVIDER" : "<YOUR_SERVICE_PROVIDER_HERE>"]
+              "SCP_MP_API_KEY" : "<YOUR_API_KEY_HERE>",
+              "SCP_MP_SERVICE_PROVIDER" : "<YOUR_SERVICE_PROVIDER_HERE>"]
 
-        SCPSmartDriveManager.sharedInstance()?.configureEnvironment(params)
+SCPSmartDriveManager.sharedInstance()?.configureEnvironment(params)
 
+// Observe for a new event and send events when start, end or periodic location updates event has been received
+...
+NotificationCenter.default.addObserver(self, selector: #selector(didReceiveNewEvent(_:)), name: NSNotification.Name.newEventRegistration, object: nil)
+...
+@objc private func didReceiveNewEvent(_ notification: NSNotification) {
+   guard let event = notification.userInfo?["event"] as? SCPEvent else {
+      return
+   }
+   if event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripStart.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripEnd.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.periodicLocationUpdate.rawValue)) {
+      sendEvents()
+   }
+}
+...
+private func sendEvents() {
+// See implementation in SmartDriveDemo app starting from v1.1.3
+}
 ```
