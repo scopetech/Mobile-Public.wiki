@@ -4,10 +4,14 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.3.2** - 30 Jan, 2024
 
+## **v1.3.5** - 30 Jan, 2024
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+Introducing new feature [Realtime trip events sending](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework#218-real-time-trip-sending).
+
+## **v1.3.2** - 30 Jan, 2024
 
 Bugfix version for v1.2.1 for distracted driving. 
 
