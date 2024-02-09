@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.0.21 (11 Jan, 2024)
+# SmartDrive SDK Documentation - v1.1.0 (09 Feb, 2024)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -164,4 +164,17 @@ SCPSmartDriveManager.sharedInstance().startSignificantLocationUpdates(false)
 
 // If SmartDrive is intended to work **with no BLE devices** using smart solution
 SCPSmartDriveManager.sharedInstance().setTripAutostartEnabled(false)
+```
+
+###	3.3. Realtime trip events sending
+When configured lets send events during the trip. Trip start, end and periodic location updates trigger all the unsent events sending.
+Configuration:
+```swift
+// Provide MProfiler credentials first: service url, api key, service provider. 
+let params = ["SCP_MP_SERVICE_URL" : "<YOUR_SERVICE_URL_HERE>" + "messages",
+                      "SCP_MP_API_KEY" : "<YOUR_API_KEY_HERE>",
+                      "SCP_MP_SERVICE_PROVIDER" : "<YOUR_SERVICE_PROVIDER_HERE>"]
+
+        SCPSmartDriveManager.sharedInstance()?.configureEnvironment(params)
+
 ```
