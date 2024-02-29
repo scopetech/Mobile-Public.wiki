@@ -5,7 +5,7 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 ## Versions
 
 
-## **v1.3.5** - 7 Feb, 2024
+## **v1.3.6** - 25 Feb, 2024
 > [!IMPORTANT]
 > **LATEST VERSION**
 
