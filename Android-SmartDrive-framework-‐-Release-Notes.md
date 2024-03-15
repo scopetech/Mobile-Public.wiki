@@ -4,10 +4,16 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-
-## **v1.3.6** - 25 Feb, 2024
+## **v1.3.7** - 15 Mar, 2024
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+- Improving trip sending flow when using "Portal" approach.
+- Unfinished trips marked with correct state in case of no network.
+- Clearing resources correctly and avoiding incorrect states in manager that is responsible for trip sending.
+- Predictable approach using coroutines for async work
+
+## **v1.3.6** - 25 Feb, 2024
 
 Introducing new feature [Realtime trip events sending](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework#218-real-time-trip-sending).
 
