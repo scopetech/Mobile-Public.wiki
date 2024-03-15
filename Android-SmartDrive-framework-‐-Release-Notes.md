@@ -8,6 +8,8 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 > [!IMPORTANT]
 > **LATEST VERSION**
 
+This version focuses on trip sending algorithm improvements.
+
 - Improving trip sending flow when using "Portal" approach.
 - Unfinished trips marked with correct state in case of no network.
 - Clearing resources correctly and avoiding incorrect states in manager that is responsible for trip sending.
