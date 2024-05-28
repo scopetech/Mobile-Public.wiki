@@ -13,4 +13,40 @@ Using
 ```swift
 SDApiManager.getTripsFor(timeInterval: CCTimeInterval, ignoreCache: Bool, complete: SDCompleteBlock)
 ```
-events already filtered out.
+events are already filtered out.
+
+### 1.2. MZone Events API
+Using 
+```swift
+SDApiManager.getMZoneEvents(for: CCTimeInterval, complete: SDCompleteBlock)
+```
+filtering is handled by the app using the following functions:
+```swift
+    func getEvents() {
+        let timeIntervalForTrip = // some CCTimeInterval
+        SDApiManager.getMZoneEvents(for: timeIntervalForTrip) { [weak self] response in
+            guard let eventsData = response.parsedObject as? MZoneDetailedTripResponse, let allEvents = eventsData.tripDetails as? [MZoneDetailedTrip] else {
+                return
+            }
+
+            let filteredEvents = self?.filterEventsByThreshold(allEvents)
+        }
+    }
+    
+    func filterEventsByThreshold(_ events: [MZoneDetailedTrip]) -> [MZoneDetailedTrip] {
+        return events.filter { event in
+            guard let eventType = TripEventType(rawValue: event.eventType) else {
+                return true
+            }
+            if eventType == .acceleration {
+                return event.gForce() >= SDApiManager.getAccelerationThreshold()
+            } else if eventType == .braking {
+                return event.gForce() >= SDApiManager.getBrakingThreshold()
+            } else if eventType == .cornering {
+                return event.gForce() >= SDApiManager.getCorneringThreshold()
+            }
+            
+            return true
+        }
+    }
+```
