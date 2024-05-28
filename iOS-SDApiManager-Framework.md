@@ -11,6 +11,6 @@ It's possible to filter the following events: acceleration, breaking and corneri
 ### 1.1. Trips API
 Using 
 ```swift
-SDApiManager.getTripsFor(<#T##timeInterval: CCTimeInterval##CCTimeInterval#>, ignoreCache: <#T##Bool#>, complete: <#T##SDCompleteBlock##SDCompleteBlock##(CCAPIResponse) -> Void#>)
+SDApiManager.getTripsFor(timeInterval: CCTimeInterval, ignoreCache: Bool, complete: SDCompleteBlock)
 ```
 events already filtered out.
