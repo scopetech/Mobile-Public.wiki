@@ -15,7 +15,21 @@ BasePortalApi.getTrips(from: DateTime, to: DateTime, withEvents: Bool)
 ```
 events are already filtered out.
 
-### 1.2. MZone Events API
+### 1.2. Get acceleration thresholds from Portal
+To use the same thresholds as ConnectedCar portal does first you need to request it and cache.
+Using 
+```kotlin
+BasePortalApi.getTenantSettingValues(ExceptionThresholdsTenantSettings.getTenantSettingsKeys()).let { thresholdResponse ->
+    if (thresholdResponse.isSuccessful) {
+        thresholdResponse.result?.let { result ->
+            val thresholds = ExceptionThresholdsTenantSettings.getExceptionThresholds(result)
+            thresholds.storeExceptionThresholdsTenantSettings()
+        }
+    }
+}
+```
+
+### 1.3. MZone Events API
 Using 
 ```kotlin
 BasePortalApi.getMZoneEvents(startDate: String, endDate: String, vehicleId: String)
