@@ -4,9 +4,12 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.3.7** - 15 Mar, 2024
+## **v1.4.1** - 14 Jun, 2024
 > [!IMPORTANT]
 > **LATEST VERSION**
+This version has refactored SmartDrive codebase for easier maintenance and improved performance.
+
+## **v1.3.7** - 15 Mar, 2024
 
 This version focuses on trip sending algorithm improvements.
 
