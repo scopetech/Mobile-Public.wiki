@@ -3,10 +3,15 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-
-## **v1.4.1** - 14 Jun, 2024
+## **v1.4.2** - 8 Oct, 2024
 > [!IMPORTANT]
 > **LATEST VERSION**
+- MOT detection fixes
+- Distraction detection fixes
+- Bug fixes for Android 14 
+
+## **v1.4.1** - 14 Jun, 2024
+
 This version has refactored SmartDrive codebase for easier maintenance and improved performance.
 
 ## **v1.3.7** - 15 Mar, 2024
