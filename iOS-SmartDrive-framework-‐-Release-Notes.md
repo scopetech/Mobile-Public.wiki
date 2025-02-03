@@ -4,10 +4,16 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.1.1** - 27 Feb, 2024
+## **v1.1.2** - 16 Dec, 2024
 
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+- Delaying realtime event sending until trip is validated (min distance, gps drift, automotive activity) (redmine: 26483)
+- GPS drift detection fix(github: 8562)
+- MOT fix when realime event sending is enabled (redmine: 26415)
+
+## **v1.1.1** - 27 Feb, 2024
 
 Introducing new feature [Realtime trip events sending](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework#33-realtime-trip-events-sending).
 
