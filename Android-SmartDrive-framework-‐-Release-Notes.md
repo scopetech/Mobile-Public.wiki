@@ -3,9 +3,16 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.2** - 8 Oct, 2024
+## **v1.4.4** - 25 Apr, 2025
 > [!IMPORTANT]
 > **LATEST VERSION**
+- Off-Road MOT detection implemented
+- Railway MOT detection logic improvements
+- Event re-sending fixes
+- Gradle upgrade to v8.9
+
+
+## **v1.4.2** - 8 Oct, 2024
 - MOT detection fixes
 - Distraction detection fixes
 - Bug fixes for Android 14 
