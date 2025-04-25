@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.4.2 (8 Oct, 2024)
+# SmartDrive SDK Documentation - v1.4.4 (25 Apr, 2025)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -93,17 +93,17 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.4.2' 
+implementation 'com.scopetechnology:smartdrive:1.4.4' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.2.5' 
 
 // the following line is needed to access some helper classes. 
-implementation 'com.scopetechnology:shared-classes:1.1.2'
+implementation 'com.scopetechnology:shared-classes:1.1.3'
 ```
 If it is planned to use beacons for trip recording. Following dependency should be added:
 ```kotlin
-implementation 'com.scopetechnology:ble:1.5.2'
+implementation 'com.scopetechnology:ble:1.5.4'
 ```
 
 > [!IMPORTANT]
@@ -206,7 +206,8 @@ val motSkipTrips = listOf(
     "Air", // Airplane
     "Water", // Boats, jet skis
     "Public", // Bus, trams etc.
-    "Railway" // Train
+    "Railway", // Train
+    "OffRoad" // OffRoad
 ).toSet()
 
 with (SCPSmartDriveManager.getInstance(context)) {
