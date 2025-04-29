@@ -4,10 +4,16 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.1.2** - 16 Dec, 2024
+## **v1.1.3** - 28 Apr, 2025
 
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+- [Off-Road MOT detection](https://github.com/scopetech/mobile-wiki/wiki/Off%E2%80%90Road-MOT-detection)
+- [Railway MOT detection logic improvements](https://github.com/scopetech/mobile-wiki/wiki/Railway-MOT-v2.0)
+- Added support of modern iOS simulators (ARM)
+
+## **v1.1.2** - 16 Dec, 2024
 
 - Delaying realtime event sending until trip is validated (min distance, gps drift, automotive activity) (redmine: 26483)
 - GPS drift detection fix(github: 8562)
