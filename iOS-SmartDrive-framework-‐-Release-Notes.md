@@ -9,8 +9,8 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 > [!IMPORTANT]
 > **LATEST VERSION**
 
-- [Off-Road MOT detection](https://github.com/scopetech/mobile-wiki/wiki/Off%E2%80%90Road-MOT-detection)
-- [Railway MOT detection logic improvements](https://github.com/scopetech/mobile-wiki/wiki/Railway-MOT-v2.0)
+- Off-Road MOT detection implemented
+- Railway MOT detection logic improvements
 - Added support of modern iOS simulators (ARM)
 
 ## **v1.1.2** - 16 Dec, 2024
