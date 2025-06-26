@@ -56,7 +56,7 @@ Manifest.permission.ACCESS_BACKGROUND_LOCATION
 Activity Recognition allows our algorithm to understand weather the user is in a car (so we can detect trip in timely manner) or is taking a walk (to avoid ghost trips).
 
 > [!IMPORTANT]
-> Mandatory permission **only** for "smart" solution (no BLE decices).
+> Mandatory permission **only** for "smart" solution (no BLE devices).
 
 ```kotlin
 Manifest.permission.ACTIVITY_RECOGNITION
