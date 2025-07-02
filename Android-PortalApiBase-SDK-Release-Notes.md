@@ -3,10 +3,13 @@
 Release notes for each PortalApiBase framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.2.5** - 8 Oct, 2024
+## **v1.2.6** - 27 Jun, 2025
 > [!IMPORTANT]
 > **LATEST VERSION**
 
+- Optimised trips requests with pagination
+
+## **v1.2.5** - 8 Oct, 2024
 - Using JDK 17
 - Gradle plugin v8.5.1
 - Fix for token retrieval after login
