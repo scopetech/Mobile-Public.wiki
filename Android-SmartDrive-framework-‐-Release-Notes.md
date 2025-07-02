@@ -3,9 +3,13 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.4** - 25 Apr, 2025
+## **v1.4.5** - 27 Jun, 2025
 > [!IMPORTANT]
 > **LATEST VERSION**
+- Optimised trip end detection logic if Real-time event sending is used. 
+
+
+## **v1.4.4** - 25 Apr, 2025
 - Off-Road MOT detection implemented
 - Railway MOT detection logic improvements
 - Event re-sending fixes
