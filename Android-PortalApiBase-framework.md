@@ -1,4 +1,4 @@
-# PortalApiBase SDK Documentation - v1.2.4 (5 June, 2024)
+# PortalApiBase SDK Documentation - v1.2.6 (27 Jun, 2025)
 
 This document describes how ScopeTechnology framework "PortalApiBase" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
