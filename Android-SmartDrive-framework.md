@@ -149,8 +149,26 @@ BLEManager.retrieveInstance(context).startForegroundBluetoothService()
 SCPSmartDriveManager.getInstance(context).tripRecordingOnlyWhenBeaconInRange = false
 PrefUtil.setString(SharedConstants.PREFERENCES_CONFIG_TYPE, ConfigType.SMART.name)
 ```
+####		2.1.3. Set recording vehicle
+There are two ways to set recording vehicle.
+##### 1. Using PortalBaseApi framework.
+Method is used in base setup.
+```kotlin
+BasePortalApi.setSelectedVehicle(vehicle: InsuredVehicle)
+```
+It is required to pass object with type InsuredVehicle that can be obtained via PortalBaseApi framework.
+```kotlin
+BasePortalApi.getInsuredVehicles()
+```
+> [!NOTE]
+> By default first vehicle in InsuredVehicles list is selected.
 
-####		2.1.3. Auto Sending
+##### 2. Directly using SmartDrive framework. 
+Method is used if PortalBaseApi framework is not configured and app uses real-time event sending.
+```kotlin
+SCPSmartDriveManager.getInstance(context).lastSelectedUnitSerialNumber = MProfilerUnitId
+```
+####		2.1.4. Auto Sending
 
 If enabled `true` trip auto sending happens automatically, no additional code needed.
 
@@ -158,7 +176,7 @@ If enabled `true` trip auto sending happens automatically, no additional code ne
 SCPSmartDriveManager.getInstance(context).isTripAutoSendingEnabled = true
 ```
 
-####		2.1.4. Auto Resend Failed Trips
+####		2.1.5. Auto Resend Failed Trips
 
 If enabled `true` framework will try to send failed trips automatically. 
 
@@ -166,7 +184,7 @@ If enabled `true` framework will try to send failed trips automatically.
 SCPSmartDriveManager.getInstance(context).resendFailedTrips(true)
 ```
 
-####            2.1.5. End Trip Timer
+####            2.1.6. End Trip Timer
 
 Our solution uses trip end timer to validate if trip has truly finished (compared to heavy traffic with no movement for longer period of time). Trip end timer does not change recorded trip actual time range.
 
@@ -182,7 +200,7 @@ SmartDriveUtils.setFloatPreference(
 )
 ```
 
-####		2.1.6. Extreme Battery Saver
+####		2.1.7. Extreme Battery Saver
 
 By default extreme battery saver is disabled. 
 
@@ -198,7 +216,7 @@ SmartDriveUtils.setBooleanPreference(
 )
 ```
 
-####		2.1.7. 	Mode of Transport (MOT)	
+####		2.1.8. 	Mode of Transport (MOT)	
 Mode of Transport is clever solution to avoid trip recording on pre-defined transport types. For instance, if you want to avoid public transport buses or trains, you can configure so and framework will discard them. By default - disabled.
 
 ```kotlin
@@ -216,7 +234,7 @@ with (SCPSmartDriveManager.getInstance(context)) {
 }
 ```
 
-####            2.1.8. Real Time Trip sending
+####            2.1.9. Real Time Trip sending
 
 Real time trip sending configuration by default is disabled. It is used to display trip that are still in progress in real time (unfinished trips). 
 
@@ -249,7 +267,7 @@ private fun setupRealtimeTripSending(context: Context) {
 > [!NOTE]
 > To get MProfiler Configuration values, kindly ask Scope support.
 
-####		2.1.9. Accident Detection 
+####		2.1.10. Accident Detection 
 When enabled, framework will be able to detect if driver has encountered serious accident. SDK will display a fragment view with a timer to the user. If user is not able to take action while timer runs out, we will call configured emergency phone number.
 
 > [!NOTE]
