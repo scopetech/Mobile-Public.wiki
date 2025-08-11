@@ -1,4 +1,4 @@
-# Wellness SDK Documentation - v1.0.0 (11 Aug, 2025)
+# Wellness SDK Documentation - v1.0.2 (11 Aug, 2025)
 
 This document describes how ScopeTechnology framework "Wellness" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -34,6 +34,17 @@ Permissions:
 <uses-permission android:name="android.permission.CAMERA" />
 <uses-feature android:name="android.hardware.camera" android:required="true"/>
 <uses-feature android:name="android.hardware.camera.front" android:required="true"/>
+```
+
+> [!IMPORTANT]
+> Mandatory gradle settings.
+
+```kotlin
+packagingOptions {
+    jniLibs {
+        useLegacyPackaging = true
+    }
+}
 ```
 
 Make sure you request Camera permission from the user before starting the measurements.
