@@ -1,4 +1,4 @@
-# Wellness SDK Documentation - v1.0.2 (11 Aug, 2025)
+# Wellness SDK Documentation - v1.0.3 (11 Aug, 2025)
 
 This document describes how ScopeTechnology framework "Wellness" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -77,7 +77,7 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:wellness:1.0.0'
+implementation 'com.scopetechnology:wellness:1.0.3'
 ```
 
 > [!IMPORTANT]
