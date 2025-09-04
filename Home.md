@@ -9,4 +9,4 @@
     * [iOS SDApiManager framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-framework-%E2%80%90-Release-Notes)
 * [iOS SmartDrive framework documentation - 11 Jan, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
     * [iOS SmartDrive framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework-%E2%80%90-Release-Notes)
-* [iOS Consolidated SPM documentation - 4 Sep, 2025](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+* [iOS Consolidated SPM documentation - 4 Sep, 2025](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)
