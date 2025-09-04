@@ -1,6 +1,6 @@
 # iOS Consolidated SPM documentation - v1.0.0 (04 Sep, 2025)
 
-This document describes how ScopeTechnology framework "ConsolidatedSPM" works and how to integrate into your application. 
+This document describes how ScopeTechnology framework "ConsolidatedSPM-iOS" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
 
 ## 1. Installation Guide
@@ -30,7 +30,7 @@ Click "Add Package".
 
 Xcode will fetch the package. On the next screen, ensure the **ConsolidatedSPM-iOS** library is selected and click "Add Package" again. 
 
-## 1.2. Configuring the Target and Embedding Frameworks
+### 1.2. Configuring the Target and Embedding Frameworks
 
 **1.** In the Xcode project navigator, select the project file.
 
@@ -40,17 +40,17 @@ Xcode will fetch the package. On the next screen, ensure the **ConsolidatedSPM-i
 
 **4.** Click the "+" button to add a new library.
 
-**5.** Find and select the SmartDriveSPM library from the list (it will likely be under "Workspace").
+**5.** Find and select the ConsolidatedSPM-iOS library from the list (it will likely be under "Workspace").
 
 **6.** Ensure the "Embed" setting for the library is changed to "Embed & Sign". This is a crucial step for binary frameworks distributed via SPM.
 
-## 1.3. Usage in Code
+### 1.3. Usage in Code
 
 You can now import all frameworks with a single import statement in your Swift files (e.g., ViewController.swift):
 
 ```swift
 // Import the entire umbrella package
-import SmartDriveSPM
+import ConsolidatedSPM-iOS
 
 class ViewController: UIViewController {
     override func viewDidLoad() {
