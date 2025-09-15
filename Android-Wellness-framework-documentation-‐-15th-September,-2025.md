@@ -79,6 +79,11 @@ repositories {
 ```kotlin
 implementation 'com.scopetechnology:wellness:1.0.3'
 ```
+or it is part of consolidated SDK dependency:
+```kotlin
+implementation 'com.scopetechnology:sdk:1.0.2'
+```
+
 
 > [!IMPORTANT]
 > Always confirm that you are using latest version.
@@ -90,12 +95,17 @@ implementation 'com.scopetechnology:wellness:1.0.3'
 > [!IMPORTANT]
 > LICENSE_KEY
 
-Before moving forward, make sure you have received a valid `LICENSE_KEY `from Scope team. We offer a secure way of retrieving the `KEY` using our backend services if necessary.
-
+Before moving forward, make sure your ConnectedCar tenant settings have configured WellnessLicenseKey. If it is not configured, please contact Scope Support.
+On mobile app it can be received using BasePortalApi call:
+```kotlin
+BasePortalApi.getMobileSettings().result?.let { response ->
+   val licenseKey = response.wellnessLicenseKey
+}
+```
 Once you have the KEY, you can use `WellnessManager` that handles - storing and retrieving the license key securely. It is suggested to call `configure()` in your Application class.
 
 ```kotlin
-WellnessManager.retrieveInstance(applicationContext).configure(licenseKey = it)
+WellnessManager.retrieveInstance(applicationContext).configure(licenseKey)
 ```
 
 To retrieve current key use:
