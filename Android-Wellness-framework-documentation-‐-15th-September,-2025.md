@@ -92,9 +92,6 @@ implementation 'com.scopetechnology:sdk:1.0.2'
 ###	2.1. Configuration
 ####		2.1.1. Initial Configuration
 
-> [!IMPORTANT]
-> LICENSE_KEY
-
 Before moving forward, make sure your ConnectedCar tenant settings have configured WellnessLicenseKey. If it is not configured, please contact Scope Support.
 On mobile app it can be received using BasePortalApi call:
 ```kotlin
