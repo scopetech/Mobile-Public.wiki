@@ -69,3 +69,11 @@ import SCPSmartDrive
 import SDApiManager
 import Wellness_iOS
 ```
+
+## 2. Documentation to the Frameworks
+
+**1.** **SCPSmartDrive** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+
+**2.** **SDApiManager** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+
+**3.** **Wellness_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
