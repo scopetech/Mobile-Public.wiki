@@ -55,7 +55,7 @@ import ConsolidatedSPM-iOS
 class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        // You can now use classes from BLEFramework, SCPSmartDrive, SDApiManager
+        // You can now use classes from BLEFramework, SCPSmartDrive, SDApiManager, Wellness_iOS
     }
 }
 ```
@@ -67,4 +67,5 @@ Alternatively, you can import individual frameworks if they were exposed as sepa
 import BLEFramework
 import SCPSmartDrive
 import SDApiManager
+import Wellness_iOS
 ```
