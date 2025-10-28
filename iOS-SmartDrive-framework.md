@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.1.0 (09 Feb, 2024)
+# SmartDrive SDK Documentation - v1.1.4 (28 Oct, 2025)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -170,27 +170,36 @@ SCPSmartDriveManager.sharedInstance().setTripAutostartEnabled(false)
 When configured lets send events during the trip. Trip start, end and periodic location updates trigger all the unsent events sending.
 Configuration:
 ```swift
-// Provide MProfiler credentials first: service url, api key, service provider. 
-let params = ["SCP_MP_SERVICE_URL" : "<YOUR_SERVICE_URL_HERE>" + "messages",
-              "SCP_MP_API_KEY" : "<YOUR_API_KEY_HERE>",
-              "SCP_MP_SERVICE_PROVIDER" : "<YOUR_SERVICE_PROVIDER_HERE>"]
+// Set sending enabled first:
+AppDelegate.shared.isRealtimeTripSendingEnabled = true
 
-SCPSmartDriveManager.sharedInstance()?.configureEnvironment(params)
+// Provide MProfiler credentials: service url, service provider, api key:
+let mProfilerServiceUrl = "<YOUR_VALUE>"
+let mProfilerServiceProvider = "<YOUR_VALUE>"
+let mProfilerApiKey = "<YOUR_VALUE>"
+SCPSmartDriveManager.sharedInstance()?.configureMProfilerEnvironment(mProfilerServiceUrl, provider: mProfilerServiceProvider, key: mProfilerApiKey) { error in
+    // Check an error here
+}
+
+If needed it's possible to check if MProfiler is configured correctly:
+SCPSmartDriveManager.sharedInstance()?.checkMProfilerConfiguration { isValid, message in
+    // Check isValid           
+}
 
 // Observe for a new event and send events when start, end or periodic location updates event has been received
 ...
 NotificationCenter.default.addObserver(self, selector: #selector(didReceiveNewEvent(_:)), name: NSNotification.Name.newEventRegistration, object: nil)
 ...
 @objc private func didReceiveNewEvent(_ notification: NSNotification) {
-   guard let event = notification.userInfo?["event"] as? SCPEvent else {
-      return
-   }
-   if event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripStart.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripEnd.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.periodicLocationUpdate.rawValue)) {
-      sendEvents()
-   }
+    guard let event = notification.userInfo?["event"] as? SCPEvent else {
+        return
+    }
+    if event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripStart.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.tripEnd.rawValue)) || event.eventType == NSNumber(integerLiteral: Int(SCPEventType.periodicLocationUpdate.rawValue)) {
+        sendEvents()
+    }
 }
 ...
 private func sendEvents() {
-// See implementation in SmartDriveDemo app starting from v1.1.3
+// See implementation in SmartDriveDemo app
 }
 ```
