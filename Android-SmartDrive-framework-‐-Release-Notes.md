@@ -3,9 +3,16 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.5** - 27 Jun, 2025
+## **v1.4.11** - 27 Oct, 2025
 > [!IMPORTANT]
 > **LATEST VERSION**
+- Simplified Real-time event sending configuration
+> * Removed redundant(unit provisioning related) config items.
+> * Added extra logging to help developers to diagnose issues related to incorrect MProfiler configuration
+> * Combine MProfiler config and Real-time event sending feature enablement into single config item.
+
+## Versions
+## **v1.4.5** - 27 Jun, 2025
 - Optimised trip end detection logic if Real-time event sending is used. 
 
 
