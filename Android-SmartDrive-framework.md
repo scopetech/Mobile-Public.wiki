@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.4.5 (27 Jun, 2025)
+# SmartDrive SDK Documentation - v1.4.11 (27 Oct, 2025)
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -240,32 +240,20 @@ Real time trip sending configuration by default is disabled. It is used to displ
 
 ```kotlin
 private fun setupRealtimeTripSending(context: Context) {
-    try {
-        val mProfilerConfiguration = MProfilerConfiguration(
-            "", // serviceURL
-            "", // serviceProvider
-            "", // apiKey
-            "", // wpiURL
-            "", // wpiUser
-            "", // wpiPassword
-            "" // templateID
-        )
 
-        SCPSmartDriveManager.getInstance(context).setupProfilerConfiguration(mProfilerConfiguration)
-    } catch (exception: IllegalArgumentException) {
-        Timber.e(exception.localizedMessage)
-    }
-
-    SmartDriveUtils.setBooleanPreference(
-        context,
-        MHubConstants.PREF_REAL_TIME_TRIP_DATA_SENDING_ENABLED,
-        true
+    val mProfilerConfiguration = MProfilerConfiguration(
+        "https://test.scopemp.net/Scope.MProfiler.ThirdPartyGateway.Api/api/v1/", // serviceURL
+        "ServiceProviderName", // serviceProvider
+        "m7JLq17YtFx7j7HS" // apiKey
     )
+
+    SCPSmartDriveManager.getInstance(context).setupProfilerConfiguration(mProfilerConfiguration)
+
 }
 ```
 
 > [!NOTE]
-> To get MProfiler Configuration values, kindly ask Scope support.
+> MProfiler config values in the example are just a placeholders but in reality they will look very similar. To get MProfiler Configuration real values, kindly ask Scope support.
 
 ####		2.1.10. Accident Detection 
 When enabled, framework will be able to detect if driver has encountered serious accident. SDK will display a fragment view with a timer to the user. If user is not able to take action while timer runs out, we will call configured emergency phone number.
