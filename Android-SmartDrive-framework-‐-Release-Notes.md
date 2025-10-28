@@ -11,10 +11,8 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 > * Added extra logging to help developers to diagnose issues related to incorrect MProfiler configuration
 > * Combine MProfiler config and Real-time event sending feature enablement into single config item.
 
-## Versions
 ## **v1.4.5** - 27 Jun, 2025
 - Optimised trip end detection logic if Real-time event sending is used. 
-
 
 ## **v1.4.4** - 25 Apr, 2025
 - Off-Road MOT detection implemented
