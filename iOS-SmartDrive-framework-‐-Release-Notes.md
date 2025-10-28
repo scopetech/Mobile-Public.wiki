@@ -4,10 +4,14 @@ Release notes for each SmartDrive framework - what was changed, fixed, improved 
 
 ## Versions
 
-## **v1.1.3** - 28 Apr, 2025
+## **v1.1.4** - 28 Oct, 2025
 
 > [!IMPORTANT]
 > **LATEST VERSION**
+
+- Improved configuration for [Realtime trip events sending](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework#33-realtime-trip-events-sending).
+
+## **v1.1.3** - 28 Apr, 2025
 
 - Off-Road MOT detection implemented
 - Railway MOT detection logic improvements
