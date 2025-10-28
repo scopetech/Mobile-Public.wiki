@@ -181,13 +181,12 @@ SCPSmartDriveManager.sharedInstance()?.configureMProfilerEnvironment(mProfilerSe
     // Check an error here
 }
 
-If needed it's possible to check if MProfiler is configured correctly:
+// If needed it's possible to check if MProfiler is configured correctly:
 SCPSmartDriveManager.sharedInstance()?.checkMProfilerConfiguration { isValid, message in
     // Check isValid           
 }
 
-// Observe for a new event and send events when start, end or periodic location updates event has been received
-...
+// Observe for a new event and send events when start, end or periodic location updates event has been received:
 NotificationCenter.default.addObserver(self, selector: #selector(didReceiveNewEvent(_:)), name: NSNotification.Name.newEventRegistration, object: nil)
 ...
 @objc private func didReceiveNewEvent(_ notification: NSNotification) {
@@ -200,6 +199,6 @@ NotificationCenter.default.addObserver(self, selector: #selector(didReceiveNewEv
 }
 ...
 private func sendEvents() {
-// See implementation in SmartDriveDemo app
+    // See implementation in SmartDriveDemo app
 }
 ```
