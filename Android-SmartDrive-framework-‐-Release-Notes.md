@@ -3,9 +3,13 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.11** - 27 Oct, 2025
+## **v1.4.12** - 16 Dec, 2025
 > [!IMPORTANT]
 > **LATEST VERSION**
+- All Locations gets validated for impossible acceleration
+- Fix for too long exception duration when GPS signal is weak
+
+## **v1.4.11** - 27 Oct, 2025
 - Simplified Real-time event sending configuration
 > * Removed redundant(unit provisioning related) config items.
 > * Added extra logging to help developers to diagnose issues related to incorrect MProfiler configuration
