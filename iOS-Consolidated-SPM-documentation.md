@@ -1,7 +1,16 @@
 # iOS Consolidated SPM documentation - v1.0.0 (04 Sep, 2025)
 
 This document describes how ScopeTechnology framework "ConsolidatedSPM-iOS" works and how to integrate into your application. 
-While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
+
+ConsolidatedSPM-iOS is a Swift Package that provides unified access to multiple framework dependencies:
+
+* **BLEFramework** - Bluetooth Low Energy functionality
+* **SCPSmartDrive** - SmartDrive integration
+* **SDApiManager** - API management
+* **BiosenseSignal** - Biosense signal processing
+* **Wellness_iOS** - Wellness features
+
+This guide will walk you through adding the package to your Xcode project and using it in your code.
 
 ## 1. Installation Guide
 
@@ -24,23 +33,36 @@ git@github.com:scopetech/ConsolidatedSPM-iOS.git
 ```
 #### Step 4.
 
-Click "Add Package".
+Configure the Dependency Rule:
+
+**Recommended**: Select "Up to Next Major Version" (default)
+This ensures you get bug fixes and new features automatically
+The version will update from 1.0.0 to any 1.x.x release, but not to 2.0.0
 
 #### Step 5.
 
-Xcode will fetch the package. On the next screen, ensure the **ConsolidatedSPM-iOS** library is selected and click "Add Package" again. 
+Click "Add Package".
 
-### 1.2. Usage in Code
+### 1.2. Verify Installation
+
+1. In the Project Navigator (left sidebar), select your **project** (the blue icon at the top)
+2. In the project editor, select the **project** (not a target) from the left section
+3. Go to the **Package Dependencies** tab
+4. You should see **ConsolidatedSPM-iOS** listed with its version
+
+
+### 1.3. Usage in Code
 
 You can now import all frameworks with a single import statement in your Swift files (e.g., ViewController.swift):
 
 ```swift
 // Import the entire umbrella package
-import ConsolidatedSPM-iOS
+import ConsolidatedSPM
 
 class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
+        // This gives you access to all the consolidated frameworks.
         // You can now use classes from BLEFramework, SCPSmartDrive, SDApiManager, Wellness_iOS
     }
 }
@@ -55,6 +77,28 @@ import SCPSmartDrive
 import SDApiManager
 import Wellness_iOS
 ```
+
+### 1.4. Updating the Package
+#### Update to Latest Version
+To update to the latest available version:
+
+1. In Xcode, go to **File → Packages → Update to Latest Package Versions**
+2. Xcode will fetch the latest compatible version based on your dependency rule
+3. Build your project to ensure everything works with the new version
+
+#### Update a Specific Package
+To update only ConsolidatedSPM-iOS:
+
+1. Select your **project → Package Dependencies** tab
+2. Right-click on **ConsolidatedSPM-iOS**
+3. Select Update Package
+
+#### Check Current Version
+To see which version you're currently using:
+
+1. Select your **project → Package Dependencies** tab
+2. Find **ConsolidatedSPM-iOS** in the list
+3. The version will be displayed in the "Resolved Version" column
 
 ## 2. Documentation to the Frameworks
 
