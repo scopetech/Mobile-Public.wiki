@@ -30,21 +30,7 @@ Click "Add Package".
 
 Xcode will fetch the package. On the next screen, ensure the **ConsolidatedSPM-iOS** library is selected and click "Add Package" again. 
 
-### 1.2. Configuring the Target and Embedding Frameworks
-
-**1.** In the Xcode project navigator, select the project file.
-
-**2.** Choose your application target and go to the "General" tab.
-
-**3.** Scroll down to the "Frameworks, Libraries, and Embedded Content" section.
-
-**4.** Click the "+" button to add a new library.
-
-**5.** Find and select the ConsolidatedSPM-iOS library from the list (it will likely be under "Workspace").
-
-**6.** Ensure the "Embed" setting for the library is changed to "Embed & Sign". This is a crucial step for binary frameworks distributed via SPM.
-
-### 1.3. Usage in Code
+### 1.2. Usage in Code
 
 You can now import all frameworks with a single import statement in your Swift files (e.g., ViewController.swift):
 
