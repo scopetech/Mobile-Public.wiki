@@ -23,35 +23,6 @@ Trips are automatically detected by the SBeacon based on motion detection. The t
 
 ## Subscribe to Trip Status
 
-### Using CommunicationEventBus (Recommended)
-
-```kotlin
-lifecycleScope.launch {
-    repeatOnLifecycle(Lifecycle.State.STARTED) {
-        CommunicationEventBus.subscribe(this) { event ->
-            when (event) {
-                is BluetoothDevicesEvent.TripStatusChanges -> {
-                    handleTripStatus(event.status)
-                }
-            }
-        }
-    }
-}
-
-private fun handleTripStatus(status: TripStatus) {
-    when (status) {
-        TripStatus.IDLE -> Timber.i("Trip idle - no active trip")
-        TripStatus.START -> Timber.i("Trip starting...")
-        TripStatus.ACTIVE -> Timber.i("Trip active")
-        TripStatus.END -> Timber.i("Trip ended")
-        TripStatus.TIMEOUT -> Timber.i("Trip timed out")
-        TripStatus.UNKNOWN -> Timber.i("Trip status unknown")
-    }
-}
-```
-
-### Using Legacy EventsReceiver
-
 ```kotlin
 private val eventsReceiver = object : IBFHelper.EventsReceiver() {
     override fun onTripStatusChanged(status: String) {
@@ -88,21 +59,6 @@ private fun requestTripInformation(beaconMac: String) {
 ```
 
 ### Handle Unsynced Data Counts
-
-```kotlin
-CommunicationEventBus.subscribe(lifecycleScope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.UnsyncedDataCounts -> {
-            Timber.i("Unsynced data from ${event.beaconMac}:")
-            Timber.i("  Trips: ${event.unsyncedTripCount}")
-            Timber.i("  Incidents: ${event.unsyncedIncidentCount}")
-            Timber.i("  Driving Behavior: ${event.unsyncedDrivingBehaviorCount}")
-        }
-    }
-}
-```
-
-Or with legacy receiver:
 
 ```kotlin
 override fun onUnsyncedDataCounts(
@@ -142,25 +98,13 @@ private fun requestTripRecords(beaconMac: String) {
 ### Handle Trip Records
 
 ```kotlin
-CommunicationEventBus.subscribe(lifecycleScope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.TripRecordsReceived -> {
-            val trips = event.trips
-            trips.forEach { trip ->
-                Timber.i("Trip ${trip.recordIndex}:")
-                Timber.i("  Start: ${Date(trip.startTimestamp)}")
-                Timber.i("  End: ${Date(trip.endTimestamp)}")
-                Timber.i("  Duration: ${trip.durationSeconds} seconds")
-            }
-        }
-    }
-}
-```
-
-Or with legacy receiver:
-
-```kotlin
 override fun onTripRecordsReceived(beaconMac: String, trips: ArrayList<TripRecord>) {
+    trips.forEach { trip ->
+        Timber.i("Trip ${trip.recordIndex}:")
+        Timber.i("  Start: ${Date(trip.startTimestamp)}")
+        Timber.i("  End: ${Date(trip.endTimestamp)}")
+        Timber.i("  Duration: ${trip.durationSeconds} seconds")
+    }
     lifecycleScope.launch(Dispatchers.Main) {
         displayTripRecords(trips)
     }
@@ -192,28 +136,12 @@ private fun requestTripIncidents(beaconMac: String) {
 ### Handle Trip Incidents
 
 ```kotlin
-CommunicationEventBus.subscribe(lifecycleScope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.TripIncidentsReceived -> {
-            val incidents = event.incidents
-            incidents.forEach { incident ->
-                Timber.i("Incident ${incident.id} at ${Date(incident.timestamp)}")
-                Timber.i("  Samples: ${incident.samples}")
-                Timber.i("  Max vector: ${incident.maximumResultantVector}")
-            }
-        }
-        is BluetoothDevicesEvent.PotentialAccident -> {
-            // Real-time accident notification
-            handlePotentialAccident(event.incident)
-        }
-    }
-}
-```
-
-Or with legacy receiver:
-
-```kotlin
 override fun onTripIncidentsReceived(beaconMac: String, incidents: ArrayList<IncidentRecord>) {
+    incidents.forEach { incident ->
+        Timber.i("Incident ${incident.id} at ${Date(incident.timestamp)}")
+        Timber.i("  Samples: ${incident.samples}")
+        Timber.i("  Max vector: ${incident.maximumResultantVector}")
+    }
     lifecycleScope.launch(Dispatchers.Main) {
         displayIncidents(incidents)
     }

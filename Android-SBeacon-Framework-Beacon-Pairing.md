@@ -84,30 +84,7 @@ val connectedDevices = BLEManager.retrieveInstance(context).allBLEDevicesConnect
 
 ## Connection Events
 
-Subscribe to connection events using `CommunicationEventBus`:
-
-```kotlin
-lifecycleScope.launch {
-    repeatOnLifecycle(Lifecycle.State.STARTED) {
-        CommunicationEventBus.subscribe(this) { event ->
-            when (event) {
-                is BluetoothDevicesEvent.MyCarDetected -> {
-                    // Paired beacon connected
-                    Timber.i("My car detected: ${event.unitSerialNumber}")
-                    updateConnectionUI(connected = true)
-                }
-                is BluetoothDevicesEvent.MyCarNotDetected -> {
-                    // Paired beacon disconnected
-                    Timber.i("My car not detected")
-                    updateConnectionUI(connected = false)
-                }
-            }
-        }
-    }
-}
-```
-
-Or using the legacy `IBFHelper.EventsReceiver`:
+Subscribe to connection events using `IBFHelper.EventsReceiver`:
 
 ```kotlin
 private val beaconEventsReceiver = object : IBFHelper.EventsReceiver() {

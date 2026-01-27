@@ -193,16 +193,21 @@ bleManager.configureDrivingBehaviorThresholds(
 )
 ```
 
-4. **Subscribe to events before the trip starts**
+4. **Register events receiver before requesting data**
 ```kotlin
-// WRONG - subscribe after trip starts
-bleManager.startBeaconsScan()
-// Trip starts...
-CommunicationEventBus.subscribe(scope) { ... }  // Too late!
+// CORRECT - register in onResume
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
+    bleManager.startBeaconsScan()
+}
 
-// CORRECT - subscribe early
-CommunicationEventBus.subscribe(scope) { ... }
-bleManager.startBeaconsScan()
+// WRONG - register too late
+override fun onResume() {
+    super.onResume()
+    bleManager.startBeaconsScan()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)  // Too late!
+}
 ```
 
 ---
@@ -251,15 +256,17 @@ bleManager.writeDrivingBehaviorConfig(beaconMac, config)
 
 1. **Wait for confirmation event**
 ```kotlin
-CommunicationEventBus.subscribe(scope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.DrivingBehaviorEventsClearConfirmed -> {
-            if (event.clearedIndex == 0xFF) {
-                Log.d("DB", "All events confirmed cleared")
-            }
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onDrivingBehaviorEventsClearConfirmed(
+        beaconMac: String,
+        clearedIndex: Int
+    ) {
+        if (clearedIndex == 0xFF) {
+            Log.d("DB", "All events confirmed cleared")
         }
     }
 }
+
 bleManager.clearAllDrivingBehaviorEvents(beaconMac)
 ```
 
@@ -288,15 +295,20 @@ bleManager.clearDrivingBehaviorEvent(beaconMac, index = 0)
 
 3. **Check connection stability** - Disconnection interrupts calibration
 
-4. **Verify subscription is active before starting**
+4. **Verify receiver is registered before starting**
 ```kotlin
-CommunicationEventBus.subscribe(scope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.AccelerometerCalibrationComplete -> {
-            Log.d("Cal", "Success!")
-        }
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onAutoCalibrationReceived(mac: String) {
+        Log.d("Cal", "Success!")
     }
 }
+
+// Register in onResume
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
+}
+
 // Then start calibration
 bleManager.requestAccelerometerCalibration(beaconMac)
 ```
@@ -325,34 +337,37 @@ bleManager.requestAccelerometerCalibration(beaconMac)
 
 **Symptoms:**
 - Called request methods but no events arrive
-- `CommunicationEventBus.subscribe` block never executes
+- EventsReceiver callbacks never execute
 
 **Solutions:**
 
-1. **Subscribe before requesting**
+1. **Register receiver before requesting**
 ```kotlin
-// Subscribe first
-CommunicationEventBus.subscribe(lifecycleScope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.DrivingBehaviorEventsReceived -> {
-            // Handle
-        }
-    }
+// Register first
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
 }
+
 // Then request
 bleManager.requestDrivingBehaviorEvents(beaconMac)
 ```
 
-2. **Use correct scope**
+2. **Use correct lifecycle methods**
 ```kotlin
-// In ViewModel
-CommunicationEventBus.subscribe(viewModelScope) { ... }
+// Fragment - use onResume/onPause
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
+}
 
-// In Fragment
-CommunicationEventBus.subscribe(viewLifecycleOwner.lifecycleScope) { ... }
+override fun onPause() {
+    super.onPause()
+    IBFHelper.unregisterEventsReceiver(requireContext(), eventsReceiver)
+}
 ```
 
-3. **Check scope is not cancelled**
+3. **Check receiver is not null**
 ```kotlin
 if (lifecycleScope.isActive) {
     bleManager.requestDrivingBehaviorEvents(beaconMac)
@@ -369,21 +384,22 @@ if (lifecycleScope.isActive) {
 
 **Solutions:**
 
-1. **Subscribe only once**
+1. **Register only in lifecycle methods**
 ```kotlin
-// WRONG - subscribes on every call
-fun onViewCreated() {
-    CommunicationEventBus.subscribe(lifecycleScope) { ... }
+// CORRECT - register/unregister with lifecycle
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
 }
 
-// CORRECT - subscribe once
-private var subscribed = false
+override fun onPause() {
+    super.onPause()
+    IBFHelper.unregisterEventsReceiver(requireContext(), eventsReceiver)
+}
 
+// WRONG - registering multiple times
 fun onViewCreated() {
-    if (!subscribed) {
-        subscribed = true
-        CommunicationEventBus.subscribe(lifecycleScope) { ... }
-    }
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)  // Don't do this here
 }
 ```
 

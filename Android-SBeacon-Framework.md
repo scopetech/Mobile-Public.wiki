@@ -39,15 +39,24 @@ bleManager.startBeaconsScan()
 bleManager.pairBeacon(beacon, subscriptionId = 0, serialNumber = "")
 
 // 4. Subscribe to events
-CommunicationEventBus.subscribe(lifecycleScope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.TripStatusChanges -> {
-            // Handle trip status change
-        }
-        is BluetoothDevicesEvent.RealTimeDrivingBehaviorEvent -> {
-            // Handle real-time driving event
-        }
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onTripStatusChanged(status: String) {
+        // Handle trip status change
     }
+
+    override fun onRealTimeDrivingBehaviorEvent(
+        beaconMac: String,
+        eventType: DrivingBehaviorType,
+        timestamp: Long
+    ) {
+        // Handle real-time driving event
+    }
+}
+
+// Register in onResume
+override fun onResume() {
+    super.onResume()
+    IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
 }
 ```
 

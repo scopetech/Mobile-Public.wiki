@@ -197,52 +197,68 @@ For optimal driving behavior detection:
 ## Complete Example
 
 ```kotlin
-class CalibrationManager(
-    private val context: Context,
-    private val lifecycleScope: CoroutineScope
-) {
-    private val bleManager = BLEManager.retrieveInstance(context)
+class CalibrationFragment : Fragment() {
 
-    private val _calibrationState = MutableStateFlow<CalibrationState>(CalibrationState.Unknown)
-    val calibrationState: StateFlow<CalibrationState> = _calibrationState.asStateFlow()
+    private val bleManager by lazy { BLEManager.retrieveInstance(requireContext()) }
+    private var beaconMac: String? = null
 
     sealed class CalibrationState {
         object Unknown : CalibrationState()
         object NotCalibrated : CalibrationState()
         object InProgress : CalibrationState()
         object Calibrated : CalibrationState()
-        data class Error(val message: String) : CalibrationState()
     }
 
-    init {
-        subscribeToEvents()
-    }
+    private var calibrationState: CalibrationState = CalibrationState.Unknown
+        set(value) {
+            field = value
+            updateUI(value)
+        }
 
-    private fun subscribeToEvents() {
-        CommunicationEventBus.subscribe(lifecycleScope) { event ->
-            when (event) {
-                is BluetoothDevicesEvent.BeaconCalibrationStateReceived -> {
-                    _calibrationState.value = if (event.isCalibrated) {
-                        CalibrationState.Calibrated
-                    } else {
-                        CalibrationState.NotCalibrated
-                    }
+    private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+        override fun onUpdateBeaconCalibrationStateReceived(
+            mac: String,
+            isCalibrated: Boolean
+        ) {
+            if (mac == beaconMac) {
+                calibrationState = if (isCalibrated) {
+                    CalibrationState.Calibrated
+                } else {
+                    CalibrationState.NotCalibrated
                 }
-                is BluetoothDevicesEvent.AccelerometerCalibrationComplete -> {
-                    _calibrationState.value = CalibrationState.Calibrated
-                }
+            }
+        }
+
+        override fun onAutoCalibrationReceived(mac: String) {
+            if (mac == beaconMac) {
+                calibrationState = CalibrationState.Calibrated
             }
         }
     }
 
-    fun checkCalibrationStatus(beaconMac: String) {
-        _calibrationState.value = CalibrationState.Unknown
-        bleManager.requestAccelerometerConfig(beaconMac)
+    override fun onResume() {
+        super.onResume()
+        IBFHelper.registerEventsReceiver(requireContext(), eventsReceiver)
+        checkCalibrationStatus()
     }
 
-    fun startCalibration(beaconMac: String) {
-        _calibrationState.value = CalibrationState.InProgress
-        bleManager.requestAccelerometerCalibration(beaconMac)
+    override fun onPause() {
+        super.onPause()
+        IBFHelper.unregisterEventsReceiver(requireContext(), eventsReceiver)
+    }
+
+    fun checkCalibrationStatus() {
+        calibrationState = CalibrationState.Unknown
+        beaconMac?.let { bleManager.requestAccelerometerConfig(it) }
+    }
+
+    fun startCalibration() {
+        calibrationState = CalibrationState.InProgress
+        beaconMac?.let { bleManager.requestAccelerometerCalibration(it) }
+    }
+
+    private fun updateUI(state: CalibrationState) {
+        // Update your UI based on state
     }
 }
 ```

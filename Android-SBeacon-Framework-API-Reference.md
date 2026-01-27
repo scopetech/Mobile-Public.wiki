@@ -146,16 +146,20 @@ lifecycleScope.launch {
 // Request trip information
 bleManager.requestTripInformation(beaconMac)
 
-// Subscribe to receive response
-CommunicationEventBus.subscribe(scope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.UnsyncedDataCounts -> {
-            Log.d("Sync", "Unsynced trips: ${event.unsyncedTripCount}")
-        }
-        is BluetoothDevicesEvent.TripRecordsReceived -> {
-            event.trips.forEach { trip ->
-                Log.d("Trip", "Trip ${trip.recordIndex}")
-            }
+// Handle response via EventsReceiver
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onUnsyncedDataCounts(
+        beaconMac: String,
+        tripCount: Int,
+        incidentCount: Int,
+        dbCount: Int
+    ) {
+        Log.d("Sync", "Unsynced trips: $tripCount")
+    }
+
+    override fun onTripRecordsReceived(beaconMac: String, trips: ArrayList<TripRecord>) {
+        trips.forEach { trip ->
+            Log.d("Trip", "Trip ${trip.recordIndex}")
         }
     }
 }
@@ -243,20 +247,25 @@ bleManager.setCorneringThreshold(beaconMac, 500)  // 0.50g
 // Request stored events
 bleManager.requestDrivingBehaviorEvents(beaconMac)
 
-// Handle response
-CommunicationEventBus.subscribe(scope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.DrivingBehaviorEventsReceived -> {
-            event.events.forEach { dbEvent ->
-                // Process event
-                Log.d("DB", "${dbEvent.eventType}: ${dbEvent.averageMagnitude}g")
-            }
-            // Clear after sync
-            bleManager.clearAllDrivingBehaviorEvents(beaconMac)
+// Handle response via EventsReceiver
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onDrivingBehaviorEventsReceived(
+        beaconMac: String,
+        events: ArrayList<DrivingBehaviorEvent>
+    ) {
+        events.forEach { dbEvent ->
+            // Process event
+            Log.d("DB", "${dbEvent.eventType}: ${dbEvent.averageMagnitude}g")
         }
-        is BluetoothDevicesEvent.DrivingBehaviorEventsClearConfirmed -> {
-            Log.d("DB", "Events cleared")
-        }
+        // Clear after sync
+        bleManager.clearAllDrivingBehaviorEvents(beaconMac)
+    }
+
+    override fun onDrivingBehaviorEventsClearConfirmed(
+        beaconMac: String,
+        clearedIndex: Int
+    ) {
+        Log.d("DB", "Events cleared")
     }
 }
 ```
@@ -277,15 +286,17 @@ bleManager.requestAccelerometerConfig(beaconMac)
 // Start calibration (vehicle must be stationary)
 bleManager.requestAccelerometerCalibration(beaconMac)
 
-// Handle events
-CommunicationEventBus.subscribe(scope) { event ->
-    when (event) {
-        is BluetoothDevicesEvent.BeaconCalibrationStateReceived -> {
-            Log.d("Calibration", "Calibrated: ${event.isCalibrated}")
-        }
-        is BluetoothDevicesEvent.AccelerometerCalibrationComplete -> {
-            Log.d("Calibration", "Calibration complete!")
-        }
+// Handle events via EventsReceiver
+private val eventsReceiver = object : IBFHelper.EventsReceiver() {
+    override fun onUpdateBeaconCalibrationStateReceived(
+        mac: String,
+        isCalibrated: Boolean
+    ) {
+        Log.d("Calibration", "Calibrated: $isCalibrated")
+    }
+
+    override fun onAutoCalibrationReceived(mac: String) {
+        Log.d("Calibration", "Calibration complete!")
     }
 }
 ```
@@ -342,7 +353,7 @@ bleManager.runFirmwareUpdate()
 
 ## Event Responses
 
-All request methods trigger events via `CommunicationEventBus`. Subscribe before calling:
+All request methods trigger events via `IBFHelper.EventsReceiver`. Register your receiver before calling:
 
 | Request Method | Response Event |
 |----------------|----------------|
