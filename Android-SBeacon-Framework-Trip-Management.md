@@ -244,6 +244,6 @@ Due to BLE buffer limits, large trip histories may require multiple calls:
 
 ## Next Steps
 
-- [Driving Behavior](Driving-Behavior.md) - Configure and monitor driving behavior events
-- [Calibration](Calibration.md) - Calibrate for accurate detection
-- [Event Handling](Event-Handling.md) - Complete event reference
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Configure and monitor driving behavior events
+- [Calibration](Android-SBeacon-Framework-Calibration) - Calibrate for accurate detection
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Complete event reference

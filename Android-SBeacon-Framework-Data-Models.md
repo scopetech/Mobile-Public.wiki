@@ -541,7 +541,7 @@ val formatted = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
 
 ## Related Pages
 
-- [Event Handling](Event-Handling.md) - Events that deliver these models
-- [Driving Behavior](Driving-Behavior.md) - Using DrivingBehaviorEvent
-- [Trip Management](Trip-Management.md) - Using TripRecord
-- [API Reference](API-Reference.md) - Methods that return these models
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Events that deliver these models
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Using DrivingBehaviorEvent
+- [Trip Management](Android-SBeacon-Framework-Trip-Management) - Using TripRecord
+- [API Reference](Android-SBeacon-Framework-API-Reference) - Methods that return these models

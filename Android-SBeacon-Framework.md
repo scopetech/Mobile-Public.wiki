@@ -98,4 +98,4 @@ For SDK-related questions or issues:
 
 ---
 
-**Copyright 2024 Scope Technology. All rights reserved.**
+**Copyright 2026 Scope Technology. All rights reserved.**

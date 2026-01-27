@@ -37,8 +37,8 @@ enum class DrivingBehaviorType(val rawValue: Int) {
 
 Before using driving behavior detection:
 
-1. **Beacon must be paired** - See [Beacon Pairing](Beacon-Pairing.md)
-2. **Beacon must be calibrated** - See [Calibration](Calibration.md)
+1. **Beacon must be paired** - See [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing)
+2. **Beacon must be calibrated** - See [Calibration](Android-SBeacon-Framework-Calibration)
 3. **Feature must be enabled** - Disabled by default
 
 ---
@@ -278,7 +278,7 @@ The accelerometer measures G-forces on three axes:
 | Y | Longitudinal | Forward | Hard acceleration |
 | Z | Vertical | Upward | Speed bump |
 
-**Note:** The beacon must be properly calibrated for accurate axis measurements. See [Calibration](Calibration.md).
+**Note:** The beacon must be properly calibrated for accurate axis measurements. See [Calibration](Android-SBeacon-Framework-Calibration).
 
 ---
 
@@ -376,7 +376,7 @@ class DrivingBehaviorFragment : Fragment() {
 
 ## Related Pages
 
-- [Calibration](Calibration.md) - Required before using driving behavior detection
-- [Event Handling](Event-Handling.md) - Complete event subscription guide
-- [Trip Management](Trip-Management.md) - Trip lifecycle and events
-- [Data Models](Data-Models.md) - DrivingBehaviorEvent and related models
+- [Calibration](Android-SBeacon-Framework-Calibration) - Required before using driving behavior detection
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Complete event subscription guide
+- [Trip Management](Android-SBeacon-Framework-Trip-Management) - Trip lifecycle and events
+- [Data Models](Android-SBeacon-Framework-Data-Models) - DrivingBehaviorEvent and related models

@@ -320,5 +320,5 @@ class BeaconsFragment : Fragment() {
 
 ## Next Steps
 
-- [Beacon Scanning](Beacon-Scanning.md) - Start discovering SBeacon devices
-- [Event Handling](Event-Handling.md) - Subscribe to SDK events
+- [Beacon Scanning](Android-SBeacon-Framework-Beacon-Scanning) - Start discovering SBeacon devices
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Subscribe to SDK events

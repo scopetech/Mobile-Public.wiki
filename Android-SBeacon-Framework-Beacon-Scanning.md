@@ -182,5 +182,5 @@ val recentBeacons = allBeacons.filter {
 
 ## Next Steps
 
-- [Beacon Pairing](Beacon-Pairing.md) - Pair with discovered beacons
-- [Event Handling](Event-Handling.md) - Subscribe to connection events
+- [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing) - Pair with discovered beacons
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Subscribe to connection events

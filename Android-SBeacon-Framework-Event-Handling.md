@@ -574,8 +574,8 @@ class BeaconMonitorFragment : Fragment() {
 
 ## Related Pages
 
-- [Driving Behavior](Driving-Behavior.md) - Driving behavior event details
-- [Trip Management](Trip-Management.md) - Trip events and lifecycle
-- [Calibration](Calibration.md) - Calibration procedures
-- [Data Models](Data-Models.md) - Event data structures
-- [API Reference](API-Reference.md) - Request methods that trigger events
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Driving behavior event details
+- [Trip Management](Android-SBeacon-Framework-Trip-Management) - Trip events and lifecycle
+- [Calibration](Android-SBeacon-Framework-Calibration) - Calibration procedures
+- [Data Models](Android-SBeacon-Framework-Data-Models) - Event data structures
+- [API Reference](Android-SBeacon-Framework-API-Reference) - Request methods that trigger events

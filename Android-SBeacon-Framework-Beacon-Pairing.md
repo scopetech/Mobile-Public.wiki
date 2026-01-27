@@ -212,6 +212,6 @@ bleManager.pairBeacon(newBeacon, subscriptionId, serialNumber)
 
 ## Next Steps
 
-- [Trip Management](Trip-Management.md) - Track trips with paired beacons
-- [Calibration](Calibration.md) - Calibrate accelerometer for accurate detection
-- [Driving Behavior](Driving-Behavior.md) - Enable driving behavior detection
+- [Trip Management](Android-SBeacon-Framework-Trip-Management) - Track trips with paired beacons
+- [Calibration](Android-SBeacon-Framework-Calibration) - Calibrate accelerometer for accurate detection
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Enable driving behavior detection

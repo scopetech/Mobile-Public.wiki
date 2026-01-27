@@ -731,9 +731,9 @@ This complete example demonstrates:
 
 ## Related Pages
 
-- [Installation](Installation.md) - SDK setup
-- [Initialization](Initialization.md) - Configuration details
-- [Event Handling](Event-Handling.md) - Complete EventsReceiver documentation
-- [Driving Behavior](Driving-Behavior.md) - Driving behavior details
-- [API Reference](API-Reference.md) - Complete method documentation
-- [Troubleshooting](Troubleshooting.md) - Common issues
+- [Installation](Android-SBeacon-Framework-Installation) - SDK setup
+- [Initialization](Android-SBeacon-Framework-Initialization) - Configuration details
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Complete EventsReceiver documentation
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Driving behavior details
+- [API Reference](Android-SBeacon-Framework-API-Reference) - Complete method documentation
+- [Troubleshooting](Android-SBeacon-Framework-Troubleshooting) - Common issues

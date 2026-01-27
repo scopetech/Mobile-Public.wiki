@@ -312,6 +312,6 @@ fun CalibrationScreen(
 
 ## Related Pages
 
-- [Beacon Pairing](Beacon-Pairing.md) - Pair beacon before calibration
-- [Driving Behavior](Driving-Behavior.md) - Configure after calibration
-- [Troubleshooting](Troubleshooting.md) - Common issues and solutions
+- [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing) - Pair beacon before calibration
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Configure after calibration
+- [Troubleshooting](Android-SBeacon-Framework-Troubleshooting) - Common issues and solutions

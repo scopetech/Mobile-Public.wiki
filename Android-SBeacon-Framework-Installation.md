@@ -143,5 +143,5 @@ Add all required permissions to your `AndroidManifest.xml`:
 
 ## Next Steps
 
-- [Initialization](Initialization.md) - Configure the SDK in your Application class
-- [Event Handling](Event-Handling.md) - Subscribe to SDK events
+- [Initialization](Android-SBeacon-Framework-Initialization) - Configure the SDK in your Application class
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Subscribe to SDK events

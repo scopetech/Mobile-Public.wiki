@@ -466,8 +466,8 @@ fun createBondWithDeviceFromBondingNotification(pinCode: String)
 
 ## Related Pages
 
-- [Initialization](Initialization.md) - SDK setup
-- [Event Handling](Event-Handling.md) - Event subscription patterns
-- [Data Models](Data-Models.md) - Model class documentation
-- [Driving Behavior](Driving-Behavior.md) - Detailed driving behavior guide
-- [Calibration](Calibration.md) - Calibration procedures
+- [Initialization](Android-SBeacon-Framework-Initialization) - SDK setup
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Event subscription patterns
+- [Data Models](Android-SBeacon-Framework-Data-Models) - Model class documentation
+- [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Detailed driving behavior guide
+- [Calibration](Android-SBeacon-Framework-Calibration) - Calibration procedures

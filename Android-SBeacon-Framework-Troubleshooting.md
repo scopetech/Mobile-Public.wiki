@@ -514,7 +514,7 @@ If issues persist:
 
 ## Related Pages
 
-- [Installation](Installation.md) - SDK setup and permissions
-- [Initialization](Initialization.md) - Proper SDK initialization
-- [Calibration](Calibration.md) - Calibration procedures
-- [Event Handling](Event-Handling.md) - Event subscription patterns
+- [Installation](Android-SBeacon-Framework-Installation) - SDK setup and permissions
+- [Initialization](Android-SBeacon-Framework-Initialization) - Proper SDK initialization
+- [Calibration](Android-SBeacon-Framework-Calibration) - Calibration procedures
+- [Event Handling](Android-SBeacon-Framework-Event-Handling) - Event subscription patterns
