@@ -76,8 +76,6 @@ override fun onResume() {
 | [Event Handling](Android-SBeacon-Framework-Event-Handling) | Subscribing to SDK events |
 | [Data Models](Android-SBeacon-Framework-Data-Models) | Model classes reference |
 | [API Reference](Android-SBeacon-Framework-API-Reference) | Complete method documentation |
-| [Troubleshooting](Android-SBeacon-Framework-Troubleshooting) | Common issues and solutions |
-| [Complete Example](Android-SBeacon-Framework-Complete-Example) | Full working implementation |
 
 ---
 

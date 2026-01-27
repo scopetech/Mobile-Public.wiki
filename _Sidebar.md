@@ -29,8 +29,6 @@
 - [[Event Handling|Android-SBeacon-Framework-Event-Handling]]
 - [[Data Models|Android-SBeacon-Framework-Data-Models]]
 - [[API Reference|Android-SBeacon-Framework-API-Reference]]
-- [[Complete Example|Android-SBeacon-Framework-Complete-Example]]
-- [[Troubleshooting|Android-SBeacon-Framework-Troubleshooting]]
 
 ---
 

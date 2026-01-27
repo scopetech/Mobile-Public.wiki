@@ -22,7 +22,7 @@ Calibration establishes:
 
 Before calibrating:
 
-1. **Beacon must be paired** - See [Beacon Pairing](Beacon-Pairing.md)
+1. **Beacon must be paired** - See [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing.md)
 2. **Beacon must be connected** - Ensure active BLE connection
 3. **Vehicle must be stationary** - Park on a level surface
 4. **Beacon must be mounted** - Install in final position
@@ -314,4 +314,3 @@ fun CalibrationScreen(
 
 - [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing) - Pair beacon before calibration
 - [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) - Configure after calibration
-- [Troubleshooting](Android-SBeacon-Framework-Troubleshooting) - Common issues and solutions

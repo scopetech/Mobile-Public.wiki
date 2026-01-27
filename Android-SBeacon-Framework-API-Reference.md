@@ -49,9 +49,6 @@ bleManager.stopForegroundBluetoothService()
 | `startBeaconsScan()` | Start scanning for SBeacon devices |
 | `stopBeaconsScan()` | Stop beacon scanning |
 | `startQuickScan()` | Quick 10-second scan |
-| `startScanningAll()` | Scan for all BLE devices |
-| `stopScanningAll()` | Stop scanning all devices |
-| `pauseScanningAll()` | Temporarily pause scanning |
 
 ```kotlin
 // Scan for beacons
@@ -70,12 +67,7 @@ bleManager.stopBeaconsScan()
 | `pairBeacon(beacon, subscriptionId, serialNumber)` | `Boolean` | Pair a beacon (suspend) |
 | `unpairBeacon(beacon)` | `Boolean` | Unpair a beacon (suspend) |
 | `isBeaconConnected(beacon)` | `Boolean` | Check if beacon is connected |
-| `isBLEDeviceConnect(macAddress)` | `Boolean` | Check if device is connected |
-| `allBLEDevicesConnected()` | `List<BluetoothPeripheral>` | Get all connected devices |
-| `singleBeaconConnection()` | `MutableLiveData<Boolean>` | Observe connection state |
 | `disconnectFromAllBeacons()` | `Unit` | Disconnect all beacons (suspend) |
-| `onBluetoothStateChanges(enabled)` | `Unit` | Handle BLE state changes |
-| `runAutoConnectionTask()` | `Unit` | Auto-connect to paired beacons |
 
 ```kotlin
 // Pair a beacon
@@ -109,8 +101,7 @@ if (bleManager.isBeaconConnected(beacon)) {
 |--------|---------|-------------|
 | `allBeacons()` | `List<ScopeBeacon>` | Get all beacons (suspend) |
 | `getBeacon(macAddress)` | `ScopeBeacon?` | Get beacon by MAC (suspend) |
-| `storeOrUpdateBeacon(beacon)` | `Boolean` | Save beacon to database (suspend) |
-| `deleteAllBeacons()` | `Unit` | Delete all beacons (suspend) |
+
 
 ```kotlin
 // Get all beacons
@@ -327,30 +318,6 @@ bleManager.runFirmwareUpdate()
 
 ---
 
-### MHub Operations
-
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `getAllMHubs()` | `List<MHubProcess>` | Get all MHub devices (suspend) |
-| `getMHub(macAddress)` | `MHubProcess?` | Get specific MHub (suspend) |
-| `storeOrUpdateMHub(mhub, preserveName)` | `Boolean` | Save MHub (suspend) |
-| `deleteMHub(mhub)` | `Unit` | Delete MHub (suspend) |
-| `deleteAllMHubs()` | `Unit` | Delete all MHubs (suspend) |
-| `enableMHubEngine(command)` | `Unit` | Send engine command |
-| `getUpdatedMHubProcesses()` | `List<MHubProcess>` | Get updated states |
-| `getMHubProcesses()` | `List<MHubProcess>` | Get MHub processes |
-
----
-
-### Configuration
-
-| Method | Description |
-|--------|-------------|
-| `onConfigurationChanges()` | Apply configuration changes |
-| `createBondWithDeviceFromBondingNotification(pinCode)` | Complete bonding with PIN |
-
----
-
 ## Event Responses
 
 All request methods trigger events via `IBFHelper.EventsReceiver`. Register your receiver before calling:
@@ -380,18 +347,9 @@ suspend fun pairBeacon(beacon: ScopeBeacon, subscriptionId: Int, subscriptionUni
 suspend fun unpairBeacon(beacon: ScopeBeacon): Boolean
 suspend fun allBeacons(): List<ScopeBeacon>
 suspend fun getBeacon(macAddress: String): ScopeBeacon?
-suspend fun storeOrUpdateBeacon(beacon: ScopeBeacon): Boolean
-suspend fun deleteAllBeacons()
 suspend fun disconnectFromAllBeacons()
 suspend fun downloadLatestFirmware(hardware: String, manufacturer: String): Any
 suspend fun updateBeaconFirmware(macAddress: String)
-suspend fun getAllMHubs(): List<MHubProcess>
-suspend fun getMHub(macAddress: String): MHubProcess?
-suspend fun storeOrUpdateMHub(mhubProcess: MHubProcess, preserveName: Boolean = true): Boolean
-suspend fun deleteMHub(mhubProcess: MHubProcess)
-suspend fun deleteAllMHubs()
-suspend fun onSBeaconConnected(macAddress: String): ScopeBeacon?
-suspend fun getBLEConnectedDeviceDate(macAddress: String): Long
 ```
 
 ### Regular Functions
@@ -402,15 +360,7 @@ These can be called from any context:
 fun startBeaconsScan()
 fun stopBeaconsScan()
 fun startQuickScan()
-fun startScanningAll()
-fun stopScanningAll()
-fun pauseScanningAll()
 fun isBeaconConnected(beacon: ScopeBeacon): Boolean
-fun isBLEDeviceConnect(macAddress: String): Boolean
-fun allBLEDevicesConnected(): List<BluetoothPeripheral>
-fun singleBeaconConnection(): MutableLiveData<Boolean>
-fun onBluetoothStateChanges(bluetoothEnabled: Boolean)
-fun runAutoConnectionTask()
 
 // Trip
 fun requestTripInformation(beaconMac: String)
@@ -447,19 +397,10 @@ fun stopForegroundBluetoothService()
 fun destroy()
 fun login()
 fun logout()
-fun onConfigurationChanges()
 
 // Firmware
 fun runFirmwareUpdate()
 fun onFirmwareUpdateCompleted()
-
-// MHub
-fun enableMHubEngine(enableEngineCommand: String)
-fun getUpdatedMHubProcesses(): List<MHubProcess>
-fun getMHubProcesses(): List<MHubProcess>
-
-// Bonding
-fun createBondWithDeviceFromBondingNotification(pinCode: String)
 ```
 
 ---
