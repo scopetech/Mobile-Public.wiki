@@ -291,8 +291,6 @@ data class ScopeBeacon(
     var lastAddress: String = ""
 ) {
     fun isInRange(): Boolean
-    fun getVehicleName(vehicles: List<InsuredVehicle>): String?
-    fun updateFromAccessoryBeacon(accessoryBeacon: AccessoryBeacon)
 }
 ```
 
@@ -310,51 +308,6 @@ data class ScopeBeacon(
 | `batteryVoltage` | Last known battery voltage |
 | `subscriptionId` | Associated subscription ID |
 | `subscriptionUnitSerialNumber` | Vehicle serial number |
-
-### AccessoryBeacon
-
-Lightweight beacon model for API communication.
-
-```kotlin
-data class AccessoryBeacon(
-    @SerializedName("Mac") var mac: String? = null,
-    @SerializedName("HardwareRevision") var hardwareRevision: String? = null,
-    @SerializedName("Manufacturer") var manufacturer: String? = null,
-    @SerializedName("FirmwareRevision") var firmwareRevision: String? = null,
-    var isPaired: Boolean = false,
-    @SerializedName("UUId") var uuid: String? = null,
-    @SerializedName("MajorId") var majorId: Int = 0,
-    @SerializedName("MinorId") var minorId: Int = 0,
-    var subscriptionId: Int = 0,
-    var subscriptionUnitSerialNumber: String? = null,
-    var licensePlate: String? = null
-)
-```
-
-### SDBeacon
-
-Simplified beacon model with proximity information.
-
-```kotlin
-data class SDBeacon(
-    var unitSerialNumber: String? = null,
-    val minorId: Int = 0,
-    val majorId: Int = 0,
-    private val distance: Double = 0.0
-) {
-    val proximity: BeaconProximity
-
-    enum class BeaconProximity(val value: Int) {
-        NotInRange(0),
-        Unknown(1),
-        Far(2),
-        Near(3),
-        Immediate(4)
-    }
-
-    fun isEqualTo(beacon: SDBeacon): Boolean
-}
-```
 
 ---
 
@@ -416,72 +369,6 @@ data class RealTimeDrivingBehaviorEvent(
     val stateFlags: DrivingBehaviorStateFlags,
     val timestamp: Long = System.currentTimeMillis()
 )
-```
-
----
-
-## MHub Models
-
-### MHubProcess
-
-MHub device entity for database storage.
-
-```kotlin
-@Entity(tableName = "mhubs")
-data class MHubProcess(
-    var unitId: String,
-    var mprofilerId: String,
-    @PrimaryKey var peripheralAddress: String,
-    var peripheralName: String,
-    var lastTimeScanned: Long,
-    var lastTimeConnected: Long,
-    var lastFirmwareUpdate: Long,
-    var bluetoothConnected: Boolean = false,
-    var socketConnected: Boolean = false,
-    val type: MHubType = MHubType.S837
-)
-
-enum class MHubType {
-    S837,
-    B369,
-    TELTONIKA
-}
-```
-
-### MHubTripState
-
-Trip state for MHub devices.
-
-```kotlin
-enum class MHubTripState {
-    NONE,
-    START,
-    ACTIVE,
-    INACTIVE,
-    END
-}
-```
-
-### MHubError
-
-Error information for MHub connections.
-
-```kotlin
-class MHubError(
-    val peripheral: BluetoothPeripheral?,
-    val error: MHubErrorType
-)
-
-enum class MHubErrorType {
-    SCAN_FAILED,
-    SCAN_STOPPED,
-    MANUAL_CONNECTION_FAILED,
-    MHUB_CONNECTION_LOST,
-    MISSING_UNIT_ID,
-    MISSING_MPROFILER_ID,
-    CONNECTION_TERMINATED_MIC_FAILURE,
-    DISCONNECTED
-}
 ```
 
 ---

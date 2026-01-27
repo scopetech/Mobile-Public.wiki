@@ -74,12 +74,6 @@ val isConnected = BLEManager.retrieveInstance(context).isBeaconConnected(beacon)
 val hasSingleConnection = BLEManager.retrieveInstance(context).singleBeaconConnection()
 ```
 
-### Get All Connected BLE Devices
-
-```kotlin
-val connectedDevices = BLEManager.retrieveInstance(context).allBLEDevicesConnected()
-```
-
 ---
 
 ## Connection Events
@@ -127,12 +121,12 @@ override fun onPause() {
 
 | Event | Description |
 |-------|-------------|
-| `MyCarDetected` | Paired beacon connected and recognized |
-| `MyCarNotDetected` | Paired beacon disconnected |
-| `onBeaconConnected(mac)` | Any beacon connected (legacy) |
-| `onBeaconDisconnected(mac)` | Any beacon disconnected (legacy) |
-| `onBeaconPaired(name)` | Beacon pairing completed (legacy) |
-| `onBeaconUnpaired(name)` | Beacon unpairing completed (legacy) |
+| `MyCarDetected` | Paired SBeacon connected and recognized |
+| `MyCarNotDetected` | Paired SBeacon disconnected |
+| `onBeaconConnected(mac)` | SBeacon connected |
+| `onBeaconDisconnected(mac)` | SBeacon disconnected |
+| `onBeaconPaired(name)` | SBeacon pairing completed |
+| `onBeaconUnpaired(name)` | SBeacon unpairing completed |
 
 ---
 
