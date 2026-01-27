@@ -57,18 +57,18 @@ CommunicationEventBus.subscribe(lifecycleScope) { event ->
 
 | Page | Description |
 |------|-------------|
-| [Installation](Android-SBeacon-Framework/Installation.md) | SDK setup, dependencies, and permissions |
-| [Initialization](Android-SBeacon-Framework/Initialization.md) | Application class setup and SDK configuration |
-| [Beacon Scanning](Android-SBeacon-Framework/Beacon-Scanning.md) | Discovering and listing SBeacon devices |
-| [Beacon Pairing](Android-SBeacon-Framework/Beacon-Pairing.md) | Pairing and connection management |
-| [Trip Management](Android-SBeacon-Framework/Trip-Management.md) | Trip lifecycle and data retrieval |
-| [Driving Behavior](Android-SBeacon-Framework/Driving-Behavior.md) | Harsh driving detection and configuration |
-| [Calibration](Android-SBeacon-Framework/Calibration.md) | Accelerometer calibration for accurate detection |
-| [Event Handling](Android-SBeacon-Framework/Event-Handling.md) | Subscribing to SDK events |
-| [Data Models](Android-SBeacon-Framework/Data-Models.md) | Model classes reference |
-| [API Reference](Android-SBeacon-Framework/API-Reference.md) | Complete method documentation |
-| [Troubleshooting](Android-SBeacon-Framework/Troubleshooting.md) | Common issues and solutions |
-| [Complete Example](Android-SBeacon-Framework/Complete-Example.md) | Full working implementation |
+| [Installation](Android-SBeacon-Framework-Installation) | SDK setup, dependencies, and permissions |
+| [Initialization](Android-SBeacon-Framework-Initialization) | Application class setup and SDK configuration |
+| [Beacon Scanning](Android-SBeacon-Framework-Beacon-Scanning) | Discovering and listing SBeacon devices |
+| [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing) | Pairing and connection management |
+| [Trip Management](Android-SBeacon-Framework-Trip-Management) | Trip lifecycle and data retrieval |
+| [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior) | Harsh driving detection and configuration |
+| [Calibration](Android-SBeacon-Framework-Calibration) | Accelerometer calibration for accurate detection |
+| [Event Handling](Android-SBeacon-Framework-Event-Handling) | Subscribing to SDK events |
+| [Data Models](Android-SBeacon-Framework-Data-Models) | Model classes reference |
+| [API Reference](Android-SBeacon-Framework-API-Reference) | Complete method documentation |
+| [Troubleshooting](Android-SBeacon-Framework-Troubleshooting) | Common issues and solutions |
+| [Complete Example](Android-SBeacon-Framework-Complete-Example) | Full working implementation |
 
 ---
 
