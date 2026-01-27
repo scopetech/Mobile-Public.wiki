@@ -99,7 +99,7 @@ override fun onTripStatusChanged(status: String) {
         "IDLE" -> Log.d("Trip", "No active trip")
         "START" -> Log.d("Trip", "Trip starting")
         "ACTIVE" -> Log.d("Trip", "Trip in progress")
-        "END" -> Log.d("Trip", "Trip ended")
+        "END" -> Log.d("Trip", "Trip ending")
         "TIMEOUT" -> Log.d("Trip", "Trip timed out")
     }
 }
@@ -396,6 +396,8 @@ class BeaconMonitorFragment : Fragment() {
     private val bleManager by lazy { BLEManager.retrieveInstance(requireContext()) }
     private var currentBeaconMac: String? = null
 
+    private var lastTripStatus: String? = null
+
     private val beaconEventsReceiver = object : IBFHelper.EventsReceiver() {
 
         override fun onBeaconConnected(mac: String) {
@@ -412,11 +414,15 @@ class BeaconMonitorFragment : Fragment() {
             binding.tripStatus.text = "Trip: $status"
             when (status) {
                 "ACTIVE" -> startTripMonitoring()
-                "END" -> {
-                    stopTripMonitoring()
-                    syncTripData()
+                "END" -> stopTripMonitoring()
+                "IDLE" -> {
+                    // Only sync when transitioning from END to IDLE
+                    if (lastTripStatus == "END") {
+                        syncTripData()
+                    }
                 }
             }
+            lastTripStatus = status
         }
 
         override fun onUnsyncedDataCounts(

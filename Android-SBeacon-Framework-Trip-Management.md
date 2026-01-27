@@ -19,16 +19,29 @@ Trips are automatically detected by the SBeacon based on motion detection. The t
 | `TIMEOUT` | Trip timed out |
 | `UNKNOWN` | Status not yet determined |
 
+**Trip Flow:** `IDLE` → `START` → `ACTIVE` → `END` → `IDLE`
+
+**Important:** Fetch trip data only when transitioning from `END` to `IDLE`. Track the previous trip status to detect this transition and avoid fetching data on repeated `IDLE` events. Fetching trip records before the status transitions back to `IDLE` may result in incomplete data.
+
 ---
 
 ## Subscribe to Trip Status
 
 ```kotlin
+private var lastTripStatus: TripStatus? = null
+
 private val eventsReceiver = object : IBFHelper.EventsReceiver() {
     override fun onTripStatusChanged(status: String) {
         lifecycleScope.launch(Dispatchers.Main) {
             val tripStatus = TripStatus.valueOf(status)
             updateTripStatusUI(tripStatus)
+
+            // Fetch trip data only when transitioning from END to IDLE
+            if (tripStatus == TripStatus.IDLE && lastTripStatus == TripStatus.END) {
+                syncCompletedTripData()
+            }
+
+            lastTripStatus = tripStatus
         }
     }
 }
