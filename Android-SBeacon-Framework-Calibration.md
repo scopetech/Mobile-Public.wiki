@@ -6,15 +6,31 @@ Calibration ensures accurate driving behavior detection by establishing a baseli
 
 ## Why Calibration Matters
 
-The SBeacon's accelerometer measures G-forces in three axes. Without calibration:
+The SBeacon's accelerometer measures G-forces in three axes (X, Y, Z) following the ISO8855 vehicle axis system. Without calibration:
 - Gravity may be incorrectly attributed to movement
 - Event detection thresholds will be inaccurate
 - False positives/negatives will occur
 
+### How Calibration Works
+
+Calibration fundamentally changes how incident thresholds are calculated:
+
+**Uncalibrated Mode:**
+- Threshold compared against: √(x² + y² + z²)
+- Includes the Z-axis gravity component (~1g when stationary)
+- Results in inaccurate detection as gravity interferes with motion detection
+
+**Calibrated Mode:**
+- Threshold compared against: √(x² + y²)
+- Excludes the Z-axis gravity component
+- Only horizontal plane motion (actual vehicle movement) is measured
+- Significantly more accurate event detection
+
 Calibration establishes:
 - The orientation of the beacon in the vehicle
-- The baseline gravity vector
+- The baseline gravity vector (typically Z-axis = 1g when stationary)
 - Proper axis mapping for driving events
+- A rotation matrix for correct force vector interpretation
 
 ---
 
@@ -22,10 +38,30 @@ Calibration establishes:
 
 Before calibrating:
 
-1. **Beacon must be paired** - See [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing.md)
+1. **Beacon must be paired** - See [Beacon Pairing](Android-SBeacon-Framework-Beacon-Pairing)
 2. **Beacon must be connected** - Ensure active BLE connection
-3. **Vehicle must be stationary** - Park on a level surface
-4. **Beacon must be mounted** - Install in final position
+3. **Vehicle must be stationary** - Park on a **level surface** (critical for accurate calibration)
+4. **Beacon must be properly mounted** - Install in final position following mounting guidelines below
+
+### Critical: Mounting Orientation
+
+**The SBeacon MUST be mounted vertically for proper calibration:**
+
+**Standard Mounting (Button Facing Up):**
+- Mount beacon vertically with **button facing up**
+- Adhesive pad should face toward the **vehicle front**
+- This is the default orientation requiring no post-processing
+
+**Logo Beacon Mounting (Button Facing Down):**
+- For beacons with logo markings, mount with **button facing down** (logo upright)
+- Adhesive pad should face toward the **vehicle front**
+- **Important:** This orientation requires X/Y axis inversion in post-processing
+- Consult with support if using logo beacons
+
+**Why Vertical Mounting Matters:**
+- Ensures Z-axis aligns with gravity (perpendicular to ground)
+- Allows calibration to establish proper baseline (Z ≈ 1g when stationary)
+- Enables accurate horizontal plane motion detection (X/Y axes)
 
 ---
 
@@ -88,9 +124,24 @@ private val eventsReceiver = object : IBFHelper.EventsReceiver() {
     override fun onAutoCalibrationReceived(mac: String) {
         Log.d("Calibration", "Calibration successful for $mac")
         // Beacon is now ready for driving behavior detection
+        // Calibration data is stored in beacon's flash memory
     }
 }
 ```
+
+### Step 4: Verify Calibration (Optional)
+
+After calibration completes, you can verify proper calibration by checking accelerometer readings when the vehicle is stationary:
+
+**Expected Values (Vehicle Stationary, Level Surface):**
+- **X-axis:** ≈ 0g (lateral - left/right motion)
+- **Y-axis:** ≈ 0g (longitudinal - forward/backward motion)
+- **Z-axis:** ≈ 1g (vertical - gravity)
+
+If values significantly deviate from this (e.g., Z-axis reads 0.5g or X/Y axes show constant non-zero values), the beacon may not be mounted vertically or calibration failed. In this case:
+1. Verify beacon is mounted vertically (not tilted)
+2. Check vehicle is on level surface
+3. Recalibrate
 
 ---
 
@@ -121,27 +172,74 @@ The calibration state is:
 
 ---
 
+## Technical Details
+
+### ISO8855 Vehicle Axis System
+
+The SBeacon uses the ISO8855 vehicle axis coordinate system:
+
+| Axis | Direction | Positive Value Indicates |
+|------|-----------|--------------------------|
+| **X** | Lateral | Right turn / Right-side impact |
+| **Y** | Longitudinal | Forward acceleration |
+| **Z** | Vertical | Upward motion / Away from ground |
+
+When properly calibrated and mounted vertically:
+- Gravity acts on the Z-axis (~1g downward = -1g or 1g depending on convention)
+- Vehicle motion affects X and Y axes
+- Horizontal plane forces √(x² + y²) are isolated from gravitational effects
+
+### Rotation Matrix and Orientation
+
+During calibration, the beacon:
+1. Enables the rotation bit (internal flag)
+2. Measures current accelerometer values
+3. Calculates a rotation matrix to map physical axes to vehicle axes
+4. Stores this matrix in flash memory
+
+This rotation matrix allows the beacon to:
+- Correctly interpret forces regardless of exact mounting angle
+- Compensate for minor mounting variations
+- Apply proper axis mapping for event detection
+
+**Note:** For logo beacons mounted button-down, X/Y axis inversion may be required in post-processing to correctly interpret lateral vs. longitudinal forces.
+
+---
+
 ## Best Practices
 
 ### Before Calibration
 
-1. **Park on level ground** - Avoid slopes or uneven surfaces
-2. **Stop the engine** - Minimize vibration
-3. **Mount the beacon firmly** - Loose mounting affects accuracy
-4. **Wait for settling** - Allow the beacon to stabilize after mounting
+1. **Mount the beacon vertically** - Button facing up (or down for logo beacons), adhesive toward vehicle front
+2. **Ensure firm mounting** - Beacon must not wobble or move; use proper adhesive surface
+3. **Park on level ground** - Vehicle must be on a completely level surface, not on a slope
+4. **Stop the engine** - Minimize vibration during calibration
+5. **Wait for settling** - Allow 10-30 seconds after mounting for beacon to stabilize
+6. **Verify BLE connection** - Beacon must be connected before starting calibration
 
 ### Beacon Placement
 
-For optimal driving behavior detection:
+**Critical Requirement: The beacon MUST be mounted vertically (button up/down) for proper calibration.**
 
-| Placement | Pros | Cons |
-|-----------|------|------|
-| Behind rearview mirror | Protected, stable | May block driver view |
-| On dashboard | Easy access | Sun exposure |
-| In glovebox | Protected | May muffle signals |
-| OBD port area | Near center | Access limitations |
+For optimal driving behavior detection, choose a location that:
+1. **Allows vertical mounting** (perpendicular to ground)
+2. Has a stable, flat vertical surface for adhesive mounting
+3. Minimizes vibration from other vehicle components
+4. Maintains good BLE signal to the phone
 
-**Recommended:** Behind the rearview mirror or in the OBD port area for best accelerometer readings.
+**Recommended Locations:**
+
+| Location | Notes |
+|----------|-------|
+| **Behind rearview mirror** | ✓ Vertical surface available<br>✓ Protected and stable<br>✓ Near vehicle center<br>⚠ Ensure doesn't obstruct driver view |
+| **OBD port area** | ✓ Near vehicle center<br>✓ Usually has vertical mounting surfaces<br>⚠ May require custom mounting bracket |
+| **A-pillar trim** | ✓ Vertical surface<br>✓ Good stability<br>⚠ Check for airbag interference |
+
+**Avoid:**
+- Dashboard (usually horizontal, not vertical)
+- Glovebox (enclosed, may block signal)
+- Under seats (horizontal orientation, signal blockage)
+- Any location requiring horizontal mounting
 
 ### After Calibration
 
@@ -178,10 +276,22 @@ For optimal driving behavior detection:
 **Problem:** False positives or missed events
 
 **Solutions:**
-1. Recalibrate with vehicle on level surface
-2. Check if beacon has moved since calibration
-3. Verify beacon is firmly mounted (no wobble)
-4. Adjust detection thresholds (see [Driving Behavior](Driving-Behavior.md))
+1. **Verify vertical mounting** - Beacon must be mounted vertically (button up/down), not horizontally
+2. Check accelerometer readings when stationary (X≈0, Y≈0, Z≈1)
+3. Recalibrate with vehicle on level surface
+4. Check if beacon has moved since calibration
+5. Verify beacon is firmly mounted (no wobble)
+6. Adjust detection thresholds (see [Driving Behavior](Android-SBeacon-Framework-Driving-Behavior))
+
+### Incorrect Accelerometer Readings
+
+**Problem:** Z-axis doesn't read ~1g when stationary, or X/Y axes show constant non-zero values
+
+**Solutions:**
+1. **Check mounting orientation** - Beacon likely not mounted vertically
+2. Verify vehicle is on level surface during calibration
+3. Remount beacon in vertical orientation (button up/down)
+4. Recalibrate after correcting mounting position
 
 ### `isCalibrated` Shows False After Calibration
 
