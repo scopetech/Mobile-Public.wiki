@@ -5,7 +5,7 @@
 * [Android PortalApiBase framework documentation ‐ 5 June, 2024](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-framework)
     * [Android PortalApiBase SDK Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-SDK-Release-Notes)
 * [Android Wellness framework documentation - 15 Sep, 2025](https://github.com/scopetech/Mobile-Public/wiki/Android-Wellness-framework-documentation-‐-15th-September,-2025)
-* [Android SBeacon framework documentation - 27 Jan, 2026](https://github.com/scopetech/Mobile-Public/wiki/Android-SBeacon-framework.md)
+* [Android SBeacon framework documentation - 27 Jan, 2026](https://github.com/scopetech/Mobile-Public/wiki/Android-SBeacon-Framework)
 * [iOS SDApiManager framework documentation - 28 May, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
     * [iOS SDApiManager framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-framework-%E2%80%90-Release-Notes)
 * [iOS SmartDrive framework documentation - 11 Jan, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
