@@ -112,10 +112,10 @@ bleManager.requestAccelerometerCalibration(beaconMac)
 
 The calibration process:
 1. Enables the rotation bit (internal prerequisite)
-2. Waits 500ms for command completion
-3. Initiates auto-calibration
-4. Beacon measures baseline accelerometer values
-5. Stores calibration data in flash memory
+2. Initiates auto-calibration (command 10 11)
+3. Beacon measures baseline accelerometer values
+4. Calculates rotation angles
+5. Stores calibration data and rotation angles in flash memory
 
 ### Step 3: Handle Completion
 
@@ -176,33 +176,30 @@ The calibration state is:
 
 ### ISO8855 Vehicle Axis System
 
-The SBeacon uses the ISO8855 vehicle axis coordinate system:
-
-| Axis | Direction | Positive Value Indicates |
-|------|-----------|--------------------------|
-| **X** | Lateral | Right turn / Right-side impact |
-| **Y** | Longitudinal | Forward acceleration |
-| **Z** | Vertical | Upward motion / Away from ground |
+The SBeacon accelerometer axes can be configured to align with the ISO8855:2011 Vehicle Axis System standard. This standard defines X (lateral), Y (longitudinal), and Z (vertical) axes relative to the vehicle body frame.
 
 When properly calibrated and mounted vertically:
-- Gravity acts on the Z-axis (~1g downward = -1g or 1g depending on convention)
-- Vehicle motion affects X and Y axes
+- Z-axis aligns with gravity (~1g when stationary)
+- X and Y axes measure horizontal plane motion
 - Horizontal plane forces √(x² + y²) are isolated from gravitational effects
+
+**Note:** The SBeacon default axes align with Android's Automotive Sensor implementation. A configuration bit can enable ISO8855:2011 alignment if required.
 
 ### Rotation Matrix and Orientation
 
 During calibration, the beacon:
-1. Enables the rotation bit (internal flag)
-2. Measures current accelerometer values
-3. Calculates a rotation matrix to map physical axes to vehicle axes
-4. Stores this matrix in flash memory
+1. Enables the rotation bit (Bit 4 in accelerometer configuration)
+2. Triggers auto-calibration (command 10 11)
+3. Calculates rotation angles (alpha, beta, gamma) for X, Y, Z axes
+4. Persists the rotation angles and calibration flag to flash memory
 
-This rotation matrix allows the beacon to:
-- Correctly interpret forces regardless of exact mounting angle
-- Compensate for minor mounting variations
-- Apply proper axis mapping for event detection
+When rotation is enabled, all accelerometer values are rotated by the configured angles before being used for event detection.
 
-**Note:** For logo beacons mounted button-down, X/Y axis inversion may be required in post-processing to correctly interpret lateral vs. longitudinal forces.
+**Button-Down Mounting (Logo Beacons):**
+- For beacons with logos, button faces down (logo upright)
+- X and Y axis values will be inverted after calibration
+- Correction must be applied in post-processing: x_corrected = -x, y_corrected = -y, z_corrected = z
+- This corresponds to a rotation matrix with -1 multipliers on X and Y axes
 
 ---
 
@@ -214,32 +211,20 @@ This rotation matrix allows the beacon to:
 2. **Ensure firm mounting** - Beacon must not wobble or move; use proper adhesive surface
 3. **Park on level ground** - Vehicle must be on a completely level surface, not on a slope
 4. **Stop the engine** - Minimize vibration during calibration
-5. **Wait for settling** - Allow 10-30 seconds after mounting for beacon to stabilize
-6. **Verify BLE connection** - Beacon must be connected before starting calibration
+5. **Verify BLE connection** - Beacon must be connected before starting calibration
 
 ### Beacon Placement
 
-**Critical Requirement: The beacon MUST be mounted vertically (button up/down) for proper calibration.**
+**Critical Requirement: The beacon must be mounted to the windshield in a vertical orientation (button up/down) for proper calibration.**
 
-For optimal driving behavior detection, choose a location that:
-1. **Allows vertical mounting** (perpendicular to ground)
-2. Has a stable, flat vertical surface for adhesive mounting
-3. Minimizes vibration from other vehicle components
-4. Maintains good BLE signal to the phone
+Mounting requirements:
+1. **Vertical orientation** - Beacon must be perpendicular to ground (not tilted or horizontal)
+2. **Windshield mounting** - Use adhesive to attach to windshield
+3. **Button orientation** - Button facing up (standard) or down (logo beacons)
+4. **Adhesive pad direction** - Should face toward vehicle front
+5. **Stable surface** - Ensure beacon is firmly attached and will not wobble or move
 
-**Recommended Locations:**
-
-| Location | Notes |
-|----------|-------|
-| **Behind rearview mirror** | ✓ Vertical surface available<br>✓ Protected and stable<br>✓ Near vehicle center<br>⚠ Ensure doesn't obstruct driver view |
-| **OBD port area** | ✓ Near vehicle center<br>✓ Usually has vertical mounting surfaces<br>⚠ May require custom mounting bracket |
-| **A-pillar trim** | ✓ Vertical surface<br>✓ Good stability<br>⚠ Check for airbag interference |
-
-**Avoid:**
-- Dashboard (usually horizontal, not vertical)
-- Glovebox (enclosed, may block signal)
-- Under seats (horizontal orientation, signal blockage)
-- Any location requiring horizontal mounting
+**Important:** Any location requiring horizontal mounting is not suitable. The beacon requires a vertical mounting surface on the windshield for proper accelerometer calibration.
 
 ### After Calibration
 
