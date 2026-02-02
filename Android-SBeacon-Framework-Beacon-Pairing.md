@@ -1,6 +1,6 @@
 # Beacon Pairing
 
-**SBeacon SDK v1.6.10**
+**SBeacon SDK v1.6.13**
 
 This guide covers pairing and unpairing SBeacon devices, connection management, and monitoring connection state.
 
