@@ -1,6 +1,6 @@
 # Initialization
 
-**SBeacon SDK v1.6.10**
+**SBeacon SDK v1.6.13**
 
 This guide covers SDK initialization, Application class setup, and permission handling.
 
