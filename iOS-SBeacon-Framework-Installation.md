@@ -29,7 +29,7 @@ This guide covers framework integration, dependency configuration, and required 
    ```
    https://github.com/scopetech/BeaconFrameworkSPM-iOS
    ```
-4. Select version `1.0.5` (or latest)
+4. Select version `1.0.8` (or latest)
 5. Click **Add Package**
 
 **Step 2: Add to Target**
