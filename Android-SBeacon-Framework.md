@@ -1,6 +1,6 @@
 # SBeacon SDK Documentation
 
-**Version 1.6.10**
+**Version 1.6.13**
 
 Welcome to the SBeacon SDK documentation for Android. This SDK enables your Android application to communicate with SBeacon Bluetooth Low Energy (BLE) devices for trip tracking, driving behavior analysis, and incident detection.
 

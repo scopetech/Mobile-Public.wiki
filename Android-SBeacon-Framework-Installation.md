@@ -1,6 +1,6 @@
 # Installation
 
-**SBeacon SDK v1.6.10**
+**SBeacon SDK v1.6.13**
 
 This guide covers SDK installation, dependency configuration, and required permissions.
 
@@ -61,7 +61,7 @@ In your app's `build.gradle.kts`:
 ```kotlin
 dependencies {
     // SBeacon SDK
-    implementation("com.scopetechnology:ble:1.6.10")
+    implementation("com.scopetechnology:ble:1.6.13")
 
     // Required dependencies
     implementation("com.jakewharton.timber:timber:5.0.1")  // Logging (recommended)

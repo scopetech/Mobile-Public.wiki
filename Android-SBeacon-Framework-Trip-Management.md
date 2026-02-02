@@ -1,6 +1,6 @@
 # Trip Management
 
-**SBeacon SDK v1.6.10**
+**SBeacon SDK v1.6.13**
 
 This guide covers trip lifecycle management, status monitoring, and retrieving trip data from SBeacon devices.
 
