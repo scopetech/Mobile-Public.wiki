@@ -1,6 +1,6 @@
 # Beacon Scanning
 
-**SBeacon SDK v1.6.10**
+**SBeacon SDK v1.6.13**
 
 This guide covers scanning for SBeacon devices, retrieving scan results, and best practices for battery efficiency.
 
