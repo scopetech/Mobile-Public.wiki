@@ -131,35 +131,6 @@ Enable background BLE communication by adding the `bluetooth-central` background
 
 ---
 
-## Troubleshooting
-
-### "No such module 'BLEFramework'" Error
-
-**Solution:**
-1. Clean build folder (⌘ + Shift + K)
-2. Reset package caches: **File → Packages → Reset Package Caches**
-3. Rebuild project
-
-### Package Not Found
-
-**Solution:**
-- Verify the repository URL: `https://github.com/scopetech/BeaconFrameworkSPM-iOS`
-- Check your internet connection
-- Try removing and re-adding the package
-
-### "Missing Required Entitlement" Error
-
-- Verify background modes are configured in Info.plist
-- Check **Signing & Capabilities** tab has **Background Modes** capability
-- Ensure `bluetooth-central` is checked
-
-### Framework Not Embedded
-
-1. Go to target **General** tab
-2. Under **Frameworks, Libraries, and Embedded Content**, ensure `BLEFramework` is set to **Embed & Sign** (not **Do Not Embed**)
-
----
-
 ## Minimum Configuration Checklist
 
 Before proceeding, verify you have:
