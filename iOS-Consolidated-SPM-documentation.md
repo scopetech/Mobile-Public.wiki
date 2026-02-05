@@ -50,7 +50,7 @@ The version will update from 1.0.0 to any 1.x.x release, but not to 2.0.0
 
 Click "Add Package".
 
-### 1.3. Verify Installation
+### 1.2. Verify Installation
 
 1. In the Project Navigator (left sidebar), select your **project** (the blue icon at the top)
 2. In the project editor, select the **project** (not a target) from the left section
@@ -58,7 +58,7 @@ Click "Add Package".
 4. You should see **ConsolidatedSPM-iOS** listed with its version
 
 
-### 1.4. Usage in Code
+### 1.3. Usage in Code
 
 You can now import all frameworks with a single import statement in your Swift files (e.g., ViewController.swift):
 
