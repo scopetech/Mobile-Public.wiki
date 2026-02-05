@@ -50,6 +50,13 @@ The version will update from 1.0.0 to any 1.x.x release, but not to 2.0.0
 
 Click "Add Package".
 
+#### Step 6.
+
+If Github access is not added, please create New personal access token (classic) and connect 
+ 
+<img width="1117" height="774" alt="Screenshot 2026-02-05 at 18 10 40" src="https://github.com/user-attachments/assets/6eea9337-f1ff-434e-98d4-89c153820929" />
+
+
 ### 1.2. Verify Installation
 
 1. In the Project Navigator (left sidebar), select your **project** (the blue icon at the top)
