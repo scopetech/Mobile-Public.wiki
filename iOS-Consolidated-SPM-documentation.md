@@ -120,7 +120,7 @@ To see which version you're currently using:
 
 **1.** **SCPSmartDrive** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
 
-**2.** ** TripWrapper_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+**2.** ** TripWrapper_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/TripWrapper-iOS-SDK)
 
 **3.** **SDApiManager** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
 
