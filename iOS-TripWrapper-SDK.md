@@ -88,3 +88,32 @@ All methods are **@objc optional**. Implement only the notifications your app ne
 
 <img width="472" height="285" alt="image" src="https://github.com/user-attachments/assets/4ae34f76-2916-43a0-891a-0160df151580" />
 
+## 5. TripRecord Data Model
+
+TripRecord is the read-only data object passed to your delegate and returned by all query methods.
+
+<img width="471" height="271" alt="image" src="https://github.com/user-attachments/assets/29b2f219-f881-42db-80ea-743a30a78c71" />
+
+## 6. TripWrapper API Reference
+
+### 6.1 Initialisation
+
+<img width="472" height="162" alt="image" src="https://github.com/user-attachments/assets/11a26674-c20a-4741-b10b-faa29f470ce9" />
+
+Call once, early in your application lifecycle. Calling initialize() a second time is a no-op.
+
+### 6.2 Trip Access
+
+<img width="472" height="225" alt="image" src="https://github.com/user-attachments/assets/75eda950-77f8-4209-9aef-715bcb6f74d4" />
+
+Call once, early in your application lifecycle. Calling initialize() a second time is a no-op.
+
+
+### 6.3 Trip Actions
+
+<img width="472" height="203" alt="image" src="https://github.com/user-attachments/assets/e56ba412-bf61-4874-b346-8c0ae6f2a32d" />
+
+### 6.4 Diagnostics
+
+<img width="472" height="244" alt="image" src="https://github.com/user-attachments/assets/c7ce6415-23e7-4063-8f82-452fac6a7261" />
+
