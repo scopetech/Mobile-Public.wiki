@@ -6,9 +6,11 @@ ConsolidatedSPM-iOS is a Swift Package that provides unified access to multiple 
 
 * **BLEFramework** - Bluetooth Low Energy functionality
 * **SCPSmartDrive** - SmartDrive integration
+* **TripWrapper_iOS** - the integration layer between your iOS application and the SCPSmartDrive trip-recording framework
 * **SDApiManager** - API management
 * **BiosenseSignal** - Biosense signal processing
 * **Wellness_iOS** - Wellness features
+
 
 This guide will walk you through adding the package to your Xcode project and using it in your code.
 
@@ -118,6 +120,8 @@ To see which version you're currently using:
 
 **1.** **SCPSmartDrive** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
 
-**2.** **SDApiManager** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+**2.** ** TripWrapper_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
 
-**3.** **Wellness_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
+**3.** **SDApiManager** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+
+**4.** **Wellness_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
