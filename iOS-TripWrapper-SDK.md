@@ -12,6 +12,7 @@ TripWrapper is a Swift SDK that acts as the integration layer between your iOS a
 
 ### 1.2. Architecture
 TripWrapper sits between the SCPSmartDrive SDK and your application, acting as the single owner of all trip-related SDK callbacks.
+
 <img width="472" height="202" alt="image" src="https://github.com/user-attachments/assets/c0654f03-3dec-494d-a644-84005fbb8eca" />
 
 ⚠️  Critical rule: only TripWrapper may register as SCPSmartDriveManagerDelegate. Registering any other class as a delegate for trip lifecycle events will cause missed or duplicate callbacks.
@@ -186,11 +187,5 @@ Use this checklist before submitting your integration for review.
 <li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Diagnostic report generation tested and output reviewed</li>
 </ul>
 <p style="margin: 0.0px 0.0px 2.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
-
---
-
-
-
 <br class="Apple-interchange-newline">
-
 <img width="472" height="29" alt="image" src="https://github.com/user-attachments/assets/e5db8f1f-2a14-4d4c-8e8a-2ec949b162e7" />
