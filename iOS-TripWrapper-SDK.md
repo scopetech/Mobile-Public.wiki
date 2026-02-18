@@ -117,3 +117,24 @@ Call once, early in your application lifecycle. Calling initialize() a second ti
 
 <img width="472" height="244" alt="image" src="https://github.com/user-attachments/assets/c7ce6415-23e7-4063-8f82-452fac6a7261" />
 
+## 7. Migrating from Direct SCPSmartDrive Integration
+
+If your app previously used SCPSmartDriveManagerDelegate directly, follow this guide to migrate cleanly.
+
+## 7.1 Key Rule
+
+<img width="472" height="44" alt="image" src="https://github.com/user-attachments/assets/3ccce251-f6ef-40c5-b94d-77be43f559bd" />
+
+## 7.2 Migration Steps
+
+1. Remove all SCPSmartDriveManagerDelegate conformances except TripWrapper’s
+2. Remove any addNewDelegateObject() calls that register non-TripWrapper objects for trip events
+3. Remove all local trip sending, retry, and lifecycle logic (TripWrapper owns this now)
+4. Create your TripCoordinator class implementing all TripWrapper protocols
+5. Call TripWrapper.shared.initialize() in AppDelegate
+6. Implement TripWrapperDelegate on AppDelegate (or a dedicated class)
+7. Replace all SCPSmartDriveManager trip access calls with TripWrapper equivalents
+
+## 7.3 API Mapping
+
+<img width="472" height="156" alt="image" src="https://github.com/user-attachments/assets/568ca2df-67bd-442b-82d4-ada8cde3c962" />
