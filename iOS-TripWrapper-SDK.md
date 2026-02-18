@@ -138,3 +138,58 @@ If your app previously used SCPSmartDriveManagerDelegate directly, follow this g
 ## 7.3 API Mapping
 
 <img width="472" height="156" alt="image" src="https://github.com/user-attachments/assets/568ca2df-67bd-442b-82d4-ada8cde3c962" />
+
+## 8. Integration Checklist
+
+Use this checklist before submitting your integration for review.
+
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Installation</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>All Swift packages are added to the project</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Info.plist contains NSLocationAlwaysAndWhenInUseUsageDescription</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Background Modes: Location updates and Background fetch enabled</li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Initialisation</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>TripWrapper.shared.initialize() called in didFinishLaunchingWithOptions</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>All four required protocols provided (APIManager, Logger, DeviceID, Config)</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>TripWrapper.shared.delegate set before any trip can start</li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Architecture</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Only TripWrapper implements SCPSmartDriveManagerDelegate</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>No addNewDelegateObject() calls for other classes in trip lifecycle</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>No local trip sending or retry logic in app code</li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Notifications (if applicable)</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Notification permission requested at app launch</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>TripNotificationDelegate checks application state before scheduling</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>cancelTripEndNotification() implemented if scheduleTripEndNotification() is</li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Testing</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>TripWrapper.shared.getDiagnostics().isHealthy returns true</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>TripWrapper.shared.getMissingProtocols() returns empty array</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>A full trip (start → drive → stop → upload) verified on a real device</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Failed trip retry verified (disable network, complete trip, re-enable)</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Background notification verified with app in background</li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+<p style="margin: 0.0px 0.0px 5.0px 0.0px; font: 14.0px Arial; color: #2560a7"><b>Logging</b></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>LoggingProtocol implementation routes all events to your log store</li>
+<li style="margin: 0.0px 0.0px 2.0px 0.0px; font: 11.0px Arial; color: #141414"><span style="font: 10.0px 'Times New Roman'; color: #000000"></span>Diagnostic report generation tested and output reviewed</li>
+</ul>
+<p style="margin: 0.0px 0.0px 2.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
+
+✅ When all boxes are checked, your TripWrapper integration is production ready.
+--
+
+
+
+<br class="Apple-interchange-newline">
