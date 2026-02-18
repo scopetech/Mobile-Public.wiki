@@ -187,9 +187,10 @@ Use this checklist before submitting your integration for review.
 </ul>
 <p style="margin: 0.0px 0.0px 2.0px 0.0px; font: 10.0px 'Times New Roman'; color: #000000; min-height: 11.0px"><br></p>
 
-✅ When all boxes are checked, your TripWrapper integration is production ready.
 --
 
 
 
 <br class="Apple-interchange-newline">
+
+<img width="472" height="29" alt="image" src="https://github.com/user-attachments/assets/e5db8f1f-2a14-4d4c-8e8a-2ec949b162e7" />
