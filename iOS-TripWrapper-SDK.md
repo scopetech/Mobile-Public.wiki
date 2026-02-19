@@ -1,6 +1,6 @@
 ## 1. Overview
 
-TripWrapper is a Swift SDK that acts as the integration layer between your iOS application and the SCPSmartDrive trip-recording framework. It handles the full trip lifecycle — detection, recording, validation, and server upload — so your application code stays clean and focused on user experience.
+**TripWrapper** is a Swift SDK that acts as the integration layer between your iOS application and the SCPSmartDrive trip-recording framework. It handles the full trip lifecycle — detection, recording, validation, and server upload — so your application code stays clean and focused on user experience.
 
 ### 1.1. What TripWrapper Does
 * Implements SCPSmartDriveManagerDelegate so your app code never needs to
@@ -15,7 +15,7 @@ TripWrapper sits between the SCPSmartDrive SDK and your application, acting as t
 
 <img width="472" height="202" alt="image" src="https://github.com/user-attachments/assets/c0654f03-3dec-494d-a644-84005fbb8eca" />
 
-⚠️  Critical rule: only TripWrapper may register as SCPSmartDriveManagerDelegate. Registering any other class as a delegate for trip lifecycle events will cause missed or duplicate callbacks.
+⚠️  **Critical rule**: only TripWrapper may register as SCPSmartDriveManagerDelegate. Registering any other class as a delegate for trip lifecycle events will cause missed or duplicate callbacks.
 
 ## 2. Requirements
 
@@ -93,7 +93,7 @@ All methods are **@objc optional**. Implement only the notifications your app ne
 
 TripRecord is the read-only data object passed to your delegate and returned by all query methods.
 
-<img width="471" height="271" alt="image" src="https://github.com/user-attachments/assets/29b2f219-f881-42db-80ea-743a30a78c71" />
+<img width="472" height="284" alt="image" src="https://github.com/user-attachments/assets/252d26c6-795f-488f-9725-9f4888ea8792" />
 
 ## 6. TripWrapper API Reference
 
