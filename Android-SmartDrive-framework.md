@@ -184,6 +184,9 @@ If enabled `true` framework will try to send failed trips automatically when nex
 SCPSmartDriveManager.getInstance(context).resendFailedTrips(true)
 ```
 
+> [!WARNING]
+> This feature only retries failed trips when the **next trip is successfully sent**. If no subsequent trip succeeds (e.g., user stops driving, persistent network issues), failed trips will remain in the local database indefinitely. For guaranteed delivery, implement your own retry logic — see [Section 4.8. Retry Failed Trips](#48-retry-failed-trips).
+
 ####            2.1.6. End Trip Timer
 
 Our solution uses trip end timer to validate if trip has truly finished (compared to heavy traffic with no movement for longer period of time). Trip end timer does not change recorded trip actual time range.
@@ -430,12 +433,14 @@ SCPSmartDriveManager.getInstance(this).sendAllTrips() // Send all trips
 
 ###	4.6. Update Processing Trips
 
-Trip processing is usually done when the app is opened. It double checks if there is any trip locally that was not sent to Server side - if there is, it will re-send it and clear local data once done.
-
+This method checks if sent trips have finished processing on the server and are available via the trip API. It also recovers trips stuck in intermediate states or not properly finalized. It is recommended to call this when the app is opened.
 
 ```kotlin
 TripManagementHelper.getInstance(this).checkProcessingTrips()
 ```
+
+> [!NOTE]
+> This method does not retry trips that are marked as failed to send. For that, see [Section 4.8. Retry Failed Trips](#48-retry-failed-trips).
 
 ###	4.7. Observe Trip Start/Stop
 
@@ -453,6 +458,44 @@ with (TripManagementHelper.getInstance(context)) {
         }
     })
     startHelper()
+}
+```
+
+###	4.8. Retry Failed Trips
+
+Trips can fail to send due to server timeouts, network issues, or the app process being killed by Android (e.g., thermal throttling, battery optimization) during transmission. In these cases, trips are marked as `FAILED_TO_SEND` in the local database.
+
+The built-in `resendFailedTrips` feature (see [Section 2.1.5](#215-auto-resend-failed-trips)) only retries failed trips after the **next successful** trip send. If no subsequent trip succeeds, failed trips remain unsent indefinitely.
+
+To ensure reliable delivery, it is recommended to implement retry logic when the app comes to foreground:
+
+```kotlin
+// In your main Activity's onResume()
+override fun onResume() {
+    super.onResume()
+
+    val smartDriveManager = SCPSmartDriveManager.getInstance(this)
+    val unsentTrips = smartDriveManager.allUnsentTrips
+
+    if (unsentTrips.isNotEmpty()) {
+        smartDriveManager.sendAllTrips()
+    }
+}
+```
+
+> [!TIP]
+> `sendAllTrips()` is safe to call even when there are no unsent trips. It is also recommended to call `checkProcessingTrips()` alongside retry logic after app restarts to recover any trips stuck in intermediate states.
+
+To monitor unsent trip count and react when sending completes:
+
+```kotlin
+with (TripManagementHelper.getInstance(context)) {
+    unsentTripCount.observe(viewLifecycleOwner) {
+        // React to unsent trip count changes
+    }
+    tripSendingFinished.observe(viewLifecycleOwner) {
+        // Called when trip sending finishes
+    }
 }
 ```
 
