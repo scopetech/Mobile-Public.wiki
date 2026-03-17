@@ -178,7 +178,7 @@ SCPSmartDriveManager.getInstance(context).isTripAutoSendingEnabled = true
 
 ####		2.1.5. Auto Resend Failed Trips
 
-If enabled `true` framework will try to send failed trips automatically. 
+If enabled `true` framework will try to send failed trips automatically when next successful trip is sent.
 
 ```kotlin
 SCPSmartDriveManager.getInstance(context).resendFailedTrips(true)
