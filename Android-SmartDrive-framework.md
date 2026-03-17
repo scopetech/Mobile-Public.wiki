@@ -486,6 +486,16 @@ override fun onResume() {
 > [!TIP]
 > `sendAllTrips()` is safe to call even when there are no unsent trips. It is also recommended to call `checkProcessingTrips()` alongside retry logic after app restarts to recover any trips stuck in intermediate states.
 
+If your app uses Mode of Transport (MOT) feature, use `sendAllUnsentTrips()` instead and pass your MOT configuration. This method will postpone sending trips that have incomplete MOT reports — where API calls to validate trip locations may have failed and it is not yet confirmed that the trip was driven by a vehicle rather than another mode of transport.
+
+```kotlin
+val motEnabled = true
+val motSkipTrips = setOf("Public", "Railway") // MOT types to exclude
+val manualSendingDeadline: DateTime? = null // null to send all, or set a cutoff date
+
+smartDriveManager.sendAllUnsentTrips(motEnabled, motSkipTrips, manualSendingDeadline)
+```
+
 To monitor unsent trip count and react when sending completes:
 
 ```kotlin
