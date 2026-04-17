@@ -44,6 +44,7 @@
 
 **Consolidated SPM**
 - [[Documentation|iOS-Consolidated-SPM-documentation]]
+- [[Release Notes|iOS-Consolidated-SPM-‐-Release-Notes]]
 
 **SBeacon**
 - [[Overview|iOS-SBeacon-Framework]]
