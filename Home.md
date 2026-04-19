@@ -1,6 +1,6 @@
 # Scope Technology Frameworks
 
-# Android
+## Android Frameworks
 
 * [Android SmartDrive framework documentation - 15 Mar, 2024](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework)
     * [Android SmartDrive framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)
@@ -10,7 +10,7 @@
 * [Android SBeacon framework documentation - 27 Jan, 2026](https://github.com/scopetech/Mobile-Public/wiki/Android-SBeacon-Framework)
 
 
-# iOS
+## iOS Frameworks
 
 
 * [iOS SDApiManager framework documentation - 28 May, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
