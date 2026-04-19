@@ -42,7 +42,7 @@
 **SmartDrive**
 - [[Framework|iOS-SmartDrive-framework]]
 - [[Release Notes|iOS-SmartDrive-framework-‐-Release-Notes]]
-- SCPSmartDriveSPM-iOS - Releases (https://github.com/scopetech/SCPSmartDriveSPM-iOS)
+- [SCPSmartDriveSPM-iOS - Releases](https://github.com/scopetech/SCPSmartDriveSPM-iOS)
 
 **Consolidated SPM**
 - [[Documentation|iOS-Consolidated-SPM-documentation]]
