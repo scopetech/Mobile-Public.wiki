@@ -37,14 +37,16 @@
 **SDApiManager**
 - [[Framework|iOS-SDApiManager-Framework]]
 - [[Release Notes|iOS-SDApiManager-framework-‐-Release-Notes]]
+- [SDApiManagerSPM-iOS - Releases](https://github.com/scopetech/SDApiManagerSPM-iOS/releases)
 
 **SmartDrive**
 - [[Framework|iOS-SmartDrive-framework]]
 - [[Release Notes|iOS-SmartDrive-framework-‐-Release-Notes]]
+- SCPSmartDriveSPM-iOS - Releases (https://github.com/scopetech/SCPSmartDriveSPM-iOS)
 
 **Consolidated SPM**
 - [[Documentation|iOS-Consolidated-SPM-documentation]]
-- [[Release Notes|iOS-Consolidated-SPM-‐-Release-Notes]]
+- [ConsolidatedSPM-iOS - Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases/tag/1.0.23)
 
 **SBeacon**
 - [[Overview|iOS-SBeacon-Framework]]
@@ -58,3 +60,4 @@
 - [[Event Handling|iOS-SBeacon-Framework-Event-Handling]]
 - [[Data Models|iOS-SBeacon-Framework-Data-Models]]
 - [[API Reference|iOS-SBeacon-Framework-API-Reference]]
+- [BLEFrameworkSPM-iOS - Releases](https://github.com/scopetech/BLEFrameworkSPM-iOS/releases/tag/1.0.5)
