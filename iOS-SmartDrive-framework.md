@@ -117,6 +117,14 @@ UserDefaults.standard.set(300, forKey: "kSettingsTripEndThreshold") //Example fo
 Mode of Transport is clever solution to avoid trip recording on pre-defined transport types. For instance, if you want to avoid public transport buses or trains, you can configure so and framework will discard them. By default - disabled.
 
 ```swift
+let motSkipTrip = [
+    "Air", // Airplane
+    "Water", // Boats, jet skis
+    "Public", // Bus, trams etc.
+    "Rail", // Train
+    "OffRoad" // OffRoad. Available from v1.1.9
+]
+
 SCPSmartDriveManager.sharedInstance().configureMOT(withIsMOTEnabled: true,
                                                             motSkipTrip: ["Air", "Water", "Rail", "Public"],
                                                             elevationKey: "",
