@@ -121,12 +121,12 @@ let motSkipTrip = [
     "Air", // Airplane
     "Water", // Boats, jet skis
     "Public", // Bus, trams etc.
-    "Rail", // Train
+    "Railway", // Train
     "OffRoad" // OffRoad. Available from v1.1.9
 ]
 
 SCPSmartDriveManager.sharedInstance().configureMOT(withIsMOTEnabled: true,
-                                                            motSkipTrip: ["Air", "Water", "Rail", "Public"],
+                                                            motSkipTrip: motSkipTrip,
                                                             elevationKey: "",
                                                             staticMapsKey: "<YOUR_KEY_HERE>")
 ```
