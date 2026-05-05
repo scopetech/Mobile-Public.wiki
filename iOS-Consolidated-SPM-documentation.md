@@ -132,6 +132,9 @@ Add the following keys to your `Info.plist`. Use copy that is appropriate for yo
 <key>NSBluetoothAlwaysUsageDescription</key>
 <string>This app uses Bluetooth to detect your vehicle.</string>
 
+<key>NSBluetoothPeripheralUsageDescription</key>
+<string>This app needs to collect and display the data sent from the device.</string>
+	
 <key>NSLocationWhenInUseUsageDescription</key>
 <string>This app uses your location to record trips.</string>
 
@@ -142,18 +145,14 @@ Add the following keys to your `Info.plist`. Use copy that is appropriate for yo
 <string>This app uses motion data to detect driving.</string>
 ```
 
-<!-- TODO: confirm full list, especially if any additional keys are required for BiosenseSignal or Wellness_iOS -->
-
 ### 4.2 Background Modes
 
 In the target's **Signing & Capabilities** tab, add the **Background Modes** capability and enable:
 
-- Location updates
-- Uses Bluetooth LE accessories
-- Background fetch
-- Background processing
-
-<!-- TODO: confirm exact set of background modes required -->
+- bluetooth-central
+- fetch 
+- location
+- remote-notification
 
 ### 4.3 BGTaskScheduler identifiers
 
@@ -162,16 +161,9 @@ The SDK schedules background tasks using `BGTaskScheduler`. Every identifier the
 ```xml
 <key>BGTaskSchedulerPermittedIdentifiers</key>
 <array>
-    <string>com.scopetechnology.smartdrive.refresh</string>
-    <string>com.scopetechnology.smartdrive.processing</string>
-    <!-- TODO: confirm full list of required identifiers -->
+    <string>com.scope.aio.periodicCheck</string>
 </array>
 ```
-
-### 4.4 Other capabilities
-
-<!-- TODO: confirm if any of the following are required: Push Notifications, Keychain Sharing, App Groups, etc. -->
-
 ---
 
 ## 5. Usage in Code
@@ -194,8 +186,6 @@ import BiosenseSignal
 import Wellness_iOS
 ```
 
-<!-- TODO: confirm that `import ConsolidatedSPM` re-exports all five modules via @_exported. If not, the umbrella import only exposes ConsolidatedSPM's own symbols and individual imports are required. -->
-
 ### 5.2 Initialization
 
 Each framework has its own initialization API. Refer to the per-framework documentation linked in [Section 9](#9-framework-documentation) for setup details, including:
@@ -205,7 +195,6 @@ Each framework has its own initialization API. Refer to the per-framework docume
 - Starting and stopping trip recording
 - Subscribing to SDK events and delegates
 
-<!-- TODO: add a minimal "hello world" snippet showing the recommended initialization sequence in AppDelegate / SceneDelegate / @main App. -->
 
 ---
 
