@@ -1,8 +1,8 @@
-# iOS Consolidated SPM documentation - v1.0.0 (04 Sep, 2025)
+# iOS Consolidated SPM documentation - v1.0.1 (05 May, 2026)
 
-This document describes how ScopeTechnology framework "ConsolidatedSPM-iOS" works and how to integrate into your application. 
+This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS works and how to integrate it into your application.
 
-ConsolidatedSPM-iOS is a Swift Package that provides unified access to multiple framework dependencies:
+****ConsolidatedSPM-iOS**** is a Swift Package that provides unified access to multiple framework dependencies:
 
 * **BLEFramework** - Bluetooth Low Energy functionality
 * **SCPSmartDrive** - SmartDrive integration
@@ -10,115 +10,273 @@ ConsolidatedSPM-iOS is a Swift Package that provides unified access to multiple 
 * **BiosenseSignal** - Biosense signal processing
 * **Wellness_iOS** - Wellness features
 
+## Table of Contents
+
+1. [Prerequisites](#1-prerequisites)
+2. [Authentication Setup](#2-authentication-setup)
+3. [Installation](#3-installation)
+4. [Required App Configuration](#4-required-app-configuration)
+5. [Usage in Code](#5-usage-in-code)
+6. [Coexistence with CocoaPods](#6-coexistence-with-cocoapods)
+7. [Updating the Package](#7-updating-the-package)
+8. [Troubleshooting](#8-troubleshooting)
+9. [Framework Documentation](#9-framework-documentation)
+
+---
+
+## 1. Prerequisites
+
+A GitHub account with access to the scopetech organization. Contact your Scope Technology representative to be added as a collaborator before starting — without org access, the package URL will fail to resolve.
+
 
 This guide will walk you through adding the package to your Xcode project and using it in your code.
 
-## 1. Installation Guide
+---
 
-### 1.1. Adding the ConsolidatedSPM-iOS Dependency in Xcode
+## 2. Authentication Setup
 
-#### Step 1. 
+The `ConsolidatedSPM-iOS` repository is private. You must configure GitHub authentication in Xcode **before** adding the package, or the URL in Step 3 of installation will fail to resolve.
 
-Open your .xcodeproj project in Xcode.
+### 2.1 Create a Personal Access Token (PAT)
 
-#### Step 2. 
+1. Sign in to GitHub and go to **Settings → Developer settings → Personal access tokens → Tokens (classic)**.
+2. Click **Generate new token (classic)**.
+3. Set a name (e.g., `Xcode SPM access`) and an expiration.
+4. Enable at least the following scope:
+   - `repo` — required for read access to private repositories.
+5. Click **Generate token** and **copy the value immediately**. GitHub will not show it again.
 
-Go to File > Add Package Dependencies....
+### 2.2 Authorize SSO (if your organization requires it)
 
-#### Step 3.
+If the `scopetech` organization enforces SAML SSO, your PAT must be authorized separately:
 
-In the top-right search bar, enter the URL of your umbrella package repository:
+1. After creating the token, find it in the tokens list.
+2. Next to `scopetech`, click **Authorize** and complete the SSO flow.
 
-Cloning with **HTTPS** URLs(Recommended):
-```swift
+Without this step, the token will appear valid but every package fetch will fail with a 403.
+
+### 2.3 Add your GitHub account to Xcode
+
+1. In Xcode, open **Settings → Accounts**.
+2. Click the **+** button at the bottom-left and choose **GitHub**.
+3. Enter your GitHub username and paste the **PAT as the password**.
+4. Click **Sign In**.
+
+You should now see your GitHub account listed under Accounts. Xcode will use this credential when resolving Swift packages from `github.com/scopetech/...`.
+
+### 2.4 SSH alternative (optional, for CI environments)
+
+If you prefer SSH (recommended for CI runners and headless build agents):
+
+1. Generate an SSH key pair if you don't have one: `ssh-keygen -t ed25519 -C "your_email@example.com"`.
+2. Add the public key to your GitHub account under **Settings → SSH and GPG keys**.
+3. If your org enforces SSO, click **Configure SSO** next to the new key and authorize `scopetech`.
+4. Test access: `ssh -T git@github.com`.
+
+When using SSH, choose the SSH URL in installation Step 3 below.
+
+---
+
+## 3. Installation
+
+### 3.1 Add the ConsolidatedSPM-iOS dependency in Xcode
+
+**Step 1.** Open your project in Xcode. If your project uses CocoaPods, open the `.xcworkspace` file (not `.xcodeproj`) so the package is visible to all workspace targets.
+
+**Step 2.** From the menu, choose **File → Add Package Dependencies…**
+
+**Step 3.** In the search bar (top right of the dialog), enter the repository URL:
+
+**HTTPS (recommended for individual developers):**
+
+```
 https://github.com/scopetech/ConsolidatedSPM-iOS.git
 ```
-Cloning with **SSH** URLs:
-```swift
+
+**SSH (recommended for CI):**
+
+```
 git@github.com:scopetech/ConsolidatedSPM-iOS.git
 ```
-We recommend to clone SDK via HTTPs URL, but read [here](https://docs.github.com/en/get-started/git-basics/about-remote-repositories) about differences in approaches and choose the appreciate one.
 
-#### Step 4.
+For the differences between HTTPS and SSH remotes, see the [GitHub documentation on remote repositories](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
 
-Configure the Dependency Rule:
+**Step 4.** Configure the dependency rule:
 
-**Recommended**: Select "Up to Next Major Version" (default)
-This ensures you get bug fixes and new features automatically
-The version will update from 1.0.0 to any 1.x.x release, but not to 2.0.0
+- **Recommended:** select **Up to Next Major Version** with starting version **`1.0.0`**.
+- This will pull bug fixes and new features automatically. The version will update across any `1.x.x` release, but not to `2.0.0`.
 
-#### Step 5.
+**Step 5.** Choose the target(s) the package products should be added to, then click **Add Package**. Wait for Xcode to finish resolving and downloading the dependency.
 
-Click "Add Package".
+### 3.2 Verify installation
 
-#### Step 6.
+1. In the **Project Navigator** (left sidebar), select your project (the blue icon at the top).
+2. In the project editor, select the project (not a target) from the left section.
+3. Open the **Package Dependencies** tab.
+4. You should see `ConsolidatedSPM-iOS` listed with its resolved version.
+5. Open the **General** tab for each target you intend to use the SDK in, and confirm the relevant package products appear under **Frameworks, Libraries, and Embedded Content**. If a target is missing the dependency, add it manually here.
 
-If Github access is not added, please create New personal access token (classic) and connect 
- 
-<img width="1117" height="774" alt="Screenshot 2026-02-05 at 18 10 40" src="https://github.com/user-attachments/assets/6eea9337-f1ff-434e-98d4-89c153820929" />
+If the package failed to resolve, see [Troubleshooting](#8-troubleshooting).
 
+---
 
-### 1.2. Verify Installation
+## 4. Required App Configuration
 
-1. In the Project Navigator (left sidebar), select your **project** (the blue icon at the top)
-2. In the project editor, select the **project** (not a target) from the left section
-3. Go to the **Package Dependencies** tab
-4. You should see **ConsolidatedSPM-iOS** listed with its version
+The frameworks in this package use Bluetooth, location, motion, and background execution. Your app **must** declare the corresponding usage descriptions, capabilities, and background task identifiers — otherwise the SDK will fail at runtime even if the build succeeds.
 
+### 4.1 Info.plist usage descriptions
 
-### 1.3. Usage in Code
+Add the following keys to your `Info.plist`. Use copy that is appropriate for your app — these strings are shown to end users in iOS permission prompts.
 
-You can now import all frameworks with a single import statement in your Swift files (e.g., ViewController.swift):
+```xml
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string>This app uses Bluetooth to detect your vehicle.</string>
 
-```swift
-// Import the entire umbrella package
-import ConsolidatedSPM
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>This app uses your location to record trips.</string>
 
-class ViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // This gives you access to all the consolidated frameworks.
-        // You can now use classes from BLEFramework, SCPSmartDrive, SDApiManager, Wellness_iOS
-    }
-}
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>This app records trips automatically in the background.</string>
+
+<key>NSMotionUsageDescription</key>
+<string>This app uses motion data to detect driving.</string>
 ```
 
-Alternatively, you can import individual frameworks if they were exposed as separate products in the umbrella package's Package.swift:
+<!-- TODO: confirm full list, especially if any additional keys are required for BiosenseSignal or Wellness_iOS -->
+
+### 4.2 Background Modes
+
+In the target's **Signing & Capabilities** tab, add the **Background Modes** capability and enable:
+
+- Location updates
+- Uses Bluetooth LE accessories
+- Background fetch
+- Background processing
+
+<!-- TODO: confirm exact set of background modes required -->
+
+### 4.3 BGTaskScheduler identifiers
+
+The SDK schedules background tasks using `BGTaskScheduler`. Every identifier the SDK schedules must be declared in your `Info.plist` under `BGTaskSchedulerPermittedIdentifiers`, otherwise scheduling fails with `error 3 (notPermitted)`.
+
+```xml
+<key>BGTaskSchedulerPermittedIdentifiers</key>
+<array>
+    <string>com.scopetechnology.smartdrive.refresh</string>
+    <string>com.scopetechnology.smartdrive.processing</string>
+    <!-- TODO: confirm full list of required identifiers -->
+</array>
+```
+
+### 4.4 Other capabilities
+
+<!-- TODO: confirm if any of the following are required: Push Notifications, Keychain Sharing, App Groups, etc. -->
+
+---
+
+## 5. Usage in Code
+
+### 5.1 Import
+
+You can import all frameworks with a single import statement:
 
 ```swift
-// Or import them individually if needed
+import ConsolidatedSPM
+```
+
+Alternatively, import individual frameworks if you only need a subset:
+
+```swift
 import BLEFramework
 import SCPSmartDrive
 import SDApiManager
+import BiosenseSignal
 import Wellness_iOS
 ```
 
-### 1.5. Updating the Package
-#### Update to Latest Version
-To update to the latest available version:
+<!-- TODO: confirm that `import ConsolidatedSPM` re-exports all five modules via @_exported. If not, the umbrella import only exposes ConsolidatedSPM's own symbols and individual imports are required. -->
 
-1. In Xcode, go to **File → Packages → Update to Latest Package Versions**
-2. Xcode will fetch the latest compatible version based on your dependency rule
-3. Build your project to ensure everything works with the new version
+### 5.2 Initialization
 
-#### Update a Specific Package
-To update only ConsolidatedSPM-iOS:
+Each framework has its own initialization API. Refer to the per-framework documentation linked in [Section 9](#9-framework-documentation) for setup details, including:
 
-1. Select your **project → Package Dependencies** tab
-2. Right-click on **ConsolidatedSPM-iOS**
-3. Select Update Package
+- Configuring API credentials
+- Registering the unit serial number
+- Starting and stopping trip recording
+- Subscribing to SDK events and delegates
 
-#### Check Current Version
-To see which version you're currently using:
+<!-- TODO: add a minimal "hello world" snippet showing the recommended initialization sequence in AppDelegate / SceneDelegate / @main App. -->
 
-1. Select your **project → Package Dependencies** tab
-2. Find **ConsolidatedSPM-iOS** in the list
-3. The version will be displayed in the "Resolved Version" column
+---
 
-## 2. Documentation to the Frameworks
+## 6. Coexistence with CocoaPods
 
-**1.** **SCPSmartDrive** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+If your app already uses CocoaPods, watch for the following:
 
-**2.** **SDApiManager** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+- **Duplicate symbols.** If the SPM and a Pod both ship the same dependency (for example `SSKeychain`, `ZIPFoundation`, or `DTError`), the linker will fail with duplicate symbol errors. Pin the dependency to a single source — either remove it from your `Podfile`, or exclude it from the SPM target — but do not include both.
+- **Same dependency, different versions.** Even when symbols don't collide outright, pulling a dependency in via both SPM and CocoaPods can cause subtle runtime issues. Prefer a single source of truth.
+- **`use_frameworks!` vs static linkage.** If your `Podfile` uses static linkage, confirm your SPM products are compatible with that mode. Mixed linkage is supported but can surface module-map conflicts.
 
-**3.** **Wellness_iOS** documentation is [here](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
+If you hit duplicate symbol errors, see [Troubleshooting](#8-troubleshooting).
+
+---
+
+## 7. Updating the Package
+
+### Update to the latest version
+
+1. In Xcode, choose **File → Packages → Update to Latest Package Versions**.
+2. Xcode fetches the latest version compatible with your dependency rule.
+3. Build to confirm everything still works.
+
+### Update only ConsolidatedSPM-iOS
+
+1. Open **Project → Package Dependencies**.
+2. Right-click `ConsolidatedSPM-iOS` and choose **Update Package**.
+
+### Check the current resolved version
+
+1. Open **Project → Package Dependencies**.
+2. The version is shown in the **Resolved Version** column.
+
+---
+
+## 8. Troubleshooting
+
+### Authentication and resolution
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `xcodebuild: error: Could not resolve package dependencies` with 401 / 403 | PAT missing, expired, or not SSO-authorized | Re-check Section 2. Confirm the token has `repo` scope and is SSO-authorized for `scopetech`. |
+| "Authentication failed" prompt in Xcode | Wrong credentials in **Xcode → Settings → Accounts** | Remove the GitHub account and re-add it with a fresh PAT. |
+| `Repository not found` | Your GitHub user is not a collaborator on the `scopetech` repos | Contact your Scope Technology representative to be added. |
+| Resolution hangs forever | Stale package cache | `rm -rf ~/Library/Caches/org.swift.swiftpm` and **File → Packages → Reset Package Caches**. |
+
+### Build errors
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Duplicate symbol errors at link time | Same dependency provided by both SPM and a Pod | See [Section 6](#6-coexistence-with-cocoapods). Remove the duplicate from one source. |
+| `No such module 'ConsolidatedSPM'` after a successful resolve | The package isn't added to that target | In the target's **General → Frameworks, Libraries, and Embedded Content**, add the relevant package product. |
+| `Cannot find type 'X' in scope` after `import ConsolidatedSPM` | Umbrella import doesn't re-export the inner module | Import the framework directly (e.g., `import SCPSmartDrive`). |
+| Build hangs indefinitely | `XCBBuildService` is stuck | `killall -9 XCBBuildService` and rebuild. |
+| Archive succeeds, debug build fails (or vice versa) | Stale build artifacts | **Product → Clean Build Folder** (`⇧⌘K`), then rebuild. If the issue persists, delete `~/Library/Developer/Xcode/DerivedData`. |
+
+### Runtime issues
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Permission prompts never appear | Missing `Info.plist` usage descriptions | See [Section 4.1](#41-infoplist-usage-descriptions). |
+| Background tasks never run | Background Modes capability not enabled, or BGTaskScheduler identifier not registered | See [Sections 4.2](#42-background-modes) and [4.3](#43-bgtaskscheduler-identifiers). |
+| BLE features don't activate | `NSBluetoothAlwaysUsageDescription` missing or user denied permission | Verify the key is present and prompt the user to re-enable Bluetooth in iOS Settings. |
+
+---
+
+## 9. Framework Documentation
+
+- **BLEFramework** 
+- **SCPSmartDrive** — [iOS-SmartDrive-framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+- **SDApiManager** — [iOS-SDApiManager-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+- **BiosenseSignal**
+- **Wellness_iOS** — [iOS-Wellness-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
+
