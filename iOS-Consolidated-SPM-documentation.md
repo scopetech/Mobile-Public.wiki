@@ -216,6 +216,8 @@ If you hit duplicate symbol errors, see [Troubleshooting](#8-troubleshooting).
 
 ## 7. Updating the Package
 
+For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases) page.
+
 ### Update to the latest version
 
 1. In Xcode, choose **File → Packages → Update to Latest Package Versions**.
