@@ -3,9 +3,13 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.12** - 16 Dec, 2025
+## **v1.4.13** - 3 Jun, 2026
 > [!IMPORTANT]
 > **LATEST VERSION**
+- Migrated Protobuf library from full version to lite
+- Should be used together with SharedClasses v1.1.5
+
+## **v1.4.12** - 16 Dec, 2025
 - All Locations gets validated for impossible acceleration
 - Fix for too long exception duration when GPS signal is weak
 
