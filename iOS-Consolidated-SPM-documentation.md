@@ -1,4 +1,4 @@
-# iOS Consolidated SPM documentation - v1.0.1 (05 May, 2026)
+# iOS Consolidated SPM documentation - v1.1.0 (05 Jun, 2026)
 
 This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS works and how to integrate it into your application.
 
@@ -9,6 +9,7 @@ This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS wo
 * **SDApiManager** - API management
 * **BiosenseSignal** - Biosense signal processing
 * **Wellness_iOS** - Wellness features
+* **TripWrapper_iOS** - Trip lifecycle management (detection, recording, upload, and retry)
 
 ## Table of Contents
 
@@ -184,6 +185,7 @@ import SCPSmartDrive
 import SDApiManager
 import BiosenseSignal
 import Wellness_iOS
+import TripWrapper_iOS
 ```
 
 ### 5.2 Initialization
@@ -194,6 +196,8 @@ Each framework has its own initialization API. Refer to the per-framework docume
 - Registering the unit serial number
 - Starting and stopping trip recording
 - Subscribing to SDK events and delegates
+
+> **TripWrapper_iOS** has a coordinator-based initialization pattern that differs from the other frameworks. It requires a set of protocol implementations to be provided at init time (API bridge, device ID, config, logging). See the [TripWrapper SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) and, if you are migrating from a direct SCPSmartDrive integration, the [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide).
 
 
 ---
@@ -268,4 +272,5 @@ If you hit duplicate symbol errors, see [Troubleshooting](#8-troubleshooting).
 - **SDApiManager** — [iOS-SDApiManager-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
 - **BiosenseSignal**
 - **Wellness_iOS** — [iOS-Wellness-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
+- **TripWrapper_iOS** — [SDK Reference](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) · [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) · [Demo app (feature/tripWrapper branch)](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/tripWrapper)
 
