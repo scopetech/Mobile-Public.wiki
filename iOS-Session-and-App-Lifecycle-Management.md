@@ -1,4 +1,4 @@
-# iOS Session & App Lifecycle Management
+# iOS Session and App Lifecycle Management
 
 _Companion to the [iOS SmartDrive framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework) and [iOS SDApiManager Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework) pages. Last updated: 13 Jul, 2026._
 
