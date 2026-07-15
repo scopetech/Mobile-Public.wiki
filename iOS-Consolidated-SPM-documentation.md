@@ -1,4 +1,4 @@
-# iOS Consolidated SPM documentation - v1.1.0 (05 Jun, 2026)
+# iOS Consolidated SPM documentation
 
 This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS works and how to integrate it into your application.
 
