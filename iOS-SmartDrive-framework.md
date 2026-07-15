@@ -245,3 +245,5 @@ The SDK persists the session for you — `SDApiManager.isAuthorized()` returns `
 > If users are sent back to the login screen after locking the phone or reopening the app, it is almost always the application clearing or ignoring the persisted session — not the SDK.
 
 See **[iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management)** for the full lifecycle contract, code for each event, common mistakes, and a verification checklist.
+
+**[Flutter equivalent Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Session-&-App-Lifecycle-Management)**
