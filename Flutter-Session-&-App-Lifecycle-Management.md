@@ -1,5 +1,3 @@
-# Flutter Session & App Lifecycle Management
-
 _Flutter analogue of [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management). For teams integrating the SmartDrive / SDApiManager / TripWrapper SDKs in a Flutter app. Last updated: 15 Jul, 2026._
 
 The SmartDrive SDK is a **native iOS framework**. In a Flutter app it is not replaced by Dart — it runs natively, and Dart talks to it over a platform channel. Most session problems in Flutter come from trying to manage the session in Dart instead of letting the native SDK do it. This page maps every step of the iOS guide onto Flutter.
