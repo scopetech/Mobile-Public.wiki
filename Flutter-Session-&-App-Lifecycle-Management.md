@@ -335,4 +335,4 @@ If step 2 or 3 shows a login screen, the Dart gate is reading a stored flag inst
 ## Reference
 
 - [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management) — the native version this mirrors.
-- [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS) — copy `initializeFeatures`, `configureSmartDrive`, `refreshFeatures`, and `onDidEnterBackground` from its `AppDelegate.swift` into your YOUR_FLUTTER_PROJECT unchanged.
+- [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/tripWrapper) — copy `initializeFeatures`, `configureSmartDrive`, `refreshFeatures`, and `onDidEnterBackground` from its `AppDelegate.swift` into your YOUR_FLUTTER_PROJECT unchanged.
