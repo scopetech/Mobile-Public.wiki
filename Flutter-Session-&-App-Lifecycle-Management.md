@@ -10,7 +10,7 @@ The SmartDrive SDK is a **native iOS framework**. In a Flutter app it is not rep
 - [1. The core principle](#1-the-core-principle)
 - [2. How the pieces fit together](#2-how-the-pieces-fit-together)
 - [3. Lifecycle mapping, iOS to Flutter](#3-lifecycle-mapping-ios-to-flutter)
-- [4. Native side, the Runner AppDelegate](#4-native-side-the-runner-appdelegate)
+- [4. Native side, the YOUR_FLUTTER_PROJECT AppDelegate](#4-native-side-the-YOUR_FLUTTER_PROJECT-appdelegate)
 - [5. Dart side](#5-dart-side)
   - [5.1. The bridge](#51-the-bridge)
   - [5.2. Launch gate, login vs skip](#52-launch-gate-login-vs-skip)
@@ -24,18 +24,18 @@ The SmartDrive SDK is a **native iOS framework**. In a Flutter app it is not rep
 
 Three rules, unchanged from native — only *where* they run changes:
 
-1. **Arm the SDK in the native `ios/Runner/AppDelegate.swift`**, inside `didFinishLaunchingWithOptions`, guarded by `isAuthorized()`. Not from Dart. This is the one method guaranteed to run on every launch, including when iOS relaunches a terminated app in the background with no UI.
+1. **Arm the SDK in the native `ios/YOUR_FLUTTER_PROJECT/AppDelegate.swift`**, inside `didFinishLaunchingWithOptions`, guarded by `isAuthorized()`. Not from Dart. This is the one method guaranteed to run on every launch, including when iOS relaunches a terminated app in the background with no UI.
 2. **At launch, Dart asks native `isAuthorized()`** and routes to Home or Login. It does not re-create or store the session.
 3. **`logout()` is called in exactly one place** — the Dart Logout button, which forwards to native. Never on launch, resume, or background.
 
-If your Flutter app forces a login after a screen-off, it is doing something explicit in Dart or in the Runner — iOS does not require it.
+If your Flutter app forces a login after a screen-off, it is doing something explicit in Dart or in the YOUR_FLUTTER_PROJECT — iOS does not require it.
 
 ## 2. How the pieces fit together
 
-A Flutter iOS app **still has a native `ios/Runner/AppDelegate.swift`** (it subclasses `FlutterAppDelegate`). That is where the SDK lives and is armed. Dart only drives the UI and asks native for state.
+A Flutter iOS app **still has a native `ios/YOUR_FLUTTER_PROJECT/AppDelegate.swift`** (it subclasses `FlutterAppDelegate`). That is where the SDK lives and is armed. Dart only drives the UI and asks native for state.
 
 ```
-Dart (UI)                     MethodChannel                 Native (ios/Runner)
+Dart (UI)                     MethodChannel                 Native (ios/YOUR_FLUTTER_PROJECT)
 ─────────                     ─────────────                 ───────────────────
 launch gate  ───isAuthorized──────────────────────────────► SDApiManager.isAuthorized()
 login screen ───login(user,pass)──────────────────────────► login → getAccount → arm SDK
@@ -55,7 +55,7 @@ iOS relaunch after kill ──────────────────�
 
 | Lifecycle moment | Native iOS (demo) | Flutter equivalent | What must happen |
 |---|---|---|---|
-| Cold launch / OS relaunch after kill | `AppDelegate.didFinishLaunchingWithOptions` | **Native `Runner/AppDelegate.swift`** (still runs) | Configure API, arm SDK guarded by `isAuthorized()` |
+| Cold launch / OS relaunch after kill | `AppDelegate.didFinishLaunchingWithOptions` | **Native `YOUR_FLUTTER_PROJECT/AppDelegate.swift`** (still runs) | Configure API, arm SDK guarded by `isAuthorized()` |
 | App entry point (UI) | — | Dart `main()` / `runApp` | UI only — **do not** arm the SDK here |
 | Decide login vs skip | `LoginViewController.checkExistingSession()` | Dart launch gate → channel `isAuthorized()` | Skip login if authorized |
 | After successful login | `navigateToMainScreen()` → `initializeFeatures()` | channel `login()` (native does login→account→arm) | Login → fetch account → arm, in that order |
@@ -64,7 +64,7 @@ iOS relaunch after kill ──────────────────�
 | Terminated | next `didFinishLaunchingWithOptions` | next native launch (same path) | Session reused automatically |
 | Explicit logout | Logout button | Dart Logout button → channel `logout` | The only place `logout()` runs |
 
-## 4. Native side, the Runner AppDelegate
+## 4. Native side, the YOUR_FLUTTER_PROJECT AppDelegate
 
 Arming and the session all live here. `initializeFeatures`, `configureSmartDrive`, `refreshFeatures`, and `onDidEnterBackground` are exactly the demo's implementations — copy them from the demo's `AppDelegate.swift` unchanged. The only additions for Flutter are subclassing `FlutterAppDelegate` and wiring the channel.
 
@@ -295,7 +295,7 @@ Trip recording will not work — regardless of session — unless these are gran
 - **Motion & Fitness.** Required for trip detection.
 - **Notifications.** For background trip start/end alerts.
 
-In `ios/Runner/Info.plist`:
+In `ios/YOUR_FLUTTER_PROJECT/Info.plist`:
 
 ```xml
 <key>NSLocationAlwaysAndWhenInUseUsageDescription</key><string>...</string>
@@ -335,4 +335,4 @@ If step 2 or 3 shows a login screen, the Dart gate is reading a stored flag inst
 ## Reference
 
 - [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management) — the native version this mirrors.
-- [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS) — copy `initializeFeatures`, `configureSmartDrive`, `refreshFeatures`, and `onDidEnterBackground` from its `AppDelegate.swift` into your Runner unchanged.
+- [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS) — copy `initializeFeatures`, `configureSmartDrive`, `refreshFeatures`, and `onDidEnterBackground` from its `AppDelegate.swift` into your YOUR_FLUTTER_PROJECT unchanged.
