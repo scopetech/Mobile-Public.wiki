@@ -237,4 +237,4 @@ If step 2 or 3 shows a login screen, review §5 Step 2 and the §6 checklist —
 
 ## 8. Reference implementation
 
-The [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS) implements this exact pattern. Its README has a file-by-file map (`AppDelegate.swift`, `LoginViewController.swift`, `LoginViewModel.swift`) showing where each step above lives, so you can compare it directly against your own app.
+The [SmartDrive demo app](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/tripWrapper) implements this exact pattern. Its README has a file-by-file map (`AppDelegate.swift`, `LoginViewController.swift`, `LoginViewModel.swift`) showing where each step above lives, so you can compare it directly against your own app.
