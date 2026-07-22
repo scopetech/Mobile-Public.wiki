@@ -3,9 +3,15 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.4.13** - 3 Jun, 2026
+## **v1.5.2** - 22 July, 2026
 > [!IMPORTANT]
 > **LATEST VERSION**
+- Improved trip start detection — trips start sooner when movement is detected, reducing delayed or missed trip starts.
+- Improved ghost-trip detection — better filtering of false trips caused by GPS drift while parked, reducing the likelihood of phantom trips.
+- Simplified SDK integration — the SDK now bundles the ProGuard/R8 keep rules it needs, so apps using code minification integrate without adding manual configuration
+
+
+## **v1.4.13** - 3 Jun, 2026
 - Migrated Protobuf library from full version to lite
 - Should be used together with SharedClasses v1.1.5
 
