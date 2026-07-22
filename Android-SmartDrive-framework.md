@@ -93,7 +93,7 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.4.13' 
+implementation 'com.scopetechnology:smartdrive:1.5.2' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.2.7' 
