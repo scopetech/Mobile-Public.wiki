@@ -22,6 +22,7 @@ This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS wo
 7. [Updating the Package](#7-updating-the-package)
 8. [Troubleshooting](#8-troubleshooting)
 9. [Framework Documentation](#9-framework-documentation)
+10. [Integration Guides](#10-integration-guides)
 
 ---
 
@@ -276,3 +277,16 @@ For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Release
 - **Wellness_iOS** — [iOS-Wellness-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
 - **TripWrapper_iOS** — [SDK Reference](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) · [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) · [Demo app (feature/tripWrapper branch)](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/tripWrapper)
 
+---
+
+## 10. Integration Guides
+
+Beyond installation and per-framework APIs, these guides cover how to build your app correctly around the SDKs. They apply across frameworks, for both native iOS and Flutter.
+
+**Session & app lifecycle** — keep users logged in and recording across screen-off, background, and termination:
+- [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management)
+- [Flutter Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Session-and-App-Lifecycle-Management)
+
+**Diagnostic logs & export** — capture and export logs for support:
+- [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)
+- [Flutter Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-&-Export)
