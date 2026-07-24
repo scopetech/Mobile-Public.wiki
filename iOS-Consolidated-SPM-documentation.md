@@ -290,3 +290,7 @@ Beyond installation and per-framework APIs, these guides cover how to build your
 **Diagnostic logs & export** — capture and export logs for support:
 - [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)
 - [Flutter Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-&-Export)
+
+Migration guides to Consolidated SPM 1.1.1
+- [iOS Migration guide](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-(ConsolidatedSPM-1.1.1)-—-iOS)
+- [Flutter Migration guide](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-(ConsolidatedSPM-1.1.1)-—-Flutter)
