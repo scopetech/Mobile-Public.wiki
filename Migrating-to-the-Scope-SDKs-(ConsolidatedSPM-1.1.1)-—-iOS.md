@@ -1,7 +1,7 @@
 # Migrating to the Scope SDKs (ConsolidatedSPM 1.1.1) — iOS
 
 _Migration guide for integrator teams updating from earlier SDK versions. Companion:
-[Flutter edition](Flutter-Migration-Guide-July-2026.md). Related wiki pages:
+[Flutter edition](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-(ConsolidatedSPM-1.1.1)-—-Flutter). Related wiki pages:
 [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management),
 [iOS Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)._
 
