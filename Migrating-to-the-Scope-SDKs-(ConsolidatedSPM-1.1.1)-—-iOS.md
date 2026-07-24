@@ -1,9 +1,9 @@
 # Migrating to the Scope SDKs (ConsolidatedSPM 1.1.1) — iOS
 
 _Migration guide for integrator teams updating from earlier SDK versions. Companion:
-[Flutter edition](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-(ConsolidatedSPM-1.1.1)-—-Flutter). Related wiki pages:
+[Flutter edition](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-Flutter). Related wiki pages:
 [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management),
-[iOS Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)._
+[iOS Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-and-Export-2)._
 
 This release focuses on **trip detection reliability on iOS 26** — trips that failed to
 end, merged together, were truncated mid-drive, or were incorrectly discarded are
@@ -112,7 +112,7 @@ expectations.
   permission states with ⚠️ markers, SDK configuration, trip counts. Include it when
   contacting support; it answers the first ten triage questions.
   - Note: snapshots are **multi-line log entries**. Your log *export* (per the
-    [Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)
+    [Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-and-Export-2)
     guide) handles this as-is; if your in-app log **viewer** renders one line per
     entry, set the cell to multi-line or expect to read snapshots in the exported file.
 - GPS startup diagnostics now log the **location authorization status** when no fix is
@@ -144,9 +144,10 @@ This release's reference apps also introduce an optional simplified integration
 struct instead of multiple protocol conformances). **It is not required for this
 migration** — your existing protocol-based integration is fully supported and
 unchanged. When you next revisit integration code, see
-[iOS Simplified SDK Integration — ScopeSDK & AppScopeHost](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)
-for the two-file architecture, its principles, and the step-by-step; the
-SmartDriveDemo app is the working reference.
+[iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)
+for the two-file architecture, its principles, and the step-by-step; the working
+reference is the
+[SmartDriveDemo `feature/sdk_simplification` branch](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/sdk_simplification).
 
 ## Support
 
