@@ -1,10 +1,10 @@
 # Migrating to the Scope SDKs (ConsolidatedSPM 1.1.1) — Flutter
 
-_Flutter analogue of the [iOS migration guide](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-(ConsolidatedSPM-1.1.1)-—-iOS), for
+_Flutter analogue of the [iOS migration guide](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-iOS), for
 teams integrating the SmartDrive / SDApiManager / TripWrapper SDKs in a Flutter app.
 Related wiki pages:
-[Flutter Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Session-&-App-Lifecycle-Management),
-[Flutter Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-&-Export)._
+[Flutter Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Session-and-App-Lifecycle-Management),
+[Flutter Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-and-Export-2)._
 
 The SDKs are **native iOS frameworks**; in a Flutter app they live in `ios/Runner`.
 This migration therefore touches **only the native side** — your Dart code, the
@@ -77,7 +77,7 @@ Identical to the iOS guide, summarized — see it for detail:
   initialization, trip start/end, and backgrounding — versions, permission states
   (with ⚠️ markers), SDK configuration, trip counts. They flow through the existing
   export path from the
-  [Flutter Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-&-Export)
+  [Flutter Diagnostic Logs and Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-and-Export-2)
   guide unchanged. If you render logs in a Dart UI one line per entry, note snapshots
   are multi-line — show them expandable, or read them in the exported file.
 - GPS startup diagnostics include the location authorization status — a
@@ -105,5 +105,7 @@ SmartDriveDemo `AppDelegate` unchanged. The demo has since adopted the optional
 simplified facade (`ScopeSDK` + `AppScopeHost`); both integration styles remain fully
 supported. For this migration, **keep your existing Runner code** — only apply the
 Step 2 fixes. If you later modernize, follow
-[iOS Simplified SDK Integration — ScopeSDK & AppScopeHost](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)
-(section 5 covers the Runner specifics); the channel contract is unaffected either way.
+[iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)
+(section 5 covers the Runner specifics — the two files to copy live on the
+[SmartDriveDemo `feature/sdk_simplification` branch](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/sdk_simplification)); the channel contract is
+unaffected either way.
