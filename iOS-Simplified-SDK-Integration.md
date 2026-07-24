@@ -2,10 +2,12 @@
 
 _For teams integrating the SmartDrive / TripWrapper / SDApiManager SDKs. Companion
 pages: [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management),
-[iOS Migration Guide (July 2026)](iOS-Migration-Guide-July-2026.md). Last updated: 24 Jul 2026._
+[Migrating to the Scope SDKs (ConsolidatedSPM 1.1.1) — iOS](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-iOS). Last updated: 24 Jul 2026._
 
-The July 2026 reference apps (SmartDriveDemo, LifeDrive) introduce a simplified
-integration built from **two files**:
+The July 2026 reference apps (SmartDriveDemo) introduce a simplified
+integration built from **two files**. The working reference is the
+[SmartDriveDemo `feature/sdk_simplification` branch](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/sdk_simplification)
+<!-- TODO: re-point to main (or a release tag) after the branch merges -->:
 
 | File | Role | Portability |
 |---|---|---|
@@ -30,8 +32,8 @@ Everything else on this page follows from four rules:
    *Verification:* `diff ScopeSDK.swift` between any two apps must be empty.
 2. **`AppScopeHost.swift` is the seam.** Anything app-specific — backend calls,
    tenant values, the `LogGroup` logging adapter, pointers to your configure/stop
-   routines — lives here. It is expected to differ between apps; the demo's and
-   LifeDrive's versions differ *only* in backend names (`SDApiManager` vs
+   routines — lives here. It is expected to differ between apps; the demo's
+   version differs *only* in backend names (`SDApiManager` vs
    `APIManager`/`CCInterface`).
 3. **Exactly one initializer per launch.** ScopeSDK owns
    `TripWrapper.shared.initialize(...)`. Nothing else in the app may call it or set
@@ -46,8 +48,9 @@ Everything else on this page follows from four rules:
 
 ## 2. Integration, step by step
 
-**Step 1 — copy `ScopeSDK.swift`** from the SmartDriveDemo repo into your project.
-Do not modify it.
+**Step 1 — copy [`ScopeSDK.swift`](https://github.com/scopetech/SmartDriveDemo-iOS/blob/feature/sdk_simplification/SmartDriveDemo/Core/ScopeSDK/ScopeSDK.swift)** from the SmartDriveDemo repo into your
+project. Do not modify it. (The demo's
+[`AppScopeHost.swift`](https://github.com/scopetech/SmartDriveDemo-iOS/blob/feature/sdk_simplification/SmartDriveDemo/Core/ScopeSDK/AppScopeHost.swift) alongside it is the worked example for Step 2.)
 
 **Step 2 — write your `AppScopeHost.swift`.** Three sections:
 
