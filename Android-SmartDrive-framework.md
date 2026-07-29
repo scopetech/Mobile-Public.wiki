@@ -150,21 +150,36 @@ SCPSmartDriveManager.getInstance(context).tripRecordingOnlyWhenBeaconInRange = f
 PrefUtil.setString(SharedConstants.PREFERENCES_CONFIG_TYPE, ConfigType.SMART.name)
 ```
 ####		2.1.3. Set recording vehicle
-There are two ways to set recording vehicle.
-##### 1. Using PortalBaseApi framework.
-Method is used in base setup.
-```kotlin
-BasePortalApi.setSelectedVehicle(vehicle: InsuredVehicle)
-```
-It is required to pass object with type InsuredVehicle that can be obtained via PortalBaseApi framework.
-```kotlin
-BasePortalApi.getInsuredVehicles()
-```
-> [!NOTE]
-> By default first vehicle in InsuredVehicles list is selected.
 
-##### 2. Directly using SmartDrive framework. 
-Method is used if PortalBaseApi framework is not configured and app uses real-time event sending.
+SmartDrive associates every recorded trip with a vehicle through its **unit serial number**. It must be set before the recording service starts (see [Section 3.1](#31-start-smartdrive)).
+
+> [!IMPORTANT]
+> Without a selected vehicle, trip events have no vehicle ID and trips **cannot be sent to the backend**.
+
+##### Step 1. Select a vehicle using PortalBaseApi framework (after login)
+
+```kotlin
+val vehicles = BasePortalApi.getInsuredVehicles()
+BasePortalApi.setSelectedVehicle(vehicles.first())
+```
+
+> [!NOTE]
+> PortalBaseApi automatically selects the first vehicle in the InsuredVehicles list during login and caches the selection for subsequent app restarts. An explicit `setSelectedVehicle` call is only needed when the user switches to a different vehicle.
+
+##### Step 2. Apply the selection to SmartDrive during configuration (every app start)
+
+During SmartDrive configuration — before `runRecordTripService()` is called — ensure the selected vehicle's unit serial number is set:
+
+```kotlin
+BasePortalApi.getLiveSelectedVehicle().value?.let { vehicle ->
+    SCPSmartDriveManager.getInstance(context).lastSelectedUnitSerialNumber = vehicle.unitSerialNumber
+}
+```
+
+##### Alternative: without PortalBaseApi framework
+
+If PortalBaseApi framework is not configured and the app uses real-time event sending, assign the MProfiler unit id directly:
+
 ```kotlin
 SCPSmartDriveManager.getInstance(context).lastSelectedUnitSerialNumber = MProfilerUnitId
 ```
