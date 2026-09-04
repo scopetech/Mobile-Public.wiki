@@ -124,19 +124,31 @@ If the package failed to resolve, see [Troubleshooting](#8-troubleshooting).
 
 ## 4. Required App Configuration
 
-The frameworks in this package use Bluetooth, location, motion, and background execution. Your app **must** declare the corresponding usage descriptions, capabilities, and background task identifiers — otherwise the SDK will fail at runtime even if the build succeeds.
+The frameworks in this package use Bluetooth, location, motion, notifications, and background execution. Your app **must** declare the corresponding usage descriptions, capabilities, and background task identifiers — otherwise the SDK will fail at runtime even if the build succeeds. Some of these are Info.plist keys, some are runtime prompts, and one (Background App Refresh) is a device setting the user controls — see the table below.
+
+### Permissions at a glance
+
+| Capability | Set / requested via | Needed for | If missing or off |
+|---|---|---|---|
+| Location — **Always + Precise** | Info.plist keys (§4.1) + runtime prompt, escalated to Always (§4.4) | All background trip recording | No background trips |
+| Motion & Fitness | `NSMotionUsageDescription` + runtime prompt | Trip detection (smart mode), driving events | Trips not detected reliably |
+| Bluetooth | `NSBluetooth…` keys (§4.1) + runtime prompt | **Beacon mode only** | No beacon trips |
+| Notifications | Runtime prompt (§4.6) | Trip start / end alerts | No trip notifications |
+| Background Modes | Signing & Capabilities (§4.2) | Background execution | SDK fails at runtime |
+| BGTaskScheduler identifiers | Info.plist (§4.3) | Scheduling periodic tasks | Scheduling fails (`error 3`) |
+| **Background App Refresh** | **Device setting — not a prompt** (§4.5) | Periodic tasks actually *running* (retry, upload, periodic check) | Periodic background work never runs |
 
 ### 4.1 Info.plist usage descriptions
 
 Add the following keys to your `Info.plist`. Use copy that is appropriate for your app — these strings are shown to end users in iOS permission prompts.
 
-```xml
+```
 <key>NSBluetoothAlwaysUsageDescription</key>
 <string>This app uses Bluetooth to detect your vehicle.</string>
 
 <key>NSBluetoothPeripheralUsageDescription</key>
 <string>This app needs to collect and display the data sent from the device.</string>
-	
+
 <key>NSLocationWhenInUseUsageDescription</key>
 <string>This app uses your location to record trips.</string>
 
@@ -147,12 +159,14 @@ Add the following keys to your `Info.plist`. Use copy that is appropriate for yo
 <string>This app uses motion data to detect driving.</string>
 ```
 
+> **Note:** The two `NSBluetooth…` keys are only required if you use **beacon mode**. Smart (no-BLE) mode does not need Bluetooth.
+
 ### 4.2 Background Modes
 
 In the target's **Signing & Capabilities** tab, add the **Background Modes** capability and enable:
 
 - bluetooth-central
-- fetch 
+- fetch
 - location
 - remote-notification
 
@@ -160,12 +174,61 @@ In the target's **Signing & Capabilities** tab, add the **Background Modes** cap
 
 The SDK schedules background tasks using `BGTaskScheduler`. Every identifier the SDK schedules must be declared in your `Info.plist` under `BGTaskSchedulerPermittedIdentifiers`, otherwise scheduling fails with `error 3 (notPermitted)`.
 
-```xml
+```
 <key>BGTaskSchedulerPermittedIdentifiers</key>
 <array>
     <string>com.scope.aio.periodicCheck</string>
 </array>
 ```
+
+### 4.4 Location authorization and accuracy
+
+The Info.plist keys in §4.1 only allow the prompts to appear — the SDK still needs the user to grant the right **level** of access:
+
+- **Always** authorization is required for background trip recording. With only **When In Use**, trips will not record while the app is backgrounded. Request When In Use first, then escalate to Always.
+- **Precise / Full Accuracy** is required. If the user turns **Precise Location** off (reduced accuracy, iOS 14+), trips may not record. 
+
+If either is missing, prompt the user to enable Always and Precise Location in iOS Settings. You can read the current state with `CLLocationManager.authorizationStatus` and `accuracyAuthorization`.
+
+### 4.5 Background App Refresh
+
+Background App Refresh is a **device setting** (Settings → General → Background App Refresh, and per app), **not** an Info.plist permission and **not** an in-app prompt. It controls whether iOS runs your app's background fetch and `BGTaskScheduler` work — the `fetch` mode (§4.2) and the identifiers in §4.3.
+
+- **Trip detection still works with it off.** Location-triggered wake-ups (significant location change, region monitoring, Always location) relaunch the app even when terminated, independent of this setting — so a trip can still start.
+- **Periodic background work needs it on.** The SDK's periodic task (`com.scope.aio.periodicCheck`) and the retry/upload/finalization it drives only run when Background App Refresh is enabled. With it off, pending uploads may not retry and periodic checks will not fire — background reliability degrades.
+
+There is no API to request it, so detect its status and guide the user:
+
+```swift
+switch UIApplication.shared.backgroundRefreshStatus {
+case .available:
+    break                    // good
+case .denied:
+    // User has turned it off — prompt them to enable
+    // Settings → General → Background App Refresh
+    break
+case .restricted:
+    // Disabled by parental controls / MDM — the user cannot change it
+    break
+@unknown default:
+    break
+}
+```
+
+> **Recommendation:** treat Background App Refresh as required for dependable background trip recording and upload. Surface a message when it is `denied` so the user can re-enable it.
+
+### 4.6 Notifications
+
+Trip start / end notifications are delivered as local notifications, which require **runtime** authorization (there is no Info.plist key). Request it once during setup:
+
+```swift
+UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+    // ...
+}
+```
+
+If not granted, trip recording still works — only the start/end notifications are suppressed.
+
 ---
 
 ## 5. Usage in Code
