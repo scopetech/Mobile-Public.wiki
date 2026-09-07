@@ -14,7 +14,7 @@
 
 
 * [iOS Consolidated SPM documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)
-    * [iOS Consolidated SPM Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
+    * [iOS Consolidated SPM Release Notes](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
 * [iOS SDApiManager framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
     * [iOS SDApiManager framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-framework-%E2%80%90-Release-Notes)
 * [iOS SmartDrive framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
