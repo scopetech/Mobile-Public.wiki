@@ -13,11 +13,11 @@
 ## iOS Frameworks
 
 
-* [iOS Consolidated SPM documentation - 4 Sep, 2025](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)
+* [iOS Consolidated SPM documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)
     * [iOS Consolidated SPM Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
-* [iOS SDApiManager framework documentation - 28 May, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+* [iOS SDApiManager framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
     * [iOS SDApiManager framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-framework-%E2%80%90-Release-Notes)
-* [iOS SmartDrive framework documentation - 11 Jan, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+* [iOS SmartDrive framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
     * [iOS SmartDrive framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework-%E2%80%90-Release-Notes)
 * [iOS SBeacon framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SBeacon-Framework)
     * [iOS SBeacon framework Release Notes](https://github.com/scopetech/BLEFrameworkSPM-iOS/releases/tag/1.0.5)
