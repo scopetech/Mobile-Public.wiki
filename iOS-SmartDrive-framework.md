@@ -31,6 +31,7 @@ While the target audience is coders/developers, it brings better understanding f
   - [3.1. Start SmartDrive](#31-start-smartdrive)
   - [3.2. Stop SmartDrive](#32-stop-smartdrive)
   - [3.3. Realtime trip events sending](#33-realtime-trip-events-sending)
+  - [3.4. Reading the current trip](#34-reading-the-current-trip-status-distance-duration-speed)
 
 ## 1. Installation Guide
 
@@ -228,6 +229,64 @@ private func sendEvents() {
     // See implementation in SmartDriveDemo app
 }
 ```
+
+### 3.4. Reading the current trip (status, distance, duration, speed)
+
+While a trip is being recorded you can read its live status and components directly from `SCPSmartDriveManager`. There are two kinds of information: the recorder **status**, which changes at trip boundaries, and the live **components** (distance, duration, speed), which you poll while a trip is active.
+
+**Status — react to changes.** `SCPSmartDriveManager` posts `smartDriveStatusChanged` whenever the recorder state changes. Observe it and read `getRecorderState()`:
+
+```
+NotificationCenter.default.addObserver(self,
+    selector: #selector(statusDidChange),
+    name: NSNotification.Name.smartDriveStatusChanged,
+    object: nil)
+
+@objc func statusDidChange() {
+    switch SCPSmartDriveManager.sharedInstance().getRecorderState() {
+    case .recorderStateIdle:                            break // no trip
+    case .recorderStateWaitingForLocation:              break // waiting for GPS
+    case .recorderStateWaitingForTripStartConfirmation: break // possible trip starting
+    case .recorderStateActiveTrip:                      break // recording
+    case .recorderStatePassiveTrip:                     break // recording (passive)
+    case .recorderStateWaitingForTripStopConfirmation:  break // possible trip ending
+    case .recorderStatePending:                         break // finalising
+    @unknown default:                                   break
+    }
+}
+```
+
+For a simple "is a trip being recorded right now" boolean, use `isRecordingTrip()`.
+
+**Components — poll while active.** Read speed, distance, and duration from the manager. Gate distance and duration on there being an active trip:
+
+```
+let sd = SCPSmartDriveManager.sharedInstance()
+
+// Speed is metres per second — multiply by 3.6 for km/h
+let speedKmh = sd.getCurrentSpeed() * 3.6
+
+guard TripWrapper.shared.getCurrentTrip() != nil else {
+    // No active trip — only speed is meaningful
+    return
+}
+
+let distanceKm = sd.getCurrentTripDistance()       // kilometres
+let durationSeconds = sd.getCurrentTripDuration()  // seconds
+```
+
+Units and behaviour:
+
+- `getCurrentSpeed()` returns **m/s** — convert to km/h with `* 3.6`.
+- `getCurrentTripDistance()` returns **kilometres**.
+- `getCurrentTripDuration()` returns **seconds** (format as `HH:MM:SS` if you display it).
+- When not recording, `getCurrentSpeed()` can report residual GPS drift; the demo zeroes speed below 5 km/h when `!isRecordingTrip()`.
+- `TripWrapper.shared.getCurrentTrip()` returns the active trip (or `nil`); use it to gate distance/duration and to read identifiers such as `tripId` and `startDate`.
+
+**Refresh cadence.** There is no push for live components — poll them on a timer. The demo uses a 1-second repeating `Timer` (with 0.5 s tolerance) and pauses it in the background (invalidate on `willResignActive`, recreate on `didBecomeActive`) to save battery.
+
+> [!TIP]
+> Reference implementation: `TripStatusViewModel.swift` (status observation, timer, formatting) and the status screen in `TripsViewController.swift` in the [demo app](https://github.com/scopetech/SmartDriveDemo-iOS).
 
 ## Related documentation
 
