@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation
+# SmartDrive SDK Documentation - v1.1.11
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application.
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -8,6 +8,8 @@ While the target audience is coders/developers, it brings better understanding f
 - with Beacons (BLE device from ScopeTechnology).
 - with MHub837s (BLE device from ScopeTechnology).
 - without any BLE device (called "Smart" version).
+
+> Part of the **[Consolidated SPM package](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)**. Related: [App configuration & permissions](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#4-required-app-configuration) · [Integration guides](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#10-integration-guides) · [Release notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework-%E2%80%90-Release-Notes) · [Demo app](https://github.com/scopetech/SmartDriveDemo-iOS)
 
 ## Table of contents
 
@@ -29,7 +31,6 @@ While the target audience is coders/developers, it brings better understanding f
   - [3.1. Start SmartDrive](#31-start-smartdrive)
   - [3.2. Stop SmartDrive](#32-stop-smartdrive)
   - [3.3. Realtime trip events sending](#33-realtime-trip-events-sending)
-  - [3.4. Session persistence and app lifecycle](#34-session-persistence-and-app-lifecycle)
 
 ## 1. Installation Guide
 
@@ -47,28 +48,19 @@ It is important to apply correct **configuration and permissions** for your spec
 
 ### 1.2. Requirements
 
-- Minimum Deployments: iOS 11.0
+- Minimum Deployments: iOS 15.0
 
-Permissions:
+**Permissions.** SmartDrive needs location and motion access to record trips:
 
-- **Location permissions.** Mandatory permissions for "BLE device" (beacons/mhubs) and "no BLE device" (smart version) support. Location permissions are used for getting location data that allows us to draw trip route and analyze trip in details, it also is needed for BLE device scanning.
+- **Location** — used to capture the trip route and analyze the trip in detail, and for BLE device scanning in beacon mode.
+- **Motion & Fitness** — lets the algorithm tell whether the user is driving or walking (so trips are detected in time and ghost trips are avoided), and drives exception detection (driving behaviour during the trip).
 
-```
-CLLocationManager.locationServicesEnabled() == true
-CLLocationManager.authorizationStatus() == .authorizedAlways
-```
-
-> [!TIP]
-> request location permission from the app
-
-- **Motion and Fitness permission.** Mandatory permission for "BLE device" (beacons/mhubs) and "no BLE device" (smart version) support. In smart version it allows our algorithm to understand weather the user is in a car (so we can detect trip in timely manner) or is taking a walk (to avoid ghost trips). In all the versions it's also used for so called exception detection (driving behaviour during the trip).
-
-```
-CMMotionActivityManager.authorizationStatus() == .authorized
-```
-
-> [!TIP]
-> request Motion and Fitness permission from the app
+> [!IMPORTANT]
+> The full permission and background setup — Info.plist keys, the required **Always + Precise** location level, Background Modes, **Background App Refresh**, and notifications — is documented once for the whole package in **[Consolidated SPM — Section 4: Required App Configuration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#4-required-app-configuration)**.
+>
+> Two that commonly stop background trips:
+> - Background trips require **Always + Precise** location — [Section 4.4 Location authorization and accuracy](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#44-location-authorization-and-accuracy).
+> - **Background App Refresh** must be on for periodic background work (retry / upload) — [Section 4.5 Background App Refresh](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#45-background-app-refresh).
 
 ### 1.3. Integration
 
@@ -237,13 +229,10 @@ private func sendEvents() {
 }
 ```
 
-### 3.4. Session persistence and app lifecycle
+## Related documentation
 
-The SDK persists the session for you — `SDApiManager.isAuthorized()` returns `true` on the next launch, so you should check it at launch and arm the SDK from `didFinishLaunchingWithOptions` rather than forcing a re-login. Turning the screen off suspends the app (it does not end the session); only a real termination re-runs launch, and that path reuses the persisted session.
-
-> [!IMPORTANT]
-> If users are sent back to the login screen after locking the phone or reopening the app, it is almost always the application clearing or ignoring the persisted session — not the SDK.
-
-See **[iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management)** for the full lifecycle contract, code for each event, common mistakes, and a verification checklist.
-
-**[Flutter equivalent Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Session-&-App-Lifecycle-Management)**
+- **[Consolidated SPM](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation)** — main page: install, configure, and the full framework list.
+- **[Section 4: Required App Configuration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#4-required-app-configuration)** — permissions, background modes, Background App Refresh.
+- **[Section 10: Integration Guides](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation#10-integration-guides)** — session & app lifecycle, diagnostic logs & export.
+- **[Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework-%E2%80%90-Release-Notes)**.
+- **[SmartDriveDemo app](https://github.com/scopetech/SmartDriveDemo-iOS)** — reference implementation.
