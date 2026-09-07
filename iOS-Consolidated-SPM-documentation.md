@@ -333,7 +333,7 @@ For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Release
 
 ## 9. Framework Documentation
 
-- **BLEFramework** 
+- **BLEFramework** -[iOS-BLE-framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SBeacon-Framework)
 - **SCPSmartDrive** — [iOS-SmartDrive-framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
 - **SDApiManager** — [iOS-SDApiManager-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
 - **BiosenseSignal**
