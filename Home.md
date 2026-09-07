@@ -20,3 +20,5 @@
 * [iOS SmartDrive framework documentation - 11 Jan, 2024](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
     * [iOS SmartDrive framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework-%E2%80%90-Release-Notes)
 * [iOS SBeacon framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-SBeacon-Framework)
+    * [iOS SBeacon framework Release Notes](https://github.com/scopetech/BLEFrameworkSPM-iOS/releases/tag/1.0.5)
+* [iOS Wellness framework documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
