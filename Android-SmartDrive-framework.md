@@ -8,7 +8,7 @@ While the target audience is coders/developers, it brings better understanding f
 * with MHub837s (BLE device from ScopeTechnology).
 * without any BLE device (called "Smart" solution).
 
-[Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)
+> Related: [Requirements & permissions](#12-requirements) · [Reading the current trip](#43-reading-the-current-trip-status-location-distance-duration-speed) · [Release notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes) · [Demo app](https://github.com/scopetech/SmartDriveDemo-Android)
 
 ## 1. Installation Guide
 
@@ -33,9 +33,25 @@ SDKs:
 * Minimum SDK: 27 (Android 8.1)
 * Target SDK: 34 (Android 14)
 
-Permissions:
+**Permissions.** SmartDrive needs location, activity recognition and notification access to record trips and to keep the user informed. Some permissions are already declared in the SDK manifest, some must be declared by your app, and all of them have to be requested at runtime. In addition, dependable trip start detection needs the app to be excluded from **battery optimisation**, which is a device setting rather than a permission. See the table below and the details in the following subsections.
 
-* **Location permissions.**
+#### Permissions at a glance
+
+| Capability | Declared in | Needed for | If missing or denied |
+|---|---|---|---|
+| **Location** — `ACCESS_FINE_LOCATION` + `ACCESS_BACKGROUND_LOCATION` ("Allow all the time") | SDK manifest + runtime prompt ([1.2.1](#121-location-permissions)) | All trip recording, BLE device scanning | No trips recorded |
+| **Activity Recognition** — `ACTIVITY_RECOGNITION` | SDK manifest + runtime prompt ([1.2.2](#122-activity-recognition-permission)) | Trip detection in **smart** mode (no BLE devices) | Trips detected late or not at all, ghost trips |
+| **Bluetooth** — `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` (Android 12+) | BLE framework manifest + runtime prompt | **Beacon / MHub mode only** | No beacon trips |
+| **Notifications** — `POST_NOTIFICATIONS` (Android 13+) | **App manifest** + runtime prompt ([1.2.3](#123-notification-permission)) | Trip-in-progress notification and SDK warnings (location off, permission revoked, unsent trips, distracted driving) | No trip indicator and no SDK warnings — recording problems go unnoticed |
+| **Phone state** — `READ_PHONE_STATE` | **App manifest** + runtime prompt | Phone-call detection in Distracted Driving ([2.2.0](#220-distracted-driving)) | Phone calls during trips not detected |
+| **Foreground service** — `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, `FOREGROUND_SERVICE_DATA_SYNC` | SDK manifest — no action needed | Background trip recording | — |
+| **Battery optimisation exemption** | **Device setting — not a runtime permission** ([1.2.4](#124-battery-optimisation)) | Timely trip start detection while the phone is idle (Doze) | Trips start late or are missed after the phone has been idle |
+
+> [!TIP]
+> `PermissionsUtil.getNotGrantedPermissions()` in the [demo app](https://github.com/scopetech/SmartDriveDemo-Android) builds the complete list of runtime permissions for the current Android version, including the separate background-location request required on Android 11+.
+
+#### 1.2.1. Location permissions
+
 Location permissions are used for getting location data that allows us to draw trip route and analyze trip in details, it also is needed for BLE device scanning.
 
 > [!IMPORTANT]
@@ -52,7 +68,8 @@ Manifest.permission.ACCESS_BACKGROUND_LOCATION
 > [!TIP]
 > use `SDFPermissionUtil.getAllMandatoryLocationPermissions()` to retrieve needed location permissions based on your device OS level.
 
-* **Activity Recognition permission.**
+#### 1.2.2. Activity Recognition permission
+
 Activity Recognition allows our algorithm to understand weather the user is in a car (so we can detect trip in timely manner) or is taking a walk (to avoid ghost trips).
 
 > [!IMPORTANT]
@@ -62,7 +79,86 @@ Activity Recognition allows our algorithm to understand weather the user is in a
 Manifest.permission.ACTIVITY_RECOGNITION
 ```
 
-While all of these permissions are bundled with our SDK library, some of them need to be requested during runtime. To understand how to do it, please read [Android Developer Guide - Runtime permissions](https://developer.android.com/training/permissions/requesting).
+#### 1.2.3. Notification permission
+
+SmartDrive records trips from a **foreground service**, and Android requires every foreground service to show an ongoing notification. SmartDrive shows a *"Trip in progress"* notification while recording, and it also uses notifications to warn the user when something prevents trips from being recorded or sent:
+
+* location services turned off,
+* location permission revoked,
+* unsent trips older than 2 days / 1 week (see [Section 5.1](#51-unsent-trip-notifications)),
+* distracted driving detected during a trip.
+
+Starting with Android 13 (API 33) notifications require the runtime permission `POST_NOTIFICATIONS`. It is **not** bundled with the SDK, so declare it in your app manifest:
+
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+```
+
+and request it at runtime together with the other permissions:
+
+```kotlin
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    permissionsRequired.add(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+}
+```
+
+> [!IMPORTANT]
+> If the permission is denied, the recording service still runs, but the user sees neither the trip-in-progress notification nor any of the SDK warnings listed above — recording problems go unnoticed until trips are missing. Treat the notification permission as **required** for dependable trip recording.
+
+If the user has denied the permission permanently, `requestPermissions()` no longer shows a dialog. Open the app's notification settings instead so the user can re-enable notifications:
+
+```kotlin
+val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+context.startActivity(intent)
+```
+
+> [!NOTE]
+> All SDK notifications are posted to the notification channel `default` ("Application notifications", low importance), so the user can also silence them per channel in system settings. The title of the trip notification is the `appName` configured in [Section 2.1.1](#211-initial-configuration), and tapping it opens the Activity passed to `setTripActivity()`. To show the trip notification only once the trip has covered a minimum distance, call `showNotificationForValidTripOnly(true)`.
+
+#### 1.2.4. Battery optimisation
+
+Android puts idle apps into **Doze** and App Standby, and most manufacturers add their own battery managers on top (Samsung *Sleeping apps*, Xiaomi / Huawei *Autostart* and similar). While the app is optimised this way, the system delays the activity-recognition and location wake-ups the SDK relies on to notice that a drive has started. Unlike the permissions above this is a **device setting, not a runtime permission** — there is no dialog the SDK can show for you.
+
+* **Trip recording itself is not affected.** Once a trip is running, the recorder is a foreground service and keeps working with optimisation on.
+* **Trip start detection degrades.** With optimisation on, trips may start late or be missed entirely after the phone has been parked and idle for a while — this is the most common cause of missing trips on Android.
+
+Ask the user to exclude your app from battery optimisation. Check the current state with `PowerManager`:
+
+```kotlin
+fun Context.isIgnoringBatteryOptimizations(): Boolean {
+    val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
+    return powerManager.isIgnoringBatteryOptimizations(packageName)
+}
+```
+
+If the app is not excluded yet, open the system dialog that asks the user to exclude it. The dialog requires the following permission in your app manifest:
+
+```xml
+<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+```
+
+```kotlin
+@SuppressLint("BatteryLife")
+fun requestIgnoreBatteryOptimizations(context: Context) {
+    val intent = if (context.isIgnoringBatteryOptimizations()) {
+        // already excluded - open the system list so the user can review it
+        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+    } else {
+        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+            .setData(Uri.parse("package:${context.packageName}"))
+    }
+    context.startActivity(intent)
+}
+```
+
+> [!IMPORTANT]
+> Treat the battery optimisation exemption as **required** for dependable trip start detection. Re-check it whenever the app comes to the foreground and show a message when the app is optimised again — users and system updates can re-enable optimisation at any time.
+
+> [!NOTE]
+> Google Play reviews apps that declare `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. Trip recording is an accepted use case, but explain in your store listing why the app needs it. On some devices the system dialog is not enough: Samsung users should additionally add the app to *Never sleeping apps*, and Xiaomi / Huawei users should enable *Autostart* for the app. The SDK logs `Battery optimization feature is disabled. Which is good.` when the exemption is in place — a quick check when investigating missed trips.
+
+All runtime permission requests follow the standard Android flow — see [Android Developer Guide - Runtime permissions](https://developer.android.com/training/permissions/requesting).
 
 
 ### 1.3. Integration
@@ -393,27 +489,79 @@ SCPSmartDriveManager.getInstance(context).allTrips // all finished trips
 SCPSmartDriveManager.getInstance(context).allUnsentTrips // all finished unsent trips 
 ```
 
-###	4.3. Current Trip Info
+###	4.3. Reading the current trip (status, location, distance, duration, speed)
 
-To retrieve current trip status (as `LiveData`) use:
+While a trip is being recorded you can show a live "trip in progress" indicator in your app (status, current location, distance, duration, speed). Everything is exposed by the SDK as `LiveData` — no additional location client or timer is needed on the app side. There are two kinds of information: the recording **status**, which changes at trip boundaries, and the live **components**, which are updated while a trip is active.
+
+| Value | API | Type / unit | Updated |
+|---|---|---|---|
+| Trip in progress | `liveActiveTripInProgress` (top-level `val` in `com.scope.common.utils`) | `LiveData<Boolean>` | On trip start / end |
+| Trip in progress (synchronous) | `SCPSmartDriveManager.activeTripInProgress()` | `Boolean` | — |
+| Current speed | `SCPSmartDriveManager.liveGPSSpeed` | `LiveData<Float>` — **km/h** | Every GPS fix |
+| Current location | `SCPSmartDriveManager.liveLocation` | `LiveData<Location>` | Every GPS fix |
+| Trip distance | `TripManagementHelper.tripDistance` | `LiveData<Float>` — **km** | Every GPS fix while moving |
+| Trip duration | `TripManagementHelper.tripDuration` | `LiveData<Period>` (Joda-Time) | Every second |
+| Trip start time | `SCPSmartDriveManager.tripStartTime` | `DateTime?` — `null` when no trip | — |
+| Trip ended | `SCPSmartDriveManager.liveTripEnded` | `SingleLiveEvent<Unit>` | On trip end |
+
+> [!IMPORTANT]
+> `tripDistance` and `tripDuration` are only updated after `TripManagementHelper.startHelper()` has been called (see [Section 4.1](#41-startstop-helper)).
+
+**Status — react to changes.** Observe `liveActiveTripInProgress`, or call `activeTripInProgress()` when you need the value synchronously (for example when a screen is created):
 
 ```kotlin
-liveActiveTripInProgress.observe(viewLifecycleOwner) { inProgress ->
-    // true or false           
+import com.scope.common.utils.liveActiveTripInProgress
+
+liveActiveTripInProgress.observe(this) { inProgress ->
+    tripStatusView.text = if (inProgress) "Status: RECORDING" else "Status: IDLE"
+}
+
+// synchronous check
+val recording = SCPSmartDriveManager.getInstance(context).activeTripInProgress()
+```
+
+**Components — observe while active.**
+
+```kotlin
+val smartDriveManager = SCPSmartDriveManager.getInstance(context)
+val tripHelper = TripManagementHelper.getInstance(context)
+
+// Speed in km/h
+smartDriveManager.liveGPSSpeed.observe(this) { speed ->
+    tripSpeedView.text = "${speed.toInt()}"
+}
+
+// Latest GPS fix received by the recorder
+smartDriveManager.liveLocation.observe(this) { location ->
+    location?.let { /* e.g. move a map marker to it.latitude / it.longitude */ }
+}
+
+// Distance in kilometres
+tripHelper.tripDistance.observe(this) { distance ->
+    tripDistanceView.text = "${(distance * 10).toInt() / 10.0}"
+}
+
+// Duration as Joda-Time Period, refreshed every second
+tripHelper.tripDuration.observe(this) { period ->
+    tripDurationView.text = String.format("%02d : %02d : %02d", period.hours, period.minutes, period.seconds)
 }
 ```
 
-> [!TIP]
-> If trip is in progress, you can also retrieve additional information (as `LiveData`)
+Units and behaviour:
+
+* `liveGPSSpeed` is **km/h**, taken from the GPS fix. It is `0` when the fix carries no speed or when position updates stall, and it is reset to `0` when the recording service stops. If you display speed while no trip is in progress, consider treating small values (below 5 km/h) as `0` to hide GPS drift.
+* `liveLocation` is the latest validated GPS fix; it is reset to `null` when the recording service stops.
+* `tripDistance` is **kilometres** and is reset to `0` when the trip ends.
+* `tripDuration` is a Joda-Time `Period` counted from the trip start time. The helper refreshes it once per second, so no app-side timer is needed; it is reset when the trip ends.
+* `liveActiveTripInProgress` is `true` only for **active** trips. The SDK's internal *passive* trips (for example the cool-down after a manual trip stop) never set it.
+* These values live in process memory. If your app is relaunched while a trip is in progress, `startHelper()` re-arms the duration timer for the ongoing trip automatically.
+
+**Trip boundaries.** To react to trip start and end use `registerTripEventReceiver` ([Section 4.7](#47-observe-trip-startstop)) or observe `liveTripEnded`.
+
+**Trip counters.** `TripManagementHelper` also exposes counters that are refreshed when a trip ends or finishes sending:
 
 ```kotlin
-with (TripManagementHelper.getInstance(requireContext())) {
-    tripDistance.observe(viewLifecycleOwner) {
-        //Receive trip distance updates (float)
-    }
-    tripDuration.observe(viewLifecycleOwner) {
-        //Receive trip duration (period)
-    }
+with (TripManagementHelper.getInstance(context)) {
     tripCount.observe(viewLifecycleOwner) {
         //Receive trip count (int)
     }
@@ -425,6 +573,9 @@ with (TripManagementHelper.getInstance(requireContext())) {
     }
 }
 ```
+
+> [!TIP]
+> Reference implementation: `SmartDriveHelper.kt` (LiveData accessors) and the status screen in `MainActivity.kt` in the [demo app](https://github.com/scopetech/SmartDriveDemo-Android).
 
 ###	4.4. Delete Trip
 
@@ -550,3 +701,9 @@ SCPSmartDriveManager.getInstance(context).sendFakeInVehicleActivityUpdate(contex
 > [!NOTE]
 > Used for smart (no BLE devices) solution only!
 
+## Related documentation
+
+- **[Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)** — what changed in each SmartDrive version.
+- **[SmartDriveDemo app](https://github.com/scopetech/SmartDriveDemo-Android)** — reference implementation: permissions, SDK configuration, trip status screen.
+- **[Android PortalApiBase framework](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-framework)** — backend API used for login, vehicle selection and trip retrieval.
+- **[Android SBeacon framework](https://github.com/scopetech/Mobile-Public/wiki/Android-SBeacon-Framework)** — BLE device (beacon) scanning and pairing for beacon mode.
