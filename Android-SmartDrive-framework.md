@@ -46,6 +46,7 @@ SDKs:
 | **Phone state** — `READ_PHONE_STATE` | **App manifest** + runtime prompt | Phone-call detection in Distracted Driving ([2.2.0](#220-distracted-driving)) | Phone calls during trips not detected |
 | **Foreground service** — `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, `FOREGROUND_SERVICE_DATA_SYNC` | SDK manifest — no action needed | Background trip recording | — |
 | **Battery optimisation exemption** | **Device setting — not a runtime permission** ([1.2.4](#124-battery-optimisation)) | Timely trip start detection while the phone is idle (Doze) | Trips start late or are missed after the phone has been idle |
+| **Battery saver off** (Power saving mode) | **Device setting — not a permission** ([1.2.4](#124-battery-optimisation)) | Trip start detection and steady location updates *during* drives | Trips missed or started far too late; the phone keeps dropping into deep sleep, even while driving |
 
 > [!TIP]
 > `PermissionsUtil.getNotGrantedPermissions()` in the [demo app](https://github.com/scopetech/SmartDriveDemo-Android) builds the complete list of runtime permissions for the current Android version, including the separate background-location request required on Android 11+.
@@ -149,6 +150,20 @@ fun requestIgnoreBatteryOptimizations(context: Context) {
             .setData(Uri.parse("package:${context.packageName}"))
     }
     context.startActivity(intent)
+}
+```
+
+**Battery saver (Power saving mode) is a separate, stronger problem.** The exemption above only takes your app out of *App Standby / Doze restrictions*; it does **not** switch off the system-wide **Battery saver** that the user can turn on in Quick Settings or that the phone enables automatically at a low battery level. With Battery saver on, Android and the manufacturer's power manager throttle location, activity recognition and background work for every app, and the phone drops back into deep sleep far more aggressively — including while the user is driving. In the field this shows up as trips that are missed entirely or start many kilometres after the real departure, on a phone where the app is correctly excluded from battery optimisation.
+
+* **Ask users to keep Battery saver off** while they rely on trip recording. Most manufacturers offer no per-app exemption from it — the setting is all or nothing — so this is a user instruction, not something the SDK or your app can fix.
+* **Detect it and tell the user.** The SDK shows a notification when Battery saver is switched on. In your app, check `PowerManager.isPowerSaveMode` when the app comes to the foreground and offer the settings screen:
+
+```kotlin
+fun Context.isBatterySaverOn(): Boolean =
+    (getSystemService(Context.POWER_SERVICE) as PowerManager).isPowerSaveMode
+
+fun openBatterySaverSettings(context: Context) {
+    context.startActivity(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
 }
 ```
 
