@@ -338,7 +338,7 @@ For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Release
 - **SDApiManager** — [iOS-SDApiManager-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
 - **BiosenseSignal**
 - **Wellness_iOS** — [iOS-Wellness-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
-- **TripWrapper_iOS** — [SDK Reference](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) · [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) · [Demo app (feature/tripWrapper branch)](https://github.com/scopetech/SmartDriveDemo-iOS/tree/feature/tripWrapper)
+- **TripWrapper_iOS** — [SDK Reference](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) · [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) · [Demo app](https://github.com/scopetech/SmartDriveDemo-iOS)
 
 ---
 
@@ -347,7 +347,7 @@ For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Release
 Beyond installation and per-framework APIs, these guides cover how to build your app correctly around the SDKs. They apply across frameworks, for both native iOS and Flutter.
 
 **Demo app** — a complete worked integration (smart **and** beacon / mHub) and a per-component reference:
-- [SmartDriveDemo — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-App-Overview)
+- [SmartDriveDemo — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-—-App-Overview)
 - [SmartDriveDemo-iOS repository](https://github.com/scopetech/SmartDriveDemo-iOS)
 
 **Session & app lifecycle** — keep users logged in and recording across screen-off, background, and termination:
@@ -360,7 +360,7 @@ Beyond installation and per-framework APIs, these guides cover how to build your
 
 Migration & integration guides — latest release **Consolidated SPM 1.1.2**:
 - [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)  (recommended integration style; evergreen)
-- [iOS Migration guide — ConsolidatedSPM 1.1.2](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-—-Migration-Guide)
+- [iOS Migration guide — ConsolidatedSPM 1.1.2](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide)
 
 Earlier releases:
 - [iOS Migration guide — ConsolidatedSPM 1.1.1](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-iOS) · [Flutter](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-Flutter)
