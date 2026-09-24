@@ -11,10 +11,12 @@ This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS wo
 * **Wellness_iOS** - Wellness features
 * **TripWrapper_iOS** - Trip lifecycle management (detection, recording, upload, and retry)
 
+> **Recording modes.** Trips are recorded in one of two modes: **Smart** (no extra hardware — the phone detects driving) or **Beacon / mHub** (a Scope BLE device in the vehicle). Which mode you build for affects the permissions and configuration below.
+
 ## Table of Contents
 
-1. [Prerequisites](#1-prerequisites)
-2. [Authentication Setup](#2-authentication-setup)
+1. [Quick start](#1-quick-start)
+2. [Prerequisites & authentication](#2-prerequisites--authentication)
 3. [Installation](#3-installation)
 4. [Required App Configuration](#4-required-app-configuration)
 5. [Usage in Code](#5-usage-in-code)
@@ -26,18 +28,30 @@ This document describes how the ScopeTechnology framework ConsolidatedSPM-iOS wo
 
 ---
 
-## 1. Prerequisites
+## 1. Quick start
 
-A GitHub account with access to the scopetech organization. Contact your Scope Technology representative to be added as a collaborator before starting — without org access, the package URL will fail to resolve.
+The happy path from zero to a recorded trip. Each step links to its detailed section; skim
+it if you're experienced, follow the links if you're new.
 
+1. **Get org access + authenticate GitHub in Xcode** so the private package resolves — [§2](#2-prerequisites--authentication).
+2. **Add the package** `ConsolidatedSPM-iOS` and its products to your target — [§3](#3-installation).
+3. **Declare permissions & capabilities** (Info.plist keys, Background Modes, BGTask identifiers) — [§4](#4-required-app-configuration).
+4. **Choose your integration style** — for new apps, the **ScopeSDK façade** (recommended) — [§5.2](#52-choose-an-integration-style).
+5. **Arm recording after login + account fetch** so the vehicle's unit serial is set before a trip starts — [§5.3](#53-recording-a-trip).
+6. **Record a trip on a real device** (automotive detection does not work in the Simulator) and verify it in the diagnostic log.
 
-This guide will walk you through adding the package to your Xcode project and using it in your code.
+> For a complete, running example of all of the above, see the
+> [SmartDriveDemo — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-—-App-Overview)
+> and the [SmartDriveDemo-iOS repository](https://github.com/scopetech/SmartDriveDemo-iOS).
 
 ---
 
-## 2. Authentication Setup
+## 2. Prerequisites & authentication
 
-The `ConsolidatedSPM-iOS` repository is private. You must configure GitHub authentication in Xcode **before** adding the package, or the URL in Step 3 of installation will fail to resolve.
+You need a GitHub account with access to the **`scopetech`** organization — contact your
+Scope Technology representative to be added as a collaborator. The `ConsolidatedSPM-iOS`
+repository is **private**, so you must configure GitHub authentication in Xcode **before**
+adding the package (Step 3), or the URL will fail to resolve.
 
 ### 2.1 Create a Personal Access Token (PAT)
 
@@ -252,17 +266,45 @@ import Wellness_iOS
 import TripWrapper_iOS
 ```
 
-### 5.2 Initialization
+### 5.2 Choose an integration style
 
-Each framework has its own initialization API. Refer to the per-framework documentation linked in [Section 9](#9-framework-documentation) for setup details, including:
+Trip recording can be integrated three ways. **New apps should use the ScopeSDK façade** —
+the others exist for existing integrations and lower-level control.
 
-- Configuring API credentials
-- Registering the unit serial number
-- Starting and stopping trip recording
-- Subscribing to SDK events and delegates
+| Style | What it is | Use it when |
+|---|---|---|
+| **ScopeSDK façade** ✅ *recommended / latest* | Two files (`ScopeSDK.swift` copied verbatim + one app-written `AppScopeHost.swift`). Owns TripWrapper init and the protocol wiring for you. | **New integrations.** Least code, hardest to get wrong. |
+| **TripWrapper coordinator** | You implement TripWrapper's protocols (API bridge, device ID, config, logging) on your own coordinator class and call `TripWrapper.initialize(...)`. This is the layer the façade automates. | You need lower-level control, or you already integrated this way. |
+| **Direct SCPSmartDrive** *(legacy)* | Your app implements `SCPSmartDriveManagerDelegate` and drives trip sending/retry itself. | Legacy only — migrate off this. |
 
-> **TripWrapper_iOS** has a coordinator-based initialization pattern that differs from the other frameworks. It requires a set of protocol implementations to be provided at init time (API bridge, device ID, config, logging). See the [TripWrapper SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) and, if you are migrating from a direct SCPSmartDrive integration, the [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide).
+> **"Simplified" = the ScopeSDK façade.** It is the newest and recommended path; the
+> coordinator and direct-delegate paths are the older, more manual alternatives it replaces.
+> Full walkthrough: [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration).
+> Adopting TripWrapper from a direct SCPSmartDrive integration:
+> [iOS TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide).
 
+### 5.3 Recording a trip
+
+Recording is **automatic** once the SDK is configured and armed — you do not call a
+"record trip" method. Trips start when driving is detected (smart mode) or a paired beacon
+is in range (beacon/mHub mode), and are uploaded automatically. The essentials:
+
+1. **Authenticate first.** No SDK feature works without a logged-in session (`SDApiManager.login`), and trips are tagged with the selected vehicle's **unit serial number**, which is set during account fetch (`SDApiManager.getAccountWithComplete`).
+2. **Arm *after* account fetch.** Configure SmartDrive for your mode (smart vs beacon) and initialize the trip layer. With the façade this is `ScopeSDK.shared.start(configuration:host:)` then `ScopeSDK.shared.authenticated()`. Arming before the unit serial is set means trips cannot be matched to a vehicle.
+3. **Grant permissions** — Always + Precise location and Motion (§4.4); beacon mode also needs Bluetooth.
+4. **Stop on logout** — `ScopeSDK.shared.stop()` (façade) so recording doesn't continue for an unauthenticated user.
+
+For the exact configuration setters (mode, autostart, end-trip timer, MOT, distracted
+driving, realtime sending) and how to read the live trip (status, distance, duration,
+speed), see the [iOS SmartDrive framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+page. For the end-to-end wiring, see the
+[SmartDriveDemo — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-—-App-Overview).
+
+### 5.4 Other frameworks
+
+Each non-trip framework has its own initialization API — see the per-framework docs in
+[Section 9](#9-framework-documentation) for API credentials, subscribing to events, and
+delegates.
 
 ---
 
@@ -333,11 +375,11 @@ For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Release
 
 ## 9. Framework Documentation
 
-- **BLEFramework** -[iOS-BLE-framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SBeacon-Framework)
-- **SCPSmartDrive** — [iOS-SmartDrive-framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
-- **SDApiManager** — [iOS-SDApiManager-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
-- **BiosenseSignal**
-- **Wellness_iOS** — [iOS-Wellness-Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
+- **BLEFramework** — [iOS BLE framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SBeacon-Framework)
+- **SCPSmartDrive** — [iOS SmartDrive framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SmartDrive-framework)
+- **SDApiManager** — [iOS SDApiManager Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-SDApiManager-Framework)
+- **BiosenseSignal** — the signal-processing framework that powers Wellness features
+- **Wellness_iOS** — [iOS Wellness Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-Wellness-Framework)
 - **TripWrapper_iOS** — [SDK Reference](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-SDK) · [Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) · [Demo app](https://github.com/scopetech/SmartDriveDemo-iOS)
 
 ---
@@ -358,9 +400,12 @@ Beyond installation and per-framework APIs, these guides cover how to build your
 - [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)
 - [Flutter Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/Flutter-Diagnostic-Logs-&-Export)
 
-Migration & integration guides — latest release **Consolidated SPM 1.1.2**:
-- [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration)  (recommended integration style; evergreen)
-- [iOS Migration guide — ConsolidatedSPM 1.1.2](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide)
+**Migration & integration guides:**
+- [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) — the recommended (ScopeSDK façade) integration style; evergreen.
+- [iOS TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/iOS-TripWrapper-Migration-Guide) — adopting TripWrapper from a direct SCPSmartDrive integration.
 
-Earlier releases:
-- [iOS Migration guide — ConsolidatedSPM 1.1.1](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-iOS) · [Flutter](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-Flutter)
+**Release notes**:
+- [All ConsolidatedSPM-iOS releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
+
+**Earlier versioned migration guides:**
+- ConsolidatedSPM 1.1.1 — [iOS](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-iOS) · [Flutter](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.1%29-%E2%80%94-Flutter)
