@@ -3,12 +3,12 @@
 _The SmartDriveDemo iOS app is the **reference integration** for the Scope mobile SDKs
 (SmartDrive / TripWrapper / SDApiManager / BLEFramework / Wellness). It demonstrates a
 **universal** integration — the same host works for **smart-mode** clients and for
-**beacon / mHub** clients — using the simplified `ScopeSDK` façade. Use it as the worked
+**beacon / mHub** clients — using the `ScopeSDK` façade. Use it as the worked
 example when integrating the SDKs into a new app._
 
 **Companion wiki pages** (read alongside this one):
 
-- [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) — the `ScopeSDK` / `AppScopeHost` façade this app is built on.
+- [iOS SDK Integration (recommended](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) — the `ScopeSDK` / `AppScopeHost` façade this app is built on.
 - [iOS Session & App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management) — when to arm, authenticate, and stop the SDK.
 - [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export) — health snapshots, log capture and export.
 - [iOS Consolidated SPM documentation](https://github.com/scopetech/Mobile-Public/wiki/iOS-Consolidated-SPM-documentation) — Swift-package installation, the product list, and **Required App Configuration**.
@@ -41,27 +41,23 @@ example when integrating the SDKs into a new app._
 The app is layered so that **exactly one file is app-specific per concern**, and the SDK
 integration is a thin, portable seam.
 
+```mermaid
+flowchart TD
+    UI["UI — View Controllers + XIBs"] --> VM["View Models<br/>(Login, Trips, TripStatus, Beacon, Diagnostics, Wellness)"]
+    VM --> READ["TripManager (facade) · FormattingHelper · TripDetailsManager"]
+    READ --> SCOPE["ScopeSDK (façade)"]
+    SCOPE --> TW["TripWrapper_iOS<br/>(owns delegate, send, retry)"]
+    TW --> SD["SCPSmartDrive<br/>(location, motion, trip detection)"]
+    SCOPE --> HOST["AppScopeHost (ScopeHost)"]
+    SCOPE --> BLE["BLEFrameworkProxy (beacon)"]
+    HOST --> API["SDApiManager (backend / auth)"]
+    BLE --> BLEF["BLEFramework<br/>(SBeacon / SCPBeaconManager)"]
 ```
-        UI (View Controllers + XIBs)
-                 │  binds to
-        View Models  (Login, Trips, TripStatus, Beacon, Diagnostics, Wellness)
-                 │  read/format via
-   TripManager (facade) · FormattingHelper · TripDetailsManager
-                 │  all trip logic delegated to
-        ScopeSDK  ──►  TripWrapper_iOS  ──►  SCPSmartDrive
-         (façade)      (owns delegate,        (location, motion,
-            │           send, retry)           trip detection)
-            ▼
-        AppScopeHost (ScopeHost)  +  BLEFrameworkProxy (beacon)
-            │                              │
-        SDApiManager (backend/auth)   BLEFramework (SBeacon / SCPBeaconManager)
-```
-
 - **App logic never talks to `SCPSmartDrive` for trip lifecycle** — `TripWrapper` owns
   that. The app only *reads* SmartDrive for live display values (speed/distance) and
   supplies configuration values.
 - **`ScopeSDK.swift` is copied verbatim** from the SDK; **`AppScopeHost.swift` is the
-  only integration file you write.** See the [Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) page.
+  only integration file you write.** See the [SDK Integration (recommended)](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) page.
 
 ---
 
@@ -94,7 +90,7 @@ covered by [Session & App Lifecycle Management](https://github.com/scopetech/Mob
 - **Pin via `ConsolidatedSPM-iOS`.** Bump it to the target release; it updates the whole matched set at once. Then **commit `Package.resolved`** — it records the exact versions the build was tested with.
 - **`SCPSmartDrive` and `TripWrapper` are a matched pair** — never update one without the other (ConsolidatedSPM does this for you).
 - **SPM package version ≠ framework version.** The package numbers and the framework versions shown in the health snapshot are different schemes; confirm both against the release's migration guide.
-- On each update, follow the version-specific migration guide (e.g. [Migrating to the Scope SDKs (ConsolidatedSPM 1.1.2) — iOS](https://github.com/scopetech/Mobile-Public/wiki/Migrating-to-the-Scope-SDKs-%28ConsolidatedSPM-1.1.2%29-%E2%80%94-iOS)) for any source-compatibility items and the verification checklist.
+- For a full list of releases and changelogs, see the [ConsolidatedSPM-iOS Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases) page.
 
 ---
 
@@ -133,7 +129,7 @@ inline comments.
 **Beacon / mHub note.** In beacon mode, `ScopeSDK` invokes `ScopeHost.onBeaconTripStart()`
 at trip start; `AppScopeHost` forwards it to `BLEFrameworkProxy.shared.onBeaconTripStart()`,
 which snapshots the in-range beacon so the trip resolves a device ID and can be sent.
-Smart-mode apps use the protocol's default no-op. See the [Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) page (§2.4 and the pitfalls) for detail.
+Smart-mode apps use the protocol's default no-op. See the [SDK Integration (recommended)](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration) page (§2.4 and the pitfalls) for detail.
 
 ---
 
@@ -212,7 +208,7 @@ storage space, and SDK versions. `getOverallHealth()` rolls them up.
 > For capturing and exporting the underlying logs (and reading multi-line health
 > snapshots), see [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export).
 
----
+
 
 ### Log capture & export
 
@@ -228,6 +224,8 @@ Beyond the in-app health dashboard, the demo captures and exports diagnostic log
 
 ZIP bundling uses **ZIPFoundation** (via CocoaPods). Full capture / format / export guidance:
 [iOS Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export).
+
+---
 
 ## 9. Authentication — `LoginViewModel.swift`
 
@@ -292,7 +290,7 @@ The order the demo follows — and the order your app should follow:
 4. Wire **`AppDelegate`** per the [lifecycle page](https://github.com/scopetech/Mobile-Public/wiki/iOS-Session-and-App-Lifecycle-Management); put SmartDrive *values* in `configureSmartDrive()`.
 5. Use **`DiagnosticsViewModel`** / exported logs ([Diagnostic Logs & Export](https://github.com/scopetech/Mobile-Public/wiki/iOS-Diagnostic-Logs-&-Export)) to verify the integration.
 
-Full step-by-step: [iOS Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration).
+Full step-by-step: [iOS SDK Integration (recommended](https://github.com/scopetech/Mobile-Public/wiki/iOS-Simplified-SDK-Integration).
 
 ---
 
