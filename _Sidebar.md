@@ -14,6 +14,11 @@
 - [[Framework|Android-PortalApiBase-framework]]
 - [[Release Notes|Android-PortalApiBase-SDK-Release-Notes]]
 
+**PortalApiClient**
+- [[Framework|Android-PortalApiClient-framework]]
+- [[Gamification|Android-PortalApiClient-Gamification]]
+- [[Release Notes|Android-PortalApiClient-SDK-Release-Notes]]
+
 **Wellness**
 - [[Framework|Android-Wellness-framework-documentation-‐-15th-September,-2025]]
 
