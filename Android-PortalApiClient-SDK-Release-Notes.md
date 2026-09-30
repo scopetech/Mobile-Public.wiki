@@ -22,19 +22,6 @@ breaking change for anyone upgrading from 1.1.x.
 - The instrumentation test suite no longer carries a host or an account. Pass them as instrumentation arguments:
   `-Pandroid.testInstrumentationRunnerArguments.serverUrl=`, `.username=`, `.password=`. Without them the suite skips.
 
-### Upgrading from 1.1.x
-
-One import changes. Nothing else in a normal integration is affected, because the calls that were removed were only
-reachable by the customer they were written for.
-
-```diff
--import com.scope.portalapiclient.models.leaseplan.ConsentSetBody
-+import com.scope.portalapiclient.models.consent.ConsentSetBody
-```
-
-Existing `ConsentSetBody(name, policyId)` call sites keep working unchanged, and the request body on the wire is
-identical. If you used `SetConsentBody`, replace it with `ConsentSetBody(name)` and leave the policy unset.
-
 ## **v1.1.33** - 11 Sep, 2026
 - Added `getBeaconBatteryStatus(macAddress)` and the `GetBeaconBatteryStatusResponseDTO` model.
 
