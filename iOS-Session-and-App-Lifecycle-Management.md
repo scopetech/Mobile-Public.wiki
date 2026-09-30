@@ -101,15 +101,55 @@ The arming step guards itself on the persisted session — this is what makes it
 ```swift
 // AppDelegate.swift
 func initializeFeatures(completion: @escaping (String?) -> Void) {
-    guard SDApiManager.isAuthorized() else {   // ← reads the persisted session
-        completion("User is not authorized")   //   not logged in yet → do nothing
-        return
+        // 1. Check authorization
+        guard SDApiManager.isAuthorized() else {
+            completion("User is not authorized")
+            return
+        }
+        
+        // 2. Create a group to track asynchronous operations
+        let dispatchGroup = DispatchGroup()
+        var configurationError: String?
+        
+        // 3. Managers initialization (synchronously)
+        _ = TripManager.shared
+        
+        // 4+5. SmartDrive configuration + TripWrapper setup via the ScopeSDK facade
+        wireScopeSDKCallbacks()
+        ScopeSDK.shared.start(configuration: .app, host: AppScopeHost())
+        ScopeSDK.shared.authenticated()
+        
+        if appType == .beacon {
+            _ = BLEFrameworkProxy.shared
+            configureBLEFramework()
+            _ = SCPBeaconManager.shared
+            _ = SBeaconManager.shared
+            SBeaconManager.shared.resetScan()
+            SBeaconManager.shared.scanForBeacons()
+        }
+        
+        // 6. Wellness Setup (asynchronously)
+        dispatchGroup.enter()
+        SDApiManager.getMobileSettings { settings in
+            defer { dispatchGroup.leave() }
+            
+            guard let wellnessLicenseKey = settings.wellnessLicenseKey else {
+                configurationError = configurationError ?? "Wellness license key is missing"
+                return
+            }
+            WellnessHealth.shared.configure(licenseKey: wellnessLicenseKey)
+        }
+        
+        // 7. Completion (when all operations are completed)
+        dispatchGroup.notify(queue: .main) {
+            if let error = configurationError {
+                logEvent(.AppStart, description: "Configuration completed with error: \(error)")
+            } else {
+                logEvent(.AppStart, description: "All managers initialized successfully")
+            }
+            completion(configurationError)
+        }
     }
-    configureSmartDrive { error in /* ... */ } // starts SLC / autostart (see SmartDrive §2)
-    _ = TripManager.shared
-    initializeTripWrapperSDK()
-    // ...
-}
 ```
 
 > [!TIP]
