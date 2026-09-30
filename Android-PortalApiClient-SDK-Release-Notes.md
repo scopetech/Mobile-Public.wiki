@@ -8,35 +8,20 @@ Release notes for each PortalApiClient framework - what was changed, fixed, impr
 > [!IMPORTANT]
 > **LATEST VERSION**
 
-First release of the open source distribution. This version removes code written for individual customers, so it is a
-breaking change for anyone upgrading from 1.1.x.
+First official release of the open distribution. It carries the Connected Cars Portal API surface described in the
+[[framework documentation|Android-PortalApiClient-framework]]: account and vehicles, trips and driving analytics,
+notifications, beacons and firmware, consents and GDPR, places, fuel, social connections and
+[[G-Zone gamification|Android-PortalApiClient-Gamification]].
 
-- Consent models moved out of customer named packages into `com.scope.portalapiclient.models.consent`.
-- `SetConsentBody` and `ConsentSetBody` were the same body with a different name, so they are now one class,
-  `ConsentSetBody`, whose `policyId` is optional and omitted from the request when unset. The duplicate pair of
-  set and revoke endpoint definitions that went with it is gone too.
-- Removed the customer specific registration, trial status and loyalty calls, together with the model class the
-  loyalty call returned.
-- Removed roughly 600 lines of commented out endpoint definitions belonging to individual customers.
+- Two facades over one session. `PortalApi` is a Kotlin object whose calls are `suspend` functions returning typed
+  results. `PortalApiClient` is the Java singleton that still owns places and rules, fuel, service jobs, badges and
+  challenges, and avatar image upload.
+- Consent bodies are a single class, `ConsentSetBody` in `com.scope.portalapiclient.models.consent`. Its `policyId` is
+  optional: leave it unset to act on the signed in user, and the field is omitted from the request rather than sent as
+  null.
+- G-Zone responses arrive as model classes rather than raw JSON, so `GZoneRound.isCompleted` and the `…DateTime`
+  properties are available without parsing.
+- Code written for an individual customer is not part of this distribution. The generic equivalents are.
 - Builds against `shared-classes` 1.1.6 and `portal-api-base` 1.2.9.
-- The instrumentation test suite no longer carries a host or an account. Pass them as instrumentation arguments:
+- The instrumentation test suite carries no host and no account. Pass them as instrumentation arguments:
   `-Pandroid.testInstrumentationRunnerArguments.serverUrl=`, `.username=`, `.password=`. Without them the suite skips.
-
-## **v1.1.33** - 11 Sep, 2026
-- Added `getBeaconBatteryStatus(macAddress)` and the `GetBeaconBatteryStatusResponseDTO` model.
-
-## **v1.1.32** - 8 Sep, 2026
-- Added `currentRoundStartOn` and `currentRoundEndOn` to `GZoneLeaderboard`.
-- `getTrips` is deprecated in favour of the MZone trips API, and its `pageIndex` parameter changed.
-- Added the unqualified rank APIs: `getGZoneLeaderboardUnqualifiedRank` and
-  `getGZoneLeaderboardPlayerUnqualifiedRank`, including the `value` field.
-- Fixed latitude and longitude being swapped on the notifications screen payload.
-
-## **v1.1.31** - 2026
-- Added `Analytics/TenantProperties`.
-- Added `Analytics/TripDetails` with pagination, a `minDistance` filter for MZone trips, and
-  `getPortalSettingsTripDistanceThreshold`.
-- Added GamificationZone rounds by policy number, all leaderboards for a player, and rank lookups for any leaderboard.
-- GZone rank APIs take `startOn` as a `String` so the round date is passed through unchanged.
-- Added `completedOn` to `GZoneRound`, and `startOn` and `endOn` to `GZoneGame`.
-- Portal list APIs use `skip` instead of `$skip`.
