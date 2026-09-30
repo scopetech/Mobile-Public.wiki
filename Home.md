@@ -4,6 +4,7 @@
 
 * [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation) — one dependency, one entry point; start here
     * [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration)
+    * [Android Session and App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Android-Session-and-App-Lifecycle-Management)
     * [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview)
 * [Android SmartDrive framework documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework)
     * [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK) — the facade inside SmartDrive

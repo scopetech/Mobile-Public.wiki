@@ -9,6 +9,7 @@
 **Consolidated SDK**
 - [[Documentation|Android-Consolidated-SDK-documentation]]
 - [[Simplified SDK Integration|Android-Simplified-SDK-Integration]]
+- [[Session & App Lifecycle|Android-Session-and-App-Lifecycle-Management]]
 - [[Demo App Overview|SmartDriveDemo-Android-—-App-Overview]]
 
 **SmartDrive**
