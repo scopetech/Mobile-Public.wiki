@@ -1,7 +1,7 @@
 # SmartDriveDemo Android — App Overview & Component Reference
 
 _The Android reference app for the Scope SDKs. Source:
-[SmartDriveDemo-Android, `feature/new_facade` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/feature/new_facade).
+[SmartDriveDemo-Android](https://github.com/scopetech/SmartDriveDemo-Android).
 Companion pages: [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation),
 [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
 Last updated: 30 Sep 2026 for Consolidated SDK 1.1.4._
@@ -88,11 +88,11 @@ Everything the SDK needs from the app, in `app/src/main/java/com/scope/smartdriv
 
 | File | Role |
 |---|---|
-| [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt) | `isAuthorized()` answers from PortalAPI. `deviceID()`, `vehicleUnitType()` and `onBeaconTripStart()` keep their defaults. |
-| [`AppScopeConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/AppScopeConfiguration.kt) | Mode from the first-run choice, app name and abbreviation, the notification activity, and four engine settings: retry failed uploads, distraction detection on with phone-call detection off and a 5 km/h minimum speed. |
-| [`SmartDriveHelper.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/SmartDriveHelper.kt) | Wraps `start`, `authenticated`, `permissionsChanged` and `logout`; sets the four callbacks once and exposes `tripInProgress`, `tripDistanceKm`, `tripDuration` and `currentSpeedKmh` as LiveData; diagnostics, local trips, retry, the mock, and the vehicle wrappers. |
-| [`PermissionsUtil.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/PermissionsUtil.kt) | Filters a fixed request order through `ScopeSDK.requiredPermissions(configuration)` and returns the groups still to request. |
-| [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) | Plants the log tree, initialises PortalAPI, starts the SDK, gates the other SDKs on permissions, logs out of everything. |
+| [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt) | `isAuthorized()` answers from PortalAPI. `deviceID()`, `vehicleUnitType()` and `onBeaconTripStart()` keep their defaults. |
+| [`AppScopeConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeConfiguration.kt) | Mode from the first-run choice, app name and abbreviation, the notification activity, and four engine settings: retry failed uploads, distraction detection on with phone-call detection off and a 5 km/h minimum speed. |
+| [`SmartDriveHelper.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/SmartDriveHelper.kt) | Wraps `start`, `authenticated`, `permissionsChanged` and `logout`; sets the four callbacks once and exposes `tripInProgress`, `tripDistanceKm`, `tripDuration` and `currentSpeedKmh` as LiveData; diagnostics, local trips, retry, the mock, and the vehicle wrappers. |
+| [`PermissionsUtil.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/PermissionsUtil.kt) | Filters a fixed request order through `ScopeSDK.requiredPermissions(configuration)` and returns the groups still to request. |
+| [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) | Plants the log tree, initialises PortalAPI, starts the SDK, gates the other SDKs on permissions, logs out of everything. |
 
 ## 5. App lifecycle — `MyApp.kt`
 

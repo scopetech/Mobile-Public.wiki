@@ -263,7 +263,7 @@ What each SmartDrive version changed is in the [SmartDrive release notes](https:
 
 **Demo app** — a complete worked integration, smart and beacon, with a per-component reference:
 - [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview)
-- [SmartDriveDemo-Android repository, `feature/new_facade` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/feature/new_facade)
+- [SmartDriveDemo-Android repository](https://github.com/scopetech/SmartDriveDemo-Android)
 
 **Session & app lifecycle** — keep users logged in and recording across screen-off, background and process death:
 - [Android Session and App Lifecycle Management](https://github.com/scopetech/Mobile-Public/wiki/Android-Session-and-App-Lifecycle-Management)

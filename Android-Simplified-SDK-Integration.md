@@ -7,7 +7,7 @@ _For teams integrating SmartDrive trip recording on Android. Companion pages:
 Last updated: 30 Sep 2026 for Consolidated SDK 1.1.4 / SmartDrive 1.6.4._
 
 The simplified integration is built from **two files you write**. The working reference is the
-[SmartDriveDemo `feature/new_facade` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/feature/new_facade).
+[SmartDriveDemo repository](https://github.com/scopetech/SmartDriveDemo-Android).
 
 | File | Role | Portability |
 |---|---|---|
@@ -29,7 +29,7 @@ What the design retires: the app-side helper that wrote engine preferences in a 
 
 **Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.4'`, with the GitHub Packages repository configured.
 
-**Step 2 — write [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt):**
+**Step 2 — write [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt):**
 
 ```kotlin
 class AppScopeHost : ScopeHost {
@@ -45,7 +45,7 @@ Three more questions have defaults you leave alone unless you have a reason:
 | `vehicleUnitType()` | null, meaning `mode` decides | Your vehicles include MHub units recorded by the phone. |
 | `onBeaconTripStart()` | no-op | You want to snapshot the beacon in range when a trip starts. |
 
-**Step 3 — write [`AppScopeConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/AppScopeConfiguration.kt):**
+**Step 3 — write [`AppScopeConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeConfiguration.kt):**
 
 ```kotlin
 object AppScopeConfiguration {
@@ -66,7 +66,7 @@ object AppScopeConfiguration {
 
 Four values the SDK cannot guess, then only the engine settings you change. Every field is documented on `ScopeConfiguration` and `SmartDriveConfiguration`; turning a feature on is one named argument. The defaults that matter most: trips are sent when they end, the trip-end timer is 5 minutes, the minimum trip is 102 metres, and distraction, mode-of-transport checks and accident detection are off. Real-time sending to MProfiler is `realtimeSending = true` plus the MProfiler settings Scope support gives you. Java callers use `ScopeConfiguration.Builder` and `SmartDriveConfiguration.Builder`.
 
-**Step 4 — wire the four calls**, as the demo's [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) and [`LoginActivity.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/LoginActivity.kt) do:
+**Step 4 — wire the four calls**, as the demo's [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) and [`LoginActivity.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/LoginActivity.kt) do:
 
 ```kotlin
 // Application.onCreate, after PortalAPI is initialised, before login and before any permission dialog:
@@ -83,9 +83,9 @@ ScopeSDK.permissionsChanged()
 ScopeSDK.logout()
 ```
 
-**Step 5 — request the permissions the SDK names.** [`PermissionsUtil.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/PermissionsUtil.kt) filters a fixed request order through `ScopeSDK.requiredPermissions(configuration)` and returns the groups still to ask for: location first, background location in a dialog of its own, then activity recognition, Bluetooth, phone state and notifications. The main screen requests the next missing group on resume and calls `permissionsChanged()` when nothing is missing.
+**Step 5 — request the permissions the SDK names.** [`PermissionsUtil.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/PermissionsUtil.kt) filters a fixed request order through `ScopeSDK.requiredPermissions(configuration)` and returns the groups still to ask for: location first, background location in a dialog of its own, then activity recognition, Bluetooth, phone state and notifications. The main screen requests the next missing group on resume and calls `permissionsChanged()` when nothing is missing.
 
-**Step 6 — receive trips.** The SDK reports on the main thread through four callbacks. The demo's [`SmartDriveHelper.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/feature/new_facade/app/src/main/java/com/scope/smartdrivedemo/SmartDriveHelper.kt) sets them once and turns them into LiveData its screens observe:
+**Step 6 — receive trips.** The SDK reports on the main thread through four callbacks. The demo's [`SmartDriveHelper.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/SmartDriveHelper.kt) sets them once and turns them into LiveData its screens observe:
 
 ```kotlin
 ScopeSDK.onTripStarted = { trip -> }                                          // TripRecord
