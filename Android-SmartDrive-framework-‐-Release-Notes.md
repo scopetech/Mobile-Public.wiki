@@ -3,9 +3,18 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.5.2** - 22 July, 2026
+## **v1.6.4** - 28 September, 2026
 > [!IMPORTANT]
-> **LATEST VERSION**
+> **LATEST VERSION** — bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.4`
+- New **TripWrapper facade** (`com.scope.mhub.TripWrapper`), the recommended way to integrate: one host class that answers whether a user is logged in, one typed and validated configuration (`TripWrapperConfiguration`, with `SmartDriveConfiguration` for every engine setting: trip end, sending, notifications, distraction, mode of transport, accident detection, driving behaviour), and four calls: `start`, `authenticated`, `permissionsChanged`, `logout`. Replaces hand-written preference writes, service control and ordering rules. See [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
+- Recording arms on its own once a session exists, a vehicle is known and every required permission is granted, in whatever order the app reaches them. `requiredPermissions(configuration)` is the one list the app requests and the SDK gates on.
+- The facade hears the vehicle PortalAPI selects and remembers it across restarts, so an app on PortalAPI writes no vehicle code. `TripWrapperHost.deviceID()` is optional, for apps that pick the vehicle by their own rule.
+- Trip events through four main-thread callbacks (`onTripStarted`, `onTripUpdated`, `onTripEnded`, `onTripSent`), a Java `TripListener`, and `tripState` / `tripCounts` flows. A trip already recording when the app restarts is reported as started.
+- Diagnostics: `getDiagnostics()`, `isHealthy()`, `getMissingProtocols()`, and a `TRIPWRAPPER HEALTH SNAPSHOT` block written to the log at start, trip start and trip end, or on demand with `logHealthSnapshot()`.
+- The activity-recognition transition receiver is keyed per app, so two Scope apps on one phone no longer receive each other's transition broadcasts. Trips left with unfinished mode-of-transport checks are re-checked when recording arms.
+- Additive: everything through `SCPSmartDriveManager` keeps working. Pairs with `shared-classes` 1.1.6 and `portal-api-base` 1.2.9.
+
+## **v1.5.2** - 22 July, 2026
 - Improved trip start detection — trips start sooner when movement is detected, reducing delayed or missed trip starts.
 - Improved ghost-trip detection — better filtering of false trips caused by GPS drift while parked, reducing the likelihood of phantom trips.
 - Simplified SDK integration — the SDK now bundles the ProGuard/R8 keep rules it needs, so apps using code minification integrate without adding manual configuration

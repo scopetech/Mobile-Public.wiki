@@ -2,7 +2,13 @@
 
 ## Android Frameworks
 
+* [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation) — one dependency, one entry point; start here
+    * [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration)
+    * [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview)
 * [Android SmartDrive framework documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework)
+    * [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK) — the facade inside SmartDrive
+    * [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide)
+    * [Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot)
     * [Android SmartDrive framework Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)
 * [Android PortalApiBase framework documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-framework)
     * [Android PortalApiBase SDK Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-SDK-Release-Notes)

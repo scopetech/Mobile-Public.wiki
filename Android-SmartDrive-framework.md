@@ -1,4 +1,7 @@
-# SmartDrive SDK Documentation - v1.5.2 (22 July, 2026)
+# SmartDrive SDK Documentation - v1.6.4 (28 September, 2026)
+
+> [!TIP]
+> **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.4 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and four calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -30,8 +33,8 @@ In introduction we mentioned that SmartDrive has two configuration types:
 
 SDKs:
 
-* Minimum SDK: 27 (Android 8.1)
-* Target SDK: 34 (Android 14)
+* Minimum SDK: 24 (Android 7.0) for SmartDrive alone; 27 (Android 8.1) with the Wellness SDK
+* Target SDK: 35 (Android 15)
 
 **Permissions.** SmartDrive needs location, activity recognition and notification access to record trips and to keep the user informed. Some permissions are already declared in the SDK manifest, some must be declared by your app, and all of them have to be requested at runtime. In addition, dependable trip start detection needs the app to be excluded from **battery optimisation**, which is a device setting rather than a permission. See the table below and the details in the following subsections.
 
@@ -204,23 +207,27 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.5.2' 
+implementation 'com.scopetechnology:smartdrive:1.6.4' 
 
 // the following line is needed to send trips to server 
-implementation 'com.scopetechnology:portal-api-base:1.2.7' 
+implementation 'com.scopetechnology:portal-api-base:1.2.9' 
 
 // the following line is needed to access some helper classes. 
-implementation 'com.scopetechnology:shared-classes:1.1.5'
+implementation 'com.scopetechnology:shared-classes:1.1.6'
 ```
 If it is planned to use beacons for trip recording. Following dependency should be added:
 ```kotlin
-implementation 'com.scopetechnology:ble:1.5.4'
+implementation 'com.scopetechnology:ble:1.5.5'
 ```
+Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.4`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
 
 > [!IMPORTANT]
 > Always confirm that you are using latest version.
 
 ## 2. SmartDrive Initialization
+
+> [!NOTE]
+> Every setting in this section has a typed field on `SmartDriveConfiguration` when you integrate through the facade; the [API mapping table](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK#73-api-mapping) lists them side by side. The code below is for direct `SCPSmartDriveManager` integrations.
 ###	2.1. Configuration
 ####		2.1.1. Initial Configuration
 
@@ -329,23 +336,7 @@ SmartDriveUtils.setFloatPreference(
 )
 ```
 
-####		2.1.7. Extreme Battery Saver
-
-By default extreme battery saver is disabled. 
-
-> [!WARNING]
-> Using extreme battery saver can result in missing trips for some phone manufacturers. 
-
-```kotlin
-val extremeBatterySaver = false
-SmartDriveUtils.setBooleanPreference(
-    context,
-    MHubConstants.PREF_EXTREME_BATTERY_SAVER_ENABLED,
-    extremeBatterySaver
-)
-```
-
-####		2.1.8. 	Mode of Transport (MOT)	
+####		2.1.7. 	Mode of Transport (MOT)	
 Mode of Transport is clever solution to avoid trip recording on pre-defined transport types. For instance, if you want to avoid public transport buses or trains, you can configure so and framework will discard them. By default - disabled.
 
 ```kotlin
@@ -363,7 +354,7 @@ with (SCPSmartDriveManager.getInstance(context)) {
 }
 ```
 
-####            2.1.9. Real Time Trip sending
+####            2.1.8. Real Time Trip sending
 
 Real time trip sending configuration by default is disabled. It is used to display trip that are still in progress in real time (unfinished trips). 
 
@@ -384,7 +375,7 @@ private fun setupRealtimeTripSending(context: Context) {
 > [!NOTE]
 > MProfiler config values in the example are just a placeholders but in reality they will look very similar. To get MProfiler Configuration real values, kindly ask Scope support.
 
-####		2.1.10. Accident Detection 
+####		2.1.9. Accident Detection 
 When enabled, framework will be able to detect if driver has encountered serious accident. SDK will display a fragment view with a timer to the user. If user is not able to take action while timer runs out, we will call configured emergency phone number.
 
 > [!NOTE]
@@ -646,6 +637,9 @@ with (TripManagementHelper.getInstance(context)) {
 
 Trips can fail to send due to server timeouts, network issues, or the app process being killed by Android (e.g., thermal throttling, battery optimization) during transmission. In these cases, trips are marked as `FAILED_TO_SEND` in the local database.
 
+> [!NOTE]
+> Through the facade this is `TripWrapper.retryFailedTrips()` (or `ScopeSDK.retryFailedTrips()`), which honours the mode-of-transport settings, and the `onTripSent` callback plus `tripCounts` replace the `TripManagementHelper` observers below. The code in this section is for direct integrations.
+
 The built-in `resendFailedTrips` feature (see [Section 2.1.5](#215-auto-resend-failed-trips)) only retries failed trips after the **next successful** trip send. If no subsequent trip succeeds, failed trips remain unsent indefinitely.
 
 To ensure reliable delivery, it is recommended to implement retry logic when the app comes to foreground:
@@ -718,6 +712,10 @@ SCPSmartDriveManager.getInstance(context).sendFakeInVehicleActivityUpdate(contex
 
 ## Related documentation
 
+- **[Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation)** — one dependency for every Scope SDK; the entry point for new integrations.
+- **[Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration)** — the facade, step by step.
+- **[Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK)** — the facade's reference, with the mapping from this page's settings to typed fields.
+- **[Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot)** — what the SDK reports about an integration at runtime.
 - **[Release Notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes)** — what changed in each SmartDrive version.
 - **[SmartDriveDemo app](https://github.com/scopetech/SmartDriveDemo-Android)** — reference implementation: permissions, SDK configuration, trip status screen.
 - **[Android PortalApiBase framework](https://github.com/scopetech/Mobile-Public/wiki/Android-PortalApiBase-framework)** — backend API used for login, vehicle selection and trip retrieval.
