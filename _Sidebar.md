@@ -48,19 +48,21 @@
 
 ### iOS Frameworks
 
+**Consolidated SPM**
+- [[Documentation|iOS-Consolidated-SPM-documentation]]
+- [Release Notes](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
+
 **SDApiManager**
 - [[Framework|iOS-SDApiManager-Framework]]
-- [[Release Notes|iOS-SDApiManager-framework-‐-Release-Notes]]
-- [SDApiManagerSPM-iOS - Releases](https://github.com/scopetech/SDApiManagerSPM-iOS/releases)
+- [Release Notes](https://github.com/scopetech/SDApiManagerSPM-iOS/releases)
+
+**CCFrameworkOpen**
+- [Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework)
+- [Gamification](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification)
 
 **SmartDrive**
 - [[Framework|iOS-SmartDrive-framework]]
-- [[Release Notes|iOS-SmartDrive-framework-‐-Release-Notes]]
-- [SCPSmartDriveSPM-iOS - Releases](https://github.com/scopetech/SCPSmartDriveSPM-iOS/releases)
-
-**Consolidated SPM**
-- [[Documentation|iOS-Consolidated-SPM-documentation]]
-- [ConsolidatedSPM-iOS - Releases](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
+- [Release Notes](https://github.com/scopetech/SCPSmartDriveSPM-iOS/releases)
 
 **SBeacon**
 - [[Overview|iOS-SBeacon-Framework]]
