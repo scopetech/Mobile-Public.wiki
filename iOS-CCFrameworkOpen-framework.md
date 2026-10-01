@@ -1,15 +1,6 @@
-<head></head><h1 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">iOS CCFrameworkOpen — Framework</h1><p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);"><code>CCFrameworkOpen-iOS</code><span class="Apple-converted-space"> </span>gives client apps access to the Scope Connected Car backend. The public API is the Objective-C class<span class="Apple-converted-space"> </span><code>CCOpenInterface</code>, usable from Swift and Objective-C. Gamification is described on its own page:<span class="Apple-converted-space"> </span><a href="iOS-CCFrameworkOpen-Gamification">iOS CCFrameworkOpen — Gamification</a>.</p>
-  |  
--- | --
-Swift package | CCFrameworkOpenSPM-iOS
-Product | CCFrameworkSPM_Open_iOS
-Module | CCFrameworkOpen_iOS
-Binary | CCFrameworkOpen-iOS.xcframework
-Minimum iOS | 15.6
+# iOS CCFrameworkOpen — Framework
 
-<p style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);"><code>SDCompleteBlock</code><span class="Apple-converted-space"> </span>→<span class="Apple-converted-space"> </span><code>OSCompleteBlock</code>. The response is now nullable in Swift.</p><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Notes and limitations</h2><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);"><li><strong>Games and rewards are evaluated on the backend.</strong><span class="Apple-converted-space"> </span>The app only derives display state (status split, current level) from the API data.</li><li><strong>No game notifications.</strong><span class="Apple-converted-space"> </span>Game updates are obtained by requesting the data again; see<span class="Apple-converted-space"> </span><a href="iOS-CCFrameworkOpen-Gamification#when-to-refresh">When to refresh</a>.</li><li><strong>Deprecated/removed:</strong><span class="Apple-converted-space"> </span><code>getPlayerTransactionsForVehicleUnitId</code><span class="Apple-converted-space"> </span>(no-op in the core framework). The Quantigo marketplace APIs were removed, except<span class="Apple-converted-space"> </span><code>getQuantigoMarketPlaceName</code>.</li><li><strong>This is the open distribution.</strong><span class="Apple-converted-space"> </span>Endpoints written for one named customer are not part of the public API; the generic equivalents are.</li><li><strong>Network logging.</strong><span class="Apple-converted-space"> </span>Requests and responses are logged to the console at info level. The internal logging hooks used by Scope apps are not part of this build.</li><li>Dispatch UI updates from completion blocks to the main queue explicitly.</li></ul><h2 style="font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);">Related pages</h2><ul style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);"><li><a href="iOS-CCFrameworkOpen-Gamification">iOS CCFrameworkOpen — Gamification</a></li></ul># iOS CCFrameworkOpen — Framework
-
-`CCFrameworkOpen-iOS` gives client apps access to the Scope Connected Car backend. The public API is the Objective-C class `CCOpenInterface`, usable from Swift and Objective-C. Gamification is described on its own page: [[iOS CCFrameworkOpen — Gamification](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification)](iOS-CCFrameworkOpen-Gamification).
+`CCFrameworkOpen-iOS` gives client apps access to the Scope Connected Car backend. The public API is the Objective-C class `CCOpenInterface`, usable from Swift and Objective-C. Gamification is described on its own page: [iOS CCFrameworkOpen — Gamification](iOS-CCFrameworkOpen-Gamification).
 
 | | |
 |---|---|
@@ -124,7 +115,7 @@ typedef void (^OSCompleteBlock)(CCAPIResponse * _Nullable response);
 | `error` | `NSError` for failed requests |
 | `httpStatusCode` | HTTP status returned by the backend |
 | `parsedObject` | Response mapped to an SDK model, where the endpoint has one |
-| `rawResponse` | Raw JSON from the backend. The G-Zone APIs are read from here (see [[Gamification](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification)](iOS-CCFrameworkOpen-Gamification)). |
+| `rawResponse` | Raw JSON from the backend. The G-Zone APIs are read from here (see [Gamification](iOS-CCFrameworkOpen-Gamification)). |
 
 The response itself is nullable. Always unwrap it before reading its properties:
 
@@ -278,7 +269,7 @@ All methods are class methods on `CCOpenInterface`. Completion blocks are `OSCom
 ## Notes and limitations
 
 - **Games and rewards are evaluated on the backend.** The app only derives display state (status split, current level) from the API data.
-- **No game notifications.** Game updates are obtained by requesting the data again; see [[When to refresh](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification#when-to-refresh)](iOS-CCFrameworkOpen-Gamification#when-to-refresh).
+- **No game notifications.** Game updates are obtained by requesting the data again; see [When to refresh](iOS-CCFrameworkOpen-Gamification#when-to-refresh).
 - **Deprecated/removed:** `getPlayerTransactionsForVehicleUnitId` (no-op in the core framework). The Quantigo marketplace APIs were removed, except `getQuantigoMarketPlaceName`.
 - **This is the open distribution.** Endpoints written for one named customer are not part of the public API; the generic equivalents are.
 - **Network logging.** Requests and responses are logged to the console at info level. The internal logging hooks used by Scope apps are not part of this build.
@@ -286,4 +277,4 @@ All methods are class methods on `CCOpenInterface`. Completion blocks are `OSCom
 
 ## Related pages
 
-- [[iOS CCFrameworkOpen — Gamification](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification)](iOS-CCFrameworkOpen-Gamification)
+- [iOS CCFrameworkOpen — Gamification](iOS-CCFrameworkOpen-Gamification)
