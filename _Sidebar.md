@@ -51,6 +51,7 @@
 **Consolidated SPM**
 - [[Documentation|iOS-Consolidated-SPM-documentation]]
 - [Release Notes](https://github.com/scopetech/ConsolidatedSPM-iOS/releases)
+- [Demo App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-—-App-Overview)
 
 **SDApiManager**
 - [[Framework|iOS-SDApiManager-Framework]]
