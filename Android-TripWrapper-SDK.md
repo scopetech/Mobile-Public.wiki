@@ -44,6 +44,8 @@ Your app  ─ host (one question) + configuration ─►  TripWrapper  ─►  S
 
 ## 3. Quick start
 
+The SmartDriveDemo [`individual_sdks` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/individual_sdks) is this integration in working form: [`AppTripWrapperHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/individual_sdks/app/src/main/java/com/scope/smartdrivedemo/AppTripWrapperHost.kt), [`AppTripWrapperConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/individual_sdks/app/src/main/java/com/scope/smartdrivedemo/AppTripWrapperConfiguration.kt) and [`SmartDriveHelper.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/individual_sdks/app/src/main/java/com/scope/smartdrivedemo/SmartDriveHelper.kt), with the five SDKs as individual dependencies. Its `master` branch is the same app through the consolidated SDK.
+
 **Step 1 — write the host**
 
 ```kotlin

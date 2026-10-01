@@ -184,7 +184,7 @@ Trip recording can be integrated three ways. **New apps should use the ScopeSDK 
 | Style | What it is | Use it when |
 |---|---|---|
 | **ScopeSDK facade** ✅ *recommended* | `com.scopetechnology:sdk`. One host class, one typed configuration, four calls. The facade owns ordering, gating, the vehicle, permissions and trip events. | **New integrations**, and any app that also wants PortalAPI, BLE or Wellness. Least code, hardest to get wrong. |
-| **TripWrapper facade** | `com.scopetechnology:smartdrive` alone. The same calls and types as `ScopeSDK`, at `com.scope.mhub.TripWrapper`, without the other SDKs. | Your app needs trips only, or ships its own Portal and BLE integrations. |
+| **TripWrapper facade** | `com.scopetechnology:smartdrive` alone. The same calls and types as `ScopeSDK`, at `com.scope.mhub.TripWrapper`, without the other SDKs. Reference: the demo's [`individual_sdks` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/individual_sdks). | Your app needs trips only, or ships its own Portal and BLE integrations. |
 | **Direct `SCPSmartDriveManager`** *(legacy)* | Your app writes engine preferences, starts the recording service, registers broadcast receivers and drives sending itself. | Existing integrations only. Migrate off this with the [migration guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide). |
 
 Unlike iOS, where the ScopeSDK facade is a source file copied into each app, on Android both facades ship inside the artifacts. There is nothing to copy and nothing to keep in sync.
@@ -220,7 +220,7 @@ implementation 'com.scopetechnology:ble:1.5.5'
 implementation 'com.scopetechnology:wellness:1.1.4'
 ```
 
-With SmartDrive alone, integrate at `com.scope.mhub.TripWrapper`; see [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK). Do not mix the consolidated artifact with individual ones.
+With SmartDrive alone, integrate at `com.scope.mhub.TripWrapper`; see [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK). The demo's [`individual_sdks` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/individual_sdks) is this setup in working form. Do not mix the consolidated artifact with individual ones.
 
 ## 7. Updating the package
 

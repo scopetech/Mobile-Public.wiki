@@ -14,7 +14,7 @@ The simplified integration is built from **two files you write**. The working re
 | **`AppScopeHost.kt`** | The one question the SDK asks the app: is a user logged in. | App-specific, and usually one line. |
 | **`AppScopeConfiguration.kt`** | The values the SDK cannot guess, and whichever engine settings your app changes from the defaults. | App-specific. |
 
-Nothing is copied from the demo verbatim. On iOS the `ScopeSDK` facade is a source file each app carries; on Android it ships inside the artifact, so there is no third file and nothing to keep byte-identical between apps.
+A second branch of the demo, [`individual_sdks`](https://github.com/scopetech/SmartDriveDemo-Android/tree/individual_sdks), is the same app on the five SDKs as separate dependencies, integrating at `TripWrapper` instead of `ScopeSDK`; see [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK). Nothing is copied from the demo verbatim. On iOS the `ScopeSDK` facade is a source file each app carries; on Android it ships inside the artifact, so there is no third file and nothing to keep byte-identical between apps.
 
 What the design retires: the app-side helper that wrote engine preferences in a particular order, seeded the vehicle serial number, started the recording service, registered broadcast receivers and drove trip sending. The demo's helper went from 492 lines to 150, and what is left turns the SDK's callbacks into LiveData for its screens. The direct manager API remains fully supported; this page describes the recommended style going forward.
 
