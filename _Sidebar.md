@@ -59,6 +59,7 @@
 **CCFrameworkOpen**
 - [Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework)
 - [Gamification](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification)
+- [Release Notes](https://github.com/scopetech/CCFrameworkOpenSPM-iOS/releases)
 
 **SmartDrive**
 - [[Framework|iOS-SmartDrive-framework]]
