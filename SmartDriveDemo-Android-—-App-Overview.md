@@ -4,7 +4,7 @@ _The Android reference app for the Scope SDKs. Source:
 [SmartDriveDemo-Android](https://github.com/scopetech/SmartDriveDemo-Android).
 Companion pages: [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation),
 [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
-Last updated: 30 Sep 2026 for Consolidated SDK 1.1.4._
+Last updated: 1 Oct 2026 for Consolidated SDK 1.1.5._
 
 SmartDriveDemo is a small app that logs in to the ConnectedCar Portal, records trips through the consolidated SDK in either smart or beacon mode, shows the trip live, fetches recorded trips back from the Portal, and exports its logs. It exists to be copied from: five files make up the whole SDK integration, and everything else is ordinary app code.
 
@@ -47,10 +47,10 @@ Two files the app owns describe the integration to the SDK: `AppScopeHost.kt` an
 ### Adding the package dependency
 
 ```groovy
-implementation 'com.scopetechnology:sdk:1.1.4'
+implementation 'com.scopetechnology:sdk:1.1.5'
 ```
 
-The consolidated SDK bundles SmartDrive 1.6.4, PortalAPI Base 1.2.9, BLE 1.5.5, Wellness 1.1.4 and shared classes 1.1.6. The individual coordinates are listed, commented out, in `app/build.gradle` for apps that need only some of them. Credentials for GitHub Packages go in `gradle.properties` as `github_username` and `github_key`; the root `build.gradle` adds the repository.
+The consolidated SDK bundles SmartDrive 1.6.5, PortalAPI Base 1.2.9, BLE 1.5.5, Wellness 1.1.4 and shared classes 1.1.6. The individual coordinates are listed, commented out, in `app/build.gradle` for apps that need only some of them. Credentials for GitHub Packages go in `gradle.properties` as `github_username` and `github_key`; the root `build.gradle` adds the repository.
 
 ### Required app configuration
 
@@ -76,7 +76,7 @@ The one version to bump is the consolidated SDK's. The comment above the depende
 1. **First run:** choose **Smart** or **BLE**. Smart needs no hardware; BLE needs a paired beacon. The choice is asked on the first run only.
 2. **Log in.** **Set server** changes the backend first, if needed.
 3. Grant the permission dialogs in order. For location choose **Allow all the time**; background location comes as its own dialog on Android 11 and later.
-4. The status line reads "SmartDrive 1.6.4: ready to record". If it says "waiting for", it names what is missing.
+4. The status line reads "SmartDrive 1.6.5: ready to record". If it says "waiting for", it names what is missing.
 5. **Mock IN_VEHICLE** starts a trip in smart mode without driving: the SDK receives a simulated "in vehicle" activity, then records real GPS positions. The trip ends 5 minutes after the phone stops moving, and a trip shorter than 102 metres is discarded, so walk or drive a little. A real drive starts a trip on its own.
 6. **Fetch trips** lists the recorded trips once they are uploaded. **Send Logs** shares the log files with a health snapshot at the end.
 

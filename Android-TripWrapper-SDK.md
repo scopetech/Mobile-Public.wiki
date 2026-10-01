@@ -1,6 +1,6 @@
 # Android TripWrapper SDK
 
-_The SmartDrive-level facade, `com.scope.mhub.TripWrapper`, for apps that integrate the SmartDrive SDK on its own. Apps on the consolidated SDK use the same calls and types through `ScopeSDK`; see [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration). Last updated: 30 Sep 2026 for SmartDrive 1.6.4._
+_The SmartDrive-level facade, `com.scope.mhub.TripWrapper`, for apps that integrate the SmartDrive SDK on its own. Apps on the consolidated SDK use the same calls and types through `ScopeSDK`; see [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration). Last updated: 1 Oct 2026 for SmartDrive 1.6.5._
 
 ## 1. Overview
 
@@ -124,7 +124,7 @@ Every member of `TripWrapper` is static (`@JvmStatic`).
 
 | Call | Effect |
 |---|---|
-| `start(context, configuration, host)` | One-time setup. Refuses a configuration that cannot work with an `IllegalArgumentException` naming the field. Safe before or after login. |
+| `start(context, configuration, host)` | One-time setup. Refuses a configuration that cannot work with an `IllegalArgumentException` naming the field. Schedules the SDK's daily trip-retention sweep for `smartDrive.tripRetentionDays`. Safe before or after login. |
 | `authenticated()` | Re-checks the session and arms recording if everything else is present. Safe to repeat. |
 | `permissionsChanged()` | Re-checks the required permissions. Call from the permission-result callback. |
 | `vehicleChanged()` | For hosts that answer `deviceID()` themselves: re-reads it. Hosts that leave the vehicle to PortalAPI never need it. |
@@ -173,6 +173,7 @@ Every member of `TripWrapper` is static (`@JvmStatic`).
 |---|---|
 | Trip end | `autostopThresholdSeconds` (300), `minTripDistanceMeters` (102), `locationAccuracy` (320 m) |
 | Sending | `resendFailedTrips` (false), `beaconTripAutoSend` (null: follow `autoSend`), `pendingTripsManualSendingHoursDelay` (0) |
+| Retention | `tripRetentionDays` (30): days a finished trip stays on the phone before the daily sweep deletes it; unsent trips get twice that, never past the Portal's 30-day processing horizon. `null` keeps trips |
 | Notifications | `showNotificationForValidTripOnly` (false), `showDistractedDriverNotification` (false), `showOldTripReminders` (true) |
 | Distraction | `distractedDrivingEnabled` (false), `distractedDrivingPhoneUseEnabled` (true), `distractedDrivingPhoneCallEnabled` (true), `distractionMinSpeedKmh` (0), `distractionSensor` |
 | Mode of transport | `motEnabled` (false), `motSkipTypes`, `motElevationKey`, `motStaticMapsKey`, `motChecks` |
@@ -207,6 +208,7 @@ The full walkthrough is the [Android TripWrapper Migration Guide](https://github
 | `setTripRecordingOnlyWhenBeaconInRange(true)` | `mode = BEACON` |
 | `lastSelectedUnitSerialNumber = ...` | PortalAPI's announcement, or `deviceID()` on the host |
 | `setTripAutoSendingEnabled`, `setIBeaconTripAutoSending` | `autoSend`, `smartDrive.beaconTripAutoSend` |
+| Scheduling `DeleteOldTripsWorker` yourself | `smartDrive.tripRetentionDays`; `start` schedules the sweep |
 | `resendFailedTrips(true)` | `smartDrive.resendFailedTrips` |
 | `AUTOSTOP_THRESHOLD_PREF` (minutes) | `smartDrive.autostopThresholdSeconds` |
 | `setMinimumTripDistance`, `REGULAR_LOCATION_ACCURACY_THRESHOLD_PREF` | `minTripDistanceMeters`, `locationAccuracy` |

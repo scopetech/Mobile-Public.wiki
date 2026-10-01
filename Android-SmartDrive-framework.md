@@ -1,7 +1,7 @@
-# SmartDrive SDK Documentation - v1.6.4 (28 September, 2026)
+# SmartDrive SDK Documentation - v1.6.5 (1 October, 2026)
 
 > [!TIP]
-> **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.4 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and four calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
+> **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.5 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and four calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -207,7 +207,7 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.6.4' 
+implementation 'com.scopetechnology:smartdrive:1.6.5' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.2.9' 
@@ -219,7 +219,7 @@ If it is planned to use beacons for trip recording. Following dependency should 
 ```kotlin
 implementation 'com.scopetechnology:ble:1.5.5'
 ```
-Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.4`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
+Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.5`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
 
 > [!IMPORTANT]
 > Always confirm that you are using latest version.

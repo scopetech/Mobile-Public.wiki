@@ -1,6 +1,6 @@
 # Android TripWrapper — Migration Guide
 
-_Moving an existing app from direct `SCPSmartDriveManager` use onto the TripWrapper facade, or onto the consolidated SDK's `ScopeSDK`, which offers the same calls. Last updated: 30 Sep 2026 for SmartDrive 1.6.4 / Consolidated SDK 1.1.4._
+_Moving an existing app from direct `SCPSmartDriveManager` use onto the TripWrapper facade, or onto the consolidated SDK's `ScopeSDK`, which offers the same calls. Last updated: 1 Oct 2026 for SmartDrive 1.6.5 / Consolidated SDK 1.1.5._
 
 ## Table of Contents
 
@@ -36,13 +36,13 @@ The demo app's integration helper went from 492 lines to 150 in this migration, 
 Either the consolidated SDK, which adds PortalAPI, BLE and Wellness at matching versions:
 
 ```groovy
-implementation 'com.scopetechnology:sdk:1.1.4'
+implementation 'com.scopetechnology:sdk:1.1.5'
 ```
 
 or SmartDrive alone, if you ship your own Portal and BLE integrations:
 
 ```groovy
-implementation 'com.scopetechnology:smartdrive:1.6.4'
+implementation 'com.scopetechnology:smartdrive:1.6.5'
 implementation 'com.scopetechnology:shared-classes:1.1.6'
 ```
 
@@ -181,7 +181,7 @@ Not needed. `onTripSent` and `tripCounts` carry what a Pending trips screen show
 Yes. `stop()` disarms the engine and keeps local trips; `authenticated()` arms it again. `logout()` also clears the vehicle and the trips.
 
 **Who deletes old trips now?**
-Still your app, if it did before. The SDK's `DeleteOldTripsWorker` exists but nothing in the SDK schedules it; an app that wants retention schedules the worker itself.
+The facade. `start()` schedules the SDK's daily `DeleteOldTripsWorker` for `smartDrive.tripRetentionDays`, 30 by default, under the same unique name apps used when they scheduled it themselves. Delete your own scheduling and pass your retention value in the configuration instead; `null` cancels the sweep and keeps trips.
 
 **The iOS host asks for a username. Where is it on Android?**
 There is none. The Android engine never used it, so the facade does not ask.

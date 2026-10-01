@@ -3,14 +3,16 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.6.4** - 28 September, 2026
+## **v1.6.5** - 1 October, 2026
 > [!IMPORTANT]
-> **LATEST VERSION** — bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.4`
-- New **TripWrapper facade** (`com.scope.mhub.TripWrapper`), the recommended way to integrate: one host class that answers whether a user is logged in, one typed and validated configuration (`TripWrapperConfiguration`, with `SmartDriveConfiguration` for every engine setting: trip end, sending, notifications, distraction, mode of transport, accident detection, driving behaviour), and four calls: `start`, `authenticated`, `permissionsChanged`, `logout`. Replaces hand-written preference writes, service control and ordering rules. See [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
+> **LATEST VERSION** — bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.5`
+- New **TripWrapper facade** (`com.scope.mhub.TripWrapper`), the recommended way to integrate: one host class that answers whether a user is logged in, one typed and validated configuration (`TripWrapperConfiguration`, with `SmartDriveConfiguration` for every engine setting: trip end, sending, retention, notifications, distraction, mode of transport, accident detection, driving behaviour), and four calls: `start`, `authenticated`, `permissionsChanged`, `logout`. Replaces hand-written preference writes, service control and ordering rules. See [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
 - Recording arms on its own once a session exists, a vehicle is known and every required permission is granted, in whatever order the app reaches them. `requiredPermissions(configuration)` is the one list the app requests and the SDK gates on.
 - The facade hears the vehicle PortalAPI selects and remembers it across restarts, so an app on PortalAPI writes no vehicle code. `TripWrapperHost.deviceID()` is optional, for apps that pick the vehicle by their own rule.
 - Trip events through four main-thread callbacks (`onTripStarted`, `onTripUpdated`, `onTripEnded`, `onTripSent`), a Java `TripListener`, and `tripState` / `tripCounts` flows. A trip already recording when the app restarts is reported as started.
 - Diagnostics: `getDiagnostics()`, `isHealthy()`, `getMissingProtocols()`, and a `TRIPWRAPPER HEALTH SNAPSHOT` block written to the log at start, trip start and trip end, or on demand with `logHealthSnapshot()`.
+- Trip retention through the facade: `start` schedules the SDK's daily trip-retention sweep for `SmartDriveConfiguration.tripRetentionDays` (default 30). Delivered trips are deleted after that many days, unsent trips after twice as many, never beyond the Portal's 30-day processing horizon; `null` cancels the sweep. Apps that scheduled `DeleteOldTripsWorker` themselves remove that code and pass their value here.
+- Distraction-only (MHub) trips are no longer deleted by the ghost-trip rule at trip end. They skip every trip-quality check except a missing end location, as the other checks already did.
 - The activity-recognition transition receiver is keyed per app, so two Scope apps on one phone no longer receive each other's transition broadcasts. Trips left with unfinished mode-of-transport checks are re-checked when recording arms.
 - Additive: everything through `SCPSmartDriveManager` keeps working. Pairs with `shared-classes` 1.1.6 and `portal-api-base` 1.2.9.
 

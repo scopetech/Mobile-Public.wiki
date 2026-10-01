@@ -1,6 +1,6 @@
 # Android Diagnostics and Health Snapshot
 
-_What the SmartDrive SDK can tell you, and Scope support, about an integration at runtime. Applies to `TripWrapper` and, identically, to `ScopeSDK`. Last updated: 30 Sep 2026 for SmartDrive 1.6.4._
+_What the SmartDrive SDK can tell you, and Scope support, about an integration at runtime. Applies to `TripWrapper` and, identically, to `ScopeSDK`. Last updated: 1 Oct 2026 for SmartDrive 1.6.5._
 
 ## Table of contents
 
@@ -82,7 +82,7 @@ An empty list means everything is wired. Permissions are reported separately, in
   missing: none
   location services: on, GPS provider: on
 [SDK]
-  SmartDrive: 1.6.4
+  SmartDrive: 1.6.5
   initialized: true, authorized: true, armed: true, recording: true
   mode: SMART, realtime sending: false, auto-send: true, beacons: false, distraction-only: false
   current trip: id 42

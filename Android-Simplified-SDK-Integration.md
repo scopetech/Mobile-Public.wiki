@@ -4,7 +4,7 @@ _For teams integrating SmartDrive trip recording on Android. Companion pages:
 [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation),
 [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview),
 [Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot).
-Last updated: 30 Sep 2026 for Consolidated SDK 1.1.4 / SmartDrive 1.6.4._
+Last updated: 1 Oct 2026 for Consolidated SDK 1.1.5 / SmartDrive 1.6.5._
 
 The simplified integration is built from **two files you write**. The working reference is the
 [SmartDriveDemo repository](https://github.com/scopetech/SmartDriveDemo-Android).
@@ -27,7 +27,7 @@ What the design retires: the app-side helper that wrote engine preferences in a 
 
 ## 2. Integration, step by step
 
-**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.4'`, with the GitHub Packages repository configured.
+**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.5'`, with the GitHub Packages repository configured.
 
 **Step 2 — write [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt):**
 
@@ -64,7 +64,7 @@ object AppScopeConfiguration {
 }
 ```
 
-Four values the SDK cannot guess, then only the engine settings you change. Every field is documented on `ScopeConfiguration` and `SmartDriveConfiguration`; turning a feature on is one named argument. The defaults that matter most: trips are sent when they end, the trip-end timer is 5 minutes, the minimum trip is 102 metres, and distraction, mode-of-transport checks and accident detection are off. Real-time sending to MProfiler is `realtimeSending = true` plus the MProfiler settings Scope support gives you. Java callers use `ScopeConfiguration.Builder` and `SmartDriveConfiguration.Builder`.
+Four values the SDK cannot guess, then only the engine settings you change. Every field is documented on `ScopeConfiguration` and `SmartDriveConfiguration`; turning a feature on is one named argument. The defaults that matter most: trips are sent when they end, the trip-end timer is 5 minutes, the minimum trip is 102 metres, finished trips stay on the phone for 30 days, and distraction, mode-of-transport checks and accident detection are off. Real-time sending to MProfiler is `realtimeSending = true` plus the MProfiler settings Scope support gives you. Java callers use `ScopeConfiguration.Builder` and `SmartDriveConfiguration.Builder`.
 
 **Step 4 — wire the four calls**, as the demo's [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) and [`LoginActivity.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/LoginActivity.kt) do:
 
