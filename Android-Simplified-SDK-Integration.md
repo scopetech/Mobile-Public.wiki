@@ -4,7 +4,7 @@ _For teams integrating SmartDrive trip recording on Android. Companion pages:
 [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation),
 [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview),
 [Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot).
-Last updated: 1 Oct 2026 for Consolidated SDK 1.1.5 / SmartDrive 1.6.5._
+Last updated: 12 Oct 2026 for Consolidated SDK 1.1.9 / SmartDrive 1.6.9._
 
 The simplified integration is built from **two files you write**. The working reference is the
 [SmartDriveDemo repository](https://github.com/scopetech/SmartDriveDemo-Android).
@@ -22,12 +22,12 @@ What the design retires: the app-side helper that wrote engine preferences in a 
 
 1. **The host answers, the app never pushes.** The SDK asks `isAuthorized()` whenever something may have changed. Your app keeps no SDK state in sync; it answers from what it already knows.
 2. **Values, not mechanics.** Your configuration says what you want: mode, names, which features are on, which thresholds. Setter order, preference keys, the recording service and the transport are the SDK's business. A configuration that cannot work is refused at `start` with an exception naming the field.
-3. **The SDK decides when to record.** Recording arms once three things are true: a session exists, a vehicle is known, and every required permission is granted. `start`, `authenticated` and `permissionsChanged` each re-check, so the order in which your app reaches them does not matter.
+3. **The SDK decides when to record.** Recording arms once three things are true: a session exists, a vehicle is known, and every required permission is granted. `initialize`, `start`, `authenticated` and `permissionsChanged` each re-check, so the order in which your app reaches them does not matter. `initialize` also restores the configuration the last `start` accepted, so recording resumes as soon as the process starts, before your app has fetched its settings again.
 4. **One list of permissions.** `ScopeSDK.requiredPermissions(configuration)` is both what you request and what the SDK gates on. There is no second list to keep in step.
 
 ## 2. Integration, step by step
 
-**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.5'`, with the GitHub Packages repository configured.
+**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.9'`, with the GitHub Packages repository configured and `compileSdk` 36 or later, which the SDKs require since 1.1.6.
 
 **Step 2 — write [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt):**
 
@@ -37,13 +37,14 @@ class AppScopeHost : ScopeHost {
 }
 ```
 
-Three more questions have defaults you leave alone unless you have a reason:
+Two more questions have defaults you leave alone unless you have a reason:
 
 | Question | Default | Override when |
 |---|---|---|
-| `deviceID()` | null, meaning the vehicle PortalAPI announced | Your app does not use PortalAPI, or picks the vehicle by its own rule. Then call `ScopeSDK.vehicleChanged()` when your answer changes. |
-| `vehicleUnitType()` | null, meaning `mode` decides | Your vehicles include MHub units recorded by the phone. |
+| `deviceID()` | null, meaning the vehicle PortalAPI announced | Your app picks the vehicle by a rule PortalAPI does not know. Then call `ScopeSDK.vehicleChanged()` when your answer changes. |
 | `onBeaconTripStart()` | no-op | You want to snapshot the beacon in range when a trip starts. |
+
+An app without PortalAPI leaves `deviceID()` alone and passes the vehicle it selects, with its unit type, to `ScopeSDK.vehicleSelected(unitSerialNumber, unitType)`; the SDK remembers both across restarts, and the unit type decides how the vehicle records, which is how MHub units recorded by the phone are told apart. The unit type is not a host question: it is known at the moment the vehicle is selected.
 
 **Step 3 — write [`AppScopeConfiguration.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeConfiguration.kt):**
 
@@ -66,12 +67,14 @@ object AppScopeConfiguration {
 
 Four values the SDK cannot guess, then only the engine settings you change. Every field is documented on `ScopeConfiguration` and `SmartDriveConfiguration`; turning a feature on is one named argument. The defaults that matter most: trips are sent when they end, the trip-end timer is 5 minutes, the minimum trip is 102 metres, finished trips stay on the phone for 30 days, and distraction, mode-of-transport checks and accident detection are off. Real-time sending to MProfiler is `realtimeSending = true` plus the MProfiler settings Scope support gives you. Java callers use `ScopeConfiguration.Builder` and `SmartDriveConfiguration.Builder`.
 
-**Step 4 — wire the four calls**, as the demo's [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) and [`LoginActivity.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/LoginActivity.kt) do:
+**Step 4 — wire the five calls**, as the demo's [`MyApp.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/MyApp.kt) and [`LoginActivity.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/LoginActivity.kt) do:
 
 ```kotlin
 // Application.onCreate, after PortalAPI is initialised, before login and before any permission dialog:
 Timber.plant(FileLoggingTree(this))                        // the SDK logs through Timber
-ScopeSDK.start(applicationContext, AppScopeConfiguration.build(this), AppScopeHost())
+val host = AppScopeHost()
+ScopeSDK.initialize(applicationContext, host)              // in every process: restores the last accepted configuration
+ScopeSDK.start(applicationContext, AppScopeConfiguration.build(this), host)   // whenever the settings are known or change
 
 // After a successful login (safe to repeat):
 ScopeSDK.authenticated()
@@ -94,7 +97,9 @@ ScopeSDK.onTripEnded   = { trip -> }
 ScopeSDK.onTripSent    = { trip, error -> }                                   // error is null when delivered
 ```
 
-Java hosts implement `TripListener` instead. Compose screens collect `ScopeSDK.tripState` and `ScopeSDK.tripCounts`. A trip already recording when the app restarts arrives through `onTripStarted`.
+Java hosts implement `TripListener` instead. Compose screens collect `ScopeSDK.tripState` and `ScopeSDK.tripCounts`; the counts follow the SDK's own trip deletions and logout too, so no app-side re-read is needed. A trip already recording when the app restarts arrives through `onTripStarted`.
+
+`start` applies the settings your app has and remembers them; a call with settings equal to the ones in effect changes nothing, so calling it on every launch and on every settings change is the intended use. `initialize` brings the remembered settings back at the next process start, which is what lets the SDK record after a reboot or a service restart before your app has run its own startup.
 
 ## 3. What the facade guarantees for you
 
@@ -102,16 +107,20 @@ Java hosts implement `TripListener` instead. Compose screens collect `ScopeSDK.t
 - **Recording waits for what it needs.** No session, no vehicle, or a missing permission each leave recording disarmed, logged by name, until the next check finds them satisfied.
 - **The vehicle arrives on its own.** PortalAPI announces the vehicle it selects, at login and on every change; the SDK hears it and remembers it across restarts. An app on PortalAPI writes no vehicle code.
 - **Permissions cannot desync.** The request list and the recording gate read the same function.
+- **Recording survives a process restart.** `initialize` restores the configuration `start` last accepted and arms at once; a sticky service restart or a reboot does not wait for your settings fetch. `logout` forgets the configuration, so a logged-out device records nothing.
 - **Impossible configurations fail at launch**, not at trip end: real-time sending without MProfiler settings, MHub tracking without real-time sending, a manual-sending delay combined with real-time sending, or a field out of range, each refused by name.
+- **The processing count agrees with the Portal.** An uploaded trip counts as delivered in `tripCounts` until the SDK sees it among the Portal's trips. `ScopeSDK.confirmProcessingTrips { fetchTrips() }` runs that check before your app shows a fetched list, and the SDK runs it on its own when the app returns to the foreground while such trips exist (SmartDrive 1.6.8).
 - **Health at a glance.** `ScopeSDK.isHealthy()` wraps `getDiagnostics()`, and the SDK writes a `TRIPWRAPPER HEALTH SNAPSHOT` block to the log at start, trip start and trip end, so an integration mistake shows in the first screen of a support log. See [Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot).
 
 ## 4. Pitfalls
 
 - **No Timber tree.** Without one the SDK is silent and you will not see why recording waits. `getMissingProtocols()` reports it.
 - **Forgetting `permissionsChanged()`.** Granting a permission does not wake the SDK by itself. Call it from the permission-result callback, or from the place where you know everything is granted.
-- **Overriding `deviceID()` when PortalAPI already answers.** Two sources of truth for the vehicle. Override it only when your app picks the vehicle by a rule PortalAPI does not know, or does not use PortalAPI at all.
+- **Skipping `initialize`.** `start` alone works, but after a reboot or a sticky service restart nothing records until your app has fetched its settings and called `start` again. Call `initialize` from `Application.onCreate` in every process.
+- **Starting with a setting a later screen changes.** `start` applies the settings as they are at that moment, and `requiredPermissions(configuration)` answers for whatever configuration you pass it. If a setting is only known later, such as a recording mode chosen on a first-run screen, call `start` again when it is chosen, as the demo's `AppTypeActivity` does. Otherwise the SDK gates recording on the permissions of the mode it was started with while your app requests the permissions of the mode it now builds, and recording never arms.
+- **Overriding `deviceID()` when PortalAPI already answers.** Two sources of truth for the vehicle. Override it only when your app picks the vehicle by a rule PortalAPI does not know; an app without PortalAPI uses `vehicleSelected` instead.
 - **Turning on phone-call detection without the permission.** `distractedDrivingPhoneCallEnabled` adds `READ_PHONE_STATE` to the required list, and your manifest must declare it. Phone-use detection needs neither.
-- **Leaving retry off in a field-test app.** `resendFailedTrips` is off by default, and a trip that fails to upload is then never retried automatically. Turn it on, or offer a button that calls `ScopeSDK.retryFailedTrips()`.
+- **Leaving retry off in a field-test app.** `resendFailedTrips` is off by default, and a trip that fails to upload is then never retried automatically. Turn it on, or offer a button that calls `ScopeSDK.retryFailedTrips()`, which sends failed trips regardless of that setting since SmartDrive 1.6.9.
 - **Expecting a desk-bound test trip to upload.** Trips shorter than 102 metres are discarded at trip end.
 - **Configuring the manager directly for something the configuration covers.** The facade re-applies its configuration, so a direct write can be overwritten. Anything without a typed field goes in the `configureSmartDrive` closure inside `SmartDriveConfiguration`, which runs after every field.
 - **Using `stop()` where `logout()` is meant.** `stop()` pauses recording and keeps local trips; `logout()` also clears the vehicle and the trips.

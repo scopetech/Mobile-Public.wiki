@@ -1,6 +1,6 @@
 # Android Diagnostics and Health Snapshot
 
-_What the SmartDrive SDK can tell you, and Scope support, about an integration at runtime. Applies to `TripWrapper` and, identically, to `ScopeSDK`. Last updated: 1 Oct 2026 for SmartDrive 1.6.5._
+_What the SmartDrive SDK can tell you, and Scope support, about an integration at runtime. Applies to `TripWrapper` and, identically, to `ScopeSDK`. Last updated: 12 Oct 2026 for SmartDrive 1.6.9._
 
 ## Table of contents
 
@@ -28,13 +28,13 @@ The demo app shows this as a status line on its main screen and adds a snapshot 
 
 | Group | Fields | Meaning |
 |---|---|---|
-| Initialisation | `isInitialized`, `initializationTime` | `start` accepted a configuration, and when |
+| Initialisation | `isInitialized`, `initializationTime` | A configuration is in effect, accepted by `start` or restored by `initialize`, and since when |
 | Session and arming | `isAuthorized`, `isRecordingArmed`, `isRecording` | The host's current answer; whether the facade has the recording service armed; whether a trip is being recorded now |
 | Wiring | `missingProtocols`, `hasTripListener`, `hasLogSink` | Integration gaps (section 4); whether anything listens for trips, information only; whether a Timber tree is planted |
 | Configuration as applied | `mode`, `realtimeSendingEnabled`, `autoSendEnabled`, `beaconsEnabled`, `distractionOnlyTrips`, `smartDriveVersion` | Beacon gating comes from the vehicle the host reports, else from `mode` |
 | Permissions | `requiredPermissions`, `missingPermissions` | The list this configuration needs on this device, and those not granted |
 | Device | `locationEnabled`, `gpsProviderEnabled`, `ignoringBatteryOptimizations`, `powerSaveMode`, `deviceIdleMode` | Location services and the GPS provider; battery optimisation state, which can starve GPS while driving; Doze right now |
-| Trips | `tripCounts`, `currentTripId` | Local, unsent, failed and delivered counts; the trip being recorded |
+| Trips | `tripCounts`, `currentTripId` | Local, unsent, failed and delivered counts of finished trips; the id of the trip being recorded, which is in no count |
 | Vehicle | `deviceId` | The unit serial number the facade would record for: the host's answer when it gives one, else the one remembered from PortalAPI's announcement |
 | Environment | `appDescription`, `deviceDescription` | Package and version; manufacturer, model and Android version, for support exports |
 | Verdict | `isHealthy` | Section 3 |
@@ -82,7 +82,7 @@ An empty list means everything is wired. Permissions are reported separately, in
   missing: none
   location services: on, GPS provider: on
 [SDK]
-  SmartDrive: 1.6.5
+  SmartDrive: 1.6.9
   initialized: true, authorized: true, armed: true, recording: true
   mode: SMART, realtime sending: false, auto-send: true, beacons: false, distraction-only: false
   current trip: id 42
@@ -101,7 +101,7 @@ The SDK writes a snapshot itself at `start`, at every trip start and at every tr
 
 ## 6. Logging and sending logs to support
 
-The SDK logs through Timber. Without a tree it is silent, and `getMissingProtocols()` says so. Plant one in `Application.onCreate`, before `start`.
+The SDK logs through Timber. Without a tree it is silent, and `getMissingProtocols()` says so. Plant one in `Application.onCreate`, before `initialize` and `start`.
 
 For a support export you want the lines in a file. The demo's `FileLoggingTree` writes one file per day under the app's cache directory, prefixed with the device and app description, and keeps the last seven days of files. Its **Send Logs** button calls `logHealthSnapshot()` first, so the last block in the file is a complete picture, then shares the files through a standard share sheet.
 
@@ -117,4 +117,4 @@ When you contact support@scopetechnology.com, attach the log files. The snapshot
 | `authorized: false` after login | The host reads a different session store than the login wrote | Fix the host |
 | `log sink: false` | No Timber tree | Plant one; you will not see the other lines without it |
 | `battery optimisations ignored: false  ⚠️` | The app is subject to Doze | See the [battery optimisation guidance](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework#124-battery-optimisation); trips may start late or stop on some phones |
-| `unsent 3, failed 2` and they never change | Retry is off | `resendFailedTrips = true`, or a button calling `retryFailedTrips()` |
+| `unsent 3, failed 2` and they never change | Retry is off | `resendFailedTrips = true`, or a button calling `retryFailedTrips()`, which sends them regardless of that setting since SmartDrive 1.6.9 |

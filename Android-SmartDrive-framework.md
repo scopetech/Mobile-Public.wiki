@@ -1,7 +1,7 @@
-# SmartDrive SDK Documentation - v1.6.5 (1 October, 2026)
+# SmartDrive SDK Documentation - v1.6.9 (12 October, 2026)
 
 > [!TIP]
-> **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.5 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and four calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
+> **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.5 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and five calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
 
 This document describes how ScopeTechnology framework "SmartDrive" works and how to integrate into your application. 
 While the target audience is coders/developers, it brings better understanding for those who are not too tech-savvy as well.
@@ -207,19 +207,21 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.6.5' 
+implementation 'com.scopetechnology:smartdrive:1.6.9' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.2.9' 
 
 // the following line is needed to access some helper classes. 
-implementation 'com.scopetechnology:shared-classes:1.1.6'
+implementation 'com.scopetechnology:shared-classes:1.1.7'
 ```
 If it is planned to use beacons for trip recording. Following dependency should be added:
 ```kotlin
-implementation 'com.scopetechnology:ble:1.5.5'
+implementation 'com.scopetechnology:ble:1.5.6'
 ```
-Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.5`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
+Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.9`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
+
+Since SmartDrive 1.6.6 (BLE 1.5.6, shared classes 1.1.7, consolidated SDK 1.1.6) the artifacts are built against API 36 and their AAR metadata requires the consuming app to use `compileSdk 36` or later; a lower `compileSdk` fails the build at `checkAarMetadata`. `targetSdk` and `minSdk` are the app's own choice.
 
 > [!IMPORTANT]
 > Always confirm that you are using latest version.
@@ -638,7 +640,7 @@ with (TripManagementHelper.getInstance(context)) {
 Trips can fail to send due to server timeouts, network issues, or the app process being killed by Android (e.g., thermal throttling, battery optimization) during transmission. In these cases, trips are marked as `FAILED_TO_SEND` in the local database.
 
 > [!NOTE]
-> Through the facade this is `TripWrapper.retryFailedTrips()` (or `ScopeSDK.retryFailedTrips()`), which honours the mode-of-transport settings, and the `onTripSent` callback plus `tripCounts` replace the `TripManagementHelper` observers below. The code in this section is for direct integrations.
+> Through the facade this is `TripWrapper.retryFailedTrips()` (or `ScopeSDK.retryFailedTrips()`), which honours the mode-of-transport settings and, as a manual send, ignores the auto-resend setting and quarantine (since 1.6.9); the `onTripSent` callback plus `tripCounts` replace the `TripManagementHelper` observers below. The code in this section is for direct integrations.
 
 The built-in `resendFailedTrips` feature (see [Section 2.1.5](#215-auto-resend-failed-trips)) only retries failed trips after the **next successful** trip send. If no subsequent trip succeeds, failed trips remain unsent indefinitely.
 

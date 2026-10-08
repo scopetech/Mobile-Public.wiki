@@ -3,17 +3,17 @@
 _The entry point for integrating Scope Technology's Android SDKs. Companion pages:
 [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration),
 [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview).
-Last updated: 1 Oct 2026 for Consolidated SDK 1.1.5._
+Last updated: 12 Oct 2026 for Consolidated SDK 1.1.9._
 
-One Maven dependency, `com.scopetechnology:sdk`, brings every Scope SDK at versions released together, and one entry point, `com.scope.sdk.ScopeSDK`, drives trip recording. An app writes two small files, a host that answers whether a user is logged in and a typed configuration, and makes four calls. The SDK works out the rest: when to record, which vehicle, which permissions, and how trips reach the Portal.
+One Maven dependency, `com.scopetechnology:sdk`, brings every Scope SDK at versions released together, and one entry point, `com.scope.sdk.ScopeSDK`, drives trip recording. An app writes two small files, a host that answers whether a user is logged in and a typed configuration, and makes five calls. The SDK works out the rest: when to record, which vehicle, which permissions, and how trips reach the Portal.
 
-| Bundled SDK | Version in 1.1.5 | Purpose |
+| Bundled SDK | Version in 1.1.9 | Purpose |
 |---|---|---|
-| SmartDrive | 1.6.5 | Trip recording, detected from movement or gated on a vehicle beacon. `ScopeSDK` forwards to its `TripWrapper` facade. |
+| SmartDrive | 1.6.9 | Trip recording, detected from movement or gated on a vehicle beacon. `ScopeSDK` forwards to its `TripWrapper` facade. |
 | PortalAPI Base | 1.2.9 | Login, vehicles, trips and settings from the ConnectedCar Portal. |
-| BLE | 1.5.5 | Scope beacons and MHub devices. |
+| BLE | 1.5.6 | Scope beacons and MHub devices. |
 | Wellness | 1.1.4 | Camera-based vital sign measurement. |
-| Shared classes | 1.1.6 | Models and the event bus shared by the SDKs. |
+| Shared classes | 1.1.7 | Models and the event bus shared by the SDKs. |
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ The whole integration, for an app that logs in through PortalAPI:
 
 ```groovy
 // app/build.gradle
-implementation 'com.scopetechnology:sdk:1.1.5'
+implementation 'com.scopetechnology:sdk:1.1.9'
 ```
 
 ```kotlin
@@ -51,8 +51,10 @@ val configuration = ScopeConfiguration(
     notificationActivity = MainActivity::class.java,
 )
 
-// Four calls, in whatever order your app reaches them.
-ScopeSDK.start(applicationContext, configuration, AppScopeHost())   // Application.onCreate
+// Five calls, in whatever order your app reaches them.
+val host = AppScopeHost()
+ScopeSDK.initialize(applicationContext, host)                       // Application.onCreate, in every process
+ScopeSDK.start(applicationContext, configuration, host)             // whenever the settings are known or change
 ScopeSDK.authenticated()                                            // after login
 ScopeSDK.permissionsChanged()                                       // once every required permission is granted
 ScopeSDK.logout()                                                   // on logout
@@ -62,7 +64,7 @@ ScopeSDK.onTripStarted = { trip -> }
 ScopeSDK.onTripEnded = { trip -> }
 ```
 
-Recording arms on its own once the host reports a session, a vehicle is known, and every permission in `ScopeSDK.requiredPermissions(configuration)` is granted, whichever happens last. The step-by-step version of this, with the permission flow and the callbacks, is [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
+Recording arms on its own once the host reports a session, a vehicle is known, and every permission in `ScopeSDK.requiredPermissions(configuration)` is granted, whichever happens last. `initialize` restores the configuration the last `start` accepted, so recording resumes as soon as the process starts after a reboot or a service restart, before the app has its settings again; `start` with settings equal to the ones in effect changes nothing. The step-by-step version of this, with the permission flow and the callbacks, is [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
 
 ## 2. Prerequisites & authentication
 
@@ -100,13 +102,14 @@ maven {
 ### 3.1 Add the dependency
 
 ```groovy
-implementation 'com.scopetechnology:sdk:1.1.5'
+implementation 'com.scopetechnology:sdk:1.1.9'
 ```
 
 ### 3.2 Build settings
 
+- **compileSdk** 36 or later is required since 1.1.6: the SDKs are built against API 36 and their AAR metadata says so, and a lower `compileSdk` fails the build at `checkAarMetadata`, naming the artifact.
 - **minSdk** 24 is the SDK's floor. The demo app uses 27 because Wellness needs it; use 27 if you include Wellness.
-- **targetSdk** 35 is what the demo app targets; the SDKs themselves compile against API 36.
+- **targetSdk** stays your choice; the demo app targets 35.
 - The Wellness SDK ships native libraries that need legacy packaging:
 
 ```groovy
@@ -123,7 +126,7 @@ android {
 
 ### 3.3 Verify the installation
 
-After `ScopeSDK.start`, `ScopeSDK.getDiagnostics()` reports `isInitialized = true` and `smartDriveVersion = "1.6.5"`. The demo app shows this as a status line reading "SmartDrive 1.6.5: ready to record", or "waiting for" followed by whatever is still missing.
+After `ScopeSDK.start`, `ScopeSDK.getDiagnostics()` reports `isInitialized = true` and `smartDriveVersion = "1.6.9"`. The demo app shows this as a status line reading "SmartDrive 1.6.9: ready to record", or "waiting for" followed by whatever is still missing.
 
 ## 4. Required app configuration
 
@@ -183,7 +186,7 @@ Trip recording can be integrated three ways. **New apps should use the ScopeSDK 
 
 | Style | What it is | Use it when |
 |---|---|---|
-| **ScopeSDK facade** ✅ *recommended* | `com.scopetechnology:sdk`. One host class, one typed configuration, four calls. The facade owns ordering, gating, the vehicle, permissions and trip events. | **New integrations**, and any app that also wants PortalAPI, BLE or Wellness. Least code, hardest to get wrong. |
+| **ScopeSDK facade** ✅ *recommended* | `com.scopetechnology:sdk`. One host class, one typed configuration, five calls. The facade owns ordering, gating, the vehicle, permissions and trip events. | **New integrations**, and any app that also wants PortalAPI, BLE or Wellness. Least code, hardest to get wrong. |
 | **TripWrapper facade** | `com.scopetechnology:smartdrive` alone. The same calls and types as `ScopeSDK`, at `com.scope.mhub.TripWrapper`, without the other SDKs. Reference: the demo's [`individual_sdks` branch](https://github.com/scopetech/SmartDriveDemo-Android/tree/individual_sdks). | Your app needs trips only, or ships its own Portal and BLE integrations. |
 | **Direct `SCPSmartDriveManager`** *(legacy)* | Your app writes engine preferences, starts the recording service, registers broadcast receivers and drives sending itself. | Existing integrations only. Migrate off this with the [migration guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide). |
 
@@ -191,16 +194,17 @@ Unlike iOS, where the ScopeSDK facade is a source file copied into each app, on 
 
 ### 5.3 Recording a trip
 
-The four lifecycle calls, where the demo makes them:
+The five lifecycle calls, where the demo makes them:
 
 | Call | Where |
 |---|---|
-| `ScopeSDK.start(context, configuration, host)` | `Application.onCreate`, after PortalAPI is initialised, before login and before any permission dialog. |
+| `ScopeSDK.initialize(context, host)` | `Application.onCreate`, after PortalAPI is initialised, in every process. Restores the configuration the last `start` accepted, so recording resumes at once after a reboot or a service restart. |
+| `ScopeSDK.start(context, configuration, host)` | `Application.onCreate`, right after `initialize`, before login and before any permission dialog; again whenever the settings change. Equal settings change nothing. |
 | `ScopeSDK.authenticated()` | After a successful login. Safe to repeat. |
 | `ScopeSDK.permissionsChanged()` | Once every permission in `requiredPermissions` is granted. |
 | `ScopeSDK.logout()` | On logout, next to `BasePortalApi.logout()`. Clears the vehicle and local trips. |
 
-Trips arrive through four main-thread callbacks, `onTripStarted`, `onTripUpdated`, `onTripEnded` and `onTripSent`; Java hosts implement `TripListener`; Compose screens collect `tripState` and `tripCounts`. `ScopeSDK.stop()` pauses recording and keeps local trips; `authenticated()` arms it again.
+Trips arrive through four main-thread callbacks, `onTripStarted`, `onTripUpdated`, `onTripEnded` and `onTripSent`; Java hosts implement `TripListener`; Compose screens collect `tripState` and `tripCounts`. `ScopeSDK.stop()` pauses recording and keeps local trips; `authenticated()` arms it again. An app without PortalAPI passes the vehicle it selects, with its unit type, to `ScopeSDK.vehicleSelected(unitSerialNumber, unitType)`; an app on PortalAPI writes no vehicle code.
 
 ### 5.4 Other frameworks
 
@@ -213,10 +217,10 @@ Trips arrive through four main-thread callbacks, `onTripStarted`, `onTripUpdated
 An app that needs only some of the SDKs depends on them directly, at the versions the consolidated SDK bundles:
 
 ```groovy
-implementation 'com.scopetechnology:shared-classes:1.1.6'
-implementation 'com.scopetechnology:smartdrive:1.6.5'
+implementation 'com.scopetechnology:shared-classes:1.1.7'
+implementation 'com.scopetechnology:smartdrive:1.6.9'
 implementation 'com.scopetechnology:portal-api-base:1.2.9'
-implementation 'com.scopetechnology:ble:1.5.5'
+implementation 'com.scopetechnology:ble:1.5.6'
 implementation 'com.scopetechnology:wellness:1.1.4'
 ```
 
@@ -228,7 +232,13 @@ Bump the one version and rebuild. Confirm what resolved with `./gradlew :app:dep
 
 | Consolidated SDK | Date | SmartDrive | PortalAPI Base | BLE | Wellness | Shared classes |
 |---|---|---|---|---|---|---|
+| 1.1.9 | 12 Oct 2026 | 1.6.9 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
+| 1.1.8 | 12 Oct 2026 | 1.6.8 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
+| 1.1.7 | 9 Oct 2026 | 1.6.7 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
+| 1.1.6 | 8 Oct 2026 | 1.6.6 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
 | 1.1.5 | 1 Oct 2026 | 1.6.5 | 1.2.9 | 1.5.5 | 1.1.4 | 1.1.6 |
+
+1.1.9 brings SmartDrive 1.6.9, whose `retryFailedTrips()` is a manual send: it also sends failed trips while `resendFailedTrips` is off, and trips quarantined after repeated backend rejects; nothing to change in the app. 1.1.8 brings SmartDrive 1.6.8 with `ScopeSDK.confirmProcessingTrips`: an app that shows trips fetched from the Portal next to the processing count calls it before the fetch, `confirmProcessingTrips { fetchTrips() }`, so the two agree; the SDK also runs the check on every return to the foreground, so an app without such a screen changes nothing. 1.1.7 brings SmartDrive 1.6.7, whose `tripCounts` flow stays current through the SDK's own trip deletions and logout; nothing to change in the app. 1.1.6 is the first version that requires `compileSdk` 36 (section 3.2). It adds `ScopeSDK.initialize`, so after updating call it from `Application.onCreate` before `start`; the old sequence keeps working without the restore.
 
 What each SmartDrive version changed is in the [SmartDrive release notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes).
 
@@ -239,12 +249,13 @@ What each SmartDrive version changed is in the [SmartDrive release notes](https:
 - Duplicate class errors: the consolidated artifact and an individual SDK are both on the classpath. Use one or the other.
 
 **Build errors**
+- `checkAarMetadata` fails because a `com.scopetechnology` dependency "requires libraries and applications that depend on it to compile against version 36 or later": raise `compileSdk` to 36, section 3.2.
 - Native library errors around Wellness: add the `useLegacyPackaging` block from section 3.2.
 
 **Runtime**
 - The status line says "waiting for": `ScopeSDK.getDiagnostics().missingProtocols` and `missingPermissions` name exactly what is missing. The common ones are no session yet, no vehicle announced yet, no Timber tree, and background location not granted.
 - No SDK log lines at all: no Timber tree is planted.
-- A trip failed to upload and never retried: `resendFailedTrips` is off by default. Turn it on, or offer a button that calls `ScopeSDK.retryFailedTrips()`.
+- A trip failed to upload and never retried: `resendFailedTrips` is off by default. Turn it on, or offer a button that calls `ScopeSDK.retryFailedTrips()`, which sends failed and quarantined trips whatever the setting says (SmartDrive 1.6.9).
 - A short test trip vanished: trips under 102 metres are discarded at trip end. Walk or drive further.
 - Trips stop on some phones after a while: battery optimisation, section 4.3. The health snapshot marks it with a warning.
 
