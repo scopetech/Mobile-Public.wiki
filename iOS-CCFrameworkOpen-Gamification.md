@@ -131,8 +131,6 @@ These are available in the package but are not used by the flow above:
 
 Rewards bought with the currency are handled by the marketplace APIs (`getQuantigo…`), listed on the [Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework#rewards-marketplace-quantigo) page.
 
-> The avatar APIs (`setAvatarKey:completeBlock:`, `getUserAvatar:completeBlock:`) were removed from the public API.
-
 ## API overview
 
 | Method                                                                                                  | Description                                            |
