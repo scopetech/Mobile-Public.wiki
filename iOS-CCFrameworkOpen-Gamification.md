@@ -1,6 +1,6 @@
 # iOS CCFrameworkOpen — Gamification
 
-Gamification (G-Zone) in `CCFrameworkOpen-iOS`: players, games, rounds, experience levels, rewards, currency, badges and leaderboards. All calls are class methods of `CCOpenInterface`. Installation, initialization and response handling are on the [Framework](iOS-CCFrameworkOpen-framework) page.
+Gamification (G-Zone) in `CCFrameworkOpen-iOS`: players, games, rounds, experience levels, rewards, currency, badges and leaderboards. All calls are class methods of `CCOpenInterface`. Installation, initialization and response handling are on the [Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework) page.
 
 ## How it works
 
@@ -24,22 +24,22 @@ A trip is reflected in game data only after it has been uploaded and processed b
 
 ## Identifiers
 
-| Identifier | How to get it | Used by |
-|---|---|---|
-| Vehicle unit id (pvu) | `String(CCOpenInterface.getSelectedVehicle()!.unitID)` | player info, available games |
-| Policy number | `CCOpenInterface.getSelectedVehicle()?.policyNumber` | player rounds |
-| User id | `String(describing: CCOpenInterface.getCurrentAccount()!.userID)` | user-based variants of games / rounds |
+| Identifier            | How to get it                                                     | Used by                               |
+| --------------------- | ----------------------------------------------------------------- | ------------------------------------- |
+| Vehicle unit id (pvu) | `String(CCOpenInterface.getSelectedVehicle()!.unitID)`            | player info, available games          |
+| Policy number         | `CCOpenInterface.getSelectedVehicle()?.policyNumber`              | player rounds                         |
+| User id               | `String(describing: CCOpenInterface.getCurrentAccount()!.userID)` | user-based variants of games / rounds |
 
 ## Data to load
 
 A gamification screen needs four requests. They are independent and can run in parallel.
 
-| API | `rawResponse` | Contains |
-|---|---|---|
-| `getExperienceLevel(_:ignoreCache:completeBlock:)` | Array of objects | Experience level definitions: level name and point range (start/end) |
-| `getPlayerInfo(forVehicleUnitId:complete:)` | Object | The player: experience points and currency balance |
-| `getPlayerAvailableGames(forVehicleUnitId:complete:)` | Array of objects | Games available to the player |
-| `getPlayerGameRounds(forPolicyNumber:complete:)` | Array of objects | The player's game rounds (in progress and completed), including their rewards |
+| API                                                   | `rawResponse`    | Contains                                                                      |
+| ----------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| `getExperienceLevel(_:ignoreCache:completeBlock:)`    | Array of objects | Experience level definitions: level name and point range (start/end)          |
+| `getPlayerInfo(forVehicleUnitId:complete:)`           | Object           | The player: experience points and currency balance                            |
+| `getPlayerAvailableGames(forVehicleUnitId:complete:)` | Array of objects | Games available to the player                                                 |
+| `getPlayerGameRounds(forPolicyNumber:complete:)`      | Array of objects | The player's game rounds (in progress and completed), including their rewards |
 
 User-based alternatives: `getPlayerAvailableGames(forUserId:complete:)` and `getPlayerGameRounds(forUserId:complete:)`.
 
@@ -94,14 +94,14 @@ final class GamificationLoader {
 
 The app derives the game status from the loaded data. The field names below are the ones used by the reference app's models.
 
-| Status | Rule |
-|---|---|
-| **Available** | Items returned by the available-games API |
-| **In progress** | Rounds whose end date (`endOn`) is empty or missing |
-| **Completed** | Rounds whose end date (`endOn`) is set |
-| **Rewards** | Rewards of the completed rounds |
-| **Currency** | Player info: `currency` |
-| **Current level** | The level whose point range (`levelPointStart`…`levelPointEnd`) contains the player's `experience` |
+| Status                    | Rule                                                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Available**             | Items returned by the available-games API                                                                                                                |
+| **In progress**           | Rounds whose end date (`endOn`) is empty or missing                                                                                                      |
+| **Completed**             | Rounds whose end date (`endOn`) is set                                                                                                                   |
+| **Rewards**               | Rewards of the completed rounds                                                                                                                          |
+| **Currency**              | Player info: `currency`                                                                                                                                  |
+| **Current level**         | The level whose point range (`levelPointStart`…`levelPointEnd`) contains the player's `experience`                                                       |
 | **Next level / progress** | The next level range; progress = (experience − current start) ÷ (current end − current start). Above the highest range, the player is at the last level. |
 
 ## When to refresh
@@ -109,6 +109,7 @@ The app derives the game status from the loaded data. The field names below are 
 There is no event or push channel for game updates, so the app must request the data again to pick up changes. Each reload returns the latest state; comparing it with the previous load shows what changed, such as a new round, new rewards, or a round that has completed.
 
 The reference app reloads all four requests:
+
 - when the gamification screen is opened
 - when the user selects another vehicle
 
@@ -118,36 +119,39 @@ Pass `ignoreCache: true` where available so the result reflects the latest serve
 
 These are available in the package but are not used by the flow above:
 
-| API | Contains |
-|---|---|
-| `getCurrencyAmount(for:ignoreCache:completeBlock:)` | Currency balance for a vehicle |
-| `getBadges(for:ignoreCache:completeBlock:)` / `getBadges(forVehicleAll:ignoreCache:completeBlock:)` | Badges |
-| `getPlayerGameRounds(_:timeInterval:complete:)` | Rounds within a date range |
-| `getLeaderboards…`, `getAvailableRanks…`, `getUnqualified…Ranks…` | Leaderboards and ranks |
-| `getGzonePlayerGroups(_:complete:)` | Player groups |
-| `setAvatarKey(_:completeBlock:)` / `getUserAvatar(_:completeBlock:)` | Avatar |
-| `getGZoneResourceUrl(_:)` | URL of a G-Zone image resource |
+| API                                                                                                 | Contains                       |
+| --------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `getCurrencyAmount(for:ignoreCache:completeBlock:)`                                                 | Currency balance for a vehicle |
+| `getBadges(for:ignoreCache:completeBlock:)` / `getBadges(forVehicleAll:ignoreCache:completeBlock:)` | Badges                         |
+| `getPlayerGameRounds(_:timeInterval:complete:)`                                                     | Rounds within a date range     |
+| `getLeaderboards…`, `getAvailableRanks…`, `getUnqualified…Ranks…`                                   | Leaderboards and ranks         |
+| `getGzonePlayerGroups(_:complete:)`                                                                 | Player groups                  |
+| `getRoundCompletedNotifications(_:)`                                                                | Completed-round notifications  |
+| `getGZoneResourceUrl(_:)`                                                                           | URL of a G-Zone image resource |
+
+Rewards bought with the currency are handled by the marketplace APIs (`getQuantigo…`), listed on the [Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework#rewards-marketplace-quantigo) page.
+
+> The avatar APIs (`setAvatarKey:completeBlock:`, `getUserAvatar:completeBlock:`) were removed from the public API.
 
 ## API overview
 
-| Method | Description |
-|---|---|
-| `getPlayerInfoForVehicleUnitId:complete:` | Player: experience and currency |
-| `getGzonePlayerGroups:complete:` | Player groups |
-| `getExperienceLevel:ignoreCache:completeBlock:` | Experience level definitions (name, point range) |
-| `getCurrencyAmountForVehicle:ignoreCache:completeBlock:` | Reward currency balance |
-| `getBadgesForVehicle:ignoreCache:completeBlock:` | Earned badges |
-| `getBadgesForVehicleAll:ignoreCache:completeBlock:` | All badges for the vehicle |
-| `getPlayerAvailableGamesForVehicleUnitId:complete:` / `…ForUserId:complete:` | Available games |
+| Method                                                                                                  | Description                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `getPlayerInfoForVehicleUnitId:complete:`                                                               | Player: experience and currency                        |
+| `getGzonePlayerGroups:complete:`                                                                        | Player groups                                          |
+| `getExperienceLevel:ignoreCache:completeBlock:`                                                         | Experience level definitions (name, point range)       |
+| `getCurrencyAmountForVehicle:ignoreCache:completeBlock:`                                                | Reward currency balance                                |
+| `getBadgesForVehicle:ignoreCache:completeBlock:`                                                        | Earned badges                                          |
+| `getBadgesForVehicleAll:ignoreCache:completeBlock:`                                                     | All badges for the vehicle                             |
+| `getPlayerAvailableGamesForVehicleUnitId:complete:` / `…ForUserId:complete:`                            | Available games                                        |
 | `getPlayerGameRoundsForVehicleUnitId:complete:` / `…ForUserId:complete:` / `…ForPolicyNumber:complete:` | Player rounds (in progress and completed) with rewards |
-| `getPlayerGameRounds:timeInterval:complete:` | Player rounds in a time interval |
-| `getRoundCompletedNotifications:` | Completed-round notifications |
-| `getLeaderboards:complete:`, `getAvailableLeaderboards:complete:`, `getAllLeaderboards:` | Leaderboards |
-| `getLeaderboardsRank:leaderboardName:startOn:rankFrom:rankTo:complete:` | Ranks around the player (paged) |
-| `getAvailableRanks:startOn:rankFrom:rankTo:complete:` | Ranks in a leaderboard (paged) |
-| `getUnqualifiedInProgressRanks:…`, `getUnqualifiedAvailableRanks:…` | Unqualified in-progress / available ranks |
-| `setAvatarKey:completeBlock:`, `getUserAvatar:completeBlock:` | Avatar |
-| `getGZoneResourceUrl:` | URL of a G-Zone image resource |
+| `getPlayerGameRounds:timeInterval:complete:`                                                            | Player rounds in a time interval                       |
+| `getRoundCompletedNotifications:`                                                                       | Completed-round notifications                          |
+| `getLeaderboards:complete:`, `getAvailableLeaderboards:complete:`, `getAllLeaderboards:`                | Leaderboards                                           |
+| `getLeaderboardsRank:leaderboardName:startOn:rankFrom:rankTo:complete:`                                 | Ranks around the player (paged)                        |
+| `getAvailableRanks:startOn:rankFrom:rankTo:complete:`                                                   | Ranks in a leaderboard (paged)                         |
+| `getUnqualifiedInProgressRanks:…`, `getUnqualifiedAvailableRanks:…`                                     | Unqualified in-progress / available ranks              |
+| `getGZoneResourceUrl:`                                                                                  | URL of a G-Zone image resource                         |
 
 ## Frequently asked questions
 
@@ -169,47 +173,47 @@ All are class methods of `CCOpenInterface`.
 
 **Used for game status and rewards**
 
-| API | Returns |
-|---|---|
-| `getPlayerInfoForVehicleUnitId:complete:` | The player: experience points and currency balance |
-| `getExperienceLevel:ignoreCache:completeBlock:` | Experience level definitions (level name, point range) |
-| `getPlayerAvailableGamesForVehicleUnitId:complete:` | Games available to the player |
-| `getPlayerGameRoundsForPolicyNumber:complete:` | The player's game rounds, in progress and completed, with their rewards |
+| API                                                 | Returns                                                                 |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| `getPlayerInfoForVehicleUnitId:complete:`           | The player: experience points and currency balance                      |
+| `getExperienceLevel:ignoreCache:completeBlock:`     | Experience level definitions (level name, point range)                  |
+| `getPlayerAvailableGamesForVehicleUnitId:complete:` | Games available to the player                                           |
+| `getPlayerGameRoundsForPolicyNumber:complete:`      | The player's game rounds, in progress and completed, with their rewards |
 
 User-based variants: `getPlayerAvailableGamesForUserId:complete:` and `getPlayerGameRoundsForUserId:complete:`.
 
 The game status is derived from these responses:
 
-| Status | Rule |
-|---|---|
-| Available | Items returned by the available-games API |
-| In progress | Rounds without an end date (`endOn` empty) |
-| Completed | Rounds with an end date (`endOn` set) |
-| Rewards | Rewards of the completed rounds |
+| Status                     | Rule                                                         |
+| -------------------------- | ------------------------------------------------------------ |
+| Available                  | Items returned by the available-games API                    |
+| In progress                | Rounds without an end date (`endOn` empty)                   |
+| Completed                  | Rounds with an end date (`endOn` set)                        |
+| Rewards                    | Rewards of the completed rounds                              |
 | Current level and progress | The player's experience compared with the level point ranges |
 
 **Also available**
 
-| API | Returns |
-|---|---|
-| `getCurrencyAmountForVehicle:ignoreCache:completeBlock:` | Currency balance for a vehicle |
-| `getBadgesForVehicle:…` / `getBadgesForVehicleAll:…` | Badges |
-| `getPlayerGameRounds:timeInterval:complete:` | Rounds within a date range |
-| `getLeaderboards:complete:`, `getLeaderboardsRank:…`, `getAvailableRanks:…` | Leaderboards and ranks |
-| `getGZoneResourceUrl:` | URL of a G-Zone image (badge icons, game artwork) |
+| API                                                                         | Returns                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------- |
+| `getCurrencyAmountForVehicle:ignoreCache:completeBlock:`                    | Currency balance for a vehicle                    |
+| `getBadgesForVehicle:…` / `getBadgesForVehicleAll:…`                        | Badges                                            |
+| `getPlayerGameRounds:timeInterval:complete:`                                | Rounds within a date range                        |
+| `getLeaderboards:complete:`, `getLeaderboardsRank:…`, `getAvailableRanks:…` | Leaderboards and ranks                            |
+| `getGZoneResourceUrl:`                                                      | URL of a G-Zone image (badge icons, game artwork) |
 
 ### 3. How a client application can receive game events (start, progress, completion)
 
 Game events are **not delivered as notifications**. The SDK has no event callback, and the backend does not push game events. The app gets game updates by **requesting the data through the APIs above**. Each response reflects the latest state on the backend.
 
-| Event | How the app detects it |
-|---|---|
+| Event      | How the app detects it                                                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Game start | A new round appears in `getPlayerGameRoundsForPolicyNumber:`, without an end date (in progress). New games appear in `getPlayerAvailableGamesForVehicleUnitId:`. |
-| Progress | The round data, the player's experience (`getPlayerInfoForVehicleUnitId:`) and the currency change as trips are processed |
-| Completion | The round's end date (`endOn`) is set; its rewards appear in the completed round |
+| Progress   | The round data, the player's experience (`getPlayerInfoForVehicleUnitId:`) and the currency change as trips are processed                                        |
+| Completion | The round's end date (`endOn`) is set; its rewards appear in the completed round                                                                                 |
 
 **When to request the data.** The Scope reference app loads all four requests when the gamification screen is opened and when the user changes the selected vehicle. The client app can request the data at any other point where it needs up-to-date status, for example when the app returns to the foreground. To show an event to the user (such as a newly completed round), compare the new response with the previous one.
 
 ## Related pages
 
-- [iOS CCFrameworkOpen — Framework](iOS-CCFrameworkOpen-framework)
+- [iOS CCFrameworkOpen — Framework](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-framework)
