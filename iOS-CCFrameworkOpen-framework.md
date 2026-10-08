@@ -298,20 +298,6 @@ All methods are class methods on `CCOpenInterface`. Completion blocks are `OSCom
 | `getSomethingFromURL:parameters:httpMethod:ignoreCache:completeBlock:` | Authenticated call to any backend path |
 | `sendMultipartData:to:fileName:complete:`                              | Multipart upload                       |
 
-## Removed APIs
-
-These methods were removed from the public API in `<version>`. Apps that call them no longer compile against this version.
-
-| Removed                                                                                                         | Use instead                                                                       |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `initializeWithConfig:readyBlock:`                                                                              | `initializeWithConfig:`                                                           |
-| `getMZoneTripsForTimeInterval:driverKeyCode:ignoreCache:top:skip:completeBlock:`                                | `getMZoneTripsForTimeInterval:driverKeyCode:ignoreCache:tripSelect:top:skip:filter:completeBlock:` |
-| `getMZoneScoreForTimeInterval:ignoreCache:completeBlock:`                                                       | —                                                                                 |
-| `postReportDriverConflict:completeBlock:`, `sendPreTripConflictWithUnitSerialNumber:tripId:complete:`           | —                                                                                 |
-| `activateUserRuleWithId:policyVehicleUnitId:deviceToken:completeBlock:`                                         | —                                                                                 |
-| `getBeaconsWithCompleteBlock:`, `getBeaconConfiguration`, `getActivitiesWithCompleteBlock:`                     | —                                                                                 |
-| `firmwareUpdateAvailable:manufacturer:firmware:complete:`, `downloadFirmwareFile:complete:progress:`            | —                                                                                 |
-| `setAvatarKey:completeBlock:`, `getUserAvatar:completeBlock:`                                                   | —                                                                                 |
 
 ## Migrating from SDApiManager
 
@@ -327,7 +313,7 @@ These methods were removed from the public API in `<version>`. Apps that call th
 | `vehicleName`                                 | `getSelectedVehicle.friendlyName`                                                  |
 | `unitSerialNumber`                            | `getSelectedVehicle.unitSerialNumber`                                              |
 | `baseUrl`                                     | `getCurrentServerUrl` (full URL)                                                   |
-| All other methods                             | Same selector, unless listed under [Removed APIs](#removed-apis)                   |
+| All other methods                             | Same selector                   |
 
 `SDCompleteBlock` → `OSCompleteBlock`. The response is now nullable in Swift.
 
@@ -335,7 +321,6 @@ These methods were removed from the public API in `<version>`. Apps that call th
 
 - **Games and rewards are evaluated on the backend.** The app only derives display state (status split, current level) from the API data.
 - **No game notifications.** Game updates are obtained by requesting the data again; see [When to refresh](https://github.com/scopetech/Mobile-Public/wiki/iOS-CCFrameworkOpen-Gamification#when-to-refresh).
-- **Deprecated/removed:** `getPlayerTransactionsForVehicleUnitId` (no-op in the core framework), plus the APIs listed under [Removed APIs](#removed-apis).
 - **This is the open distribution.** Endpoints written for one named customer are not part of the public API; the generic equivalents are.
 - **Network logging.** Requests and responses are logged to the console at info level. The internal logging hooks used by Scope apps are not part of this build.
 - Dispatch UI updates from completion blocks to the main queue explicitly.
