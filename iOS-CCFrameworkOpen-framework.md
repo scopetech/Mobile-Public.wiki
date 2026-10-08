@@ -5,9 +5,9 @@
 |               |                                   |
 | ------------- | --------------------------------- |
 | Swift package | `CCFrameworkOpenSPM-iOS`          |
-| Product       | `CCFrameworkSPM_Open_iOS`         |
+| Product       | `CCFrameworkOpen_iOS`         |
 | Module        | `CCFrameworkOpen_iOS`             |
-| Binary        | `CCFrameworkOpen-iOS.xcframework` |
+| Binary        | `CCFrameworkOpen_iOS.xcframework` |
 | Minimum iOS   | 15.6                              |
 
 ## Requirements
@@ -24,7 +24,7 @@ A backend environment (base URL, URL suffix, protocol) and user credentials are 
 
 ## Installation
 
-**Xcode:** *File → Add Package Dependencies…*, enter the repository URL and add the product `CCFrameworkSPM_Open_iOS` to your app target:
+**Xcode:** *File → Add Package Dependencies…*, enter the repository URL and add the product `CCFrameworkOpen_iOS` to your app target:
 
 ```
 https://github.com/scopetech/CCFrameworkOpenSPM-iOS.git
@@ -40,7 +40,7 @@ targets: [
     .target(
         name: "YourApp",
         dependencies: [
-            .product(name: "CCFrameworkSPM_Open_iOS", package: "CCFrameworkOpenSPM-iOS")
+            .product(name: "CCFrameworkOpen_iOS", package: "CCFrameworkOpenSPM_iOS")
         ]
     )
 ]
@@ -56,7 +56,7 @@ import CCFrameworkOpen_iOS
 @import CCFrameworkOpen_iOS;
 ```
 
-The package name, the product name and the module name differ: you add the **package** `CCFrameworkOpenSPM-iOS`, link the **product** `CCFrameworkSPM_Open_iOS`, and `import` the **module** `CCFrameworkOpen_iOS`.
+The package name, the product name and the module name differ: you add the **package** `CCFrameworkOpenSPM_iOS`, link the **product** `CCFrameworkOpen_iOS`, and `import` the **module** `CCFrameworkOpen_iOS`.
 
 ## Quick start
 
@@ -298,24 +298,6 @@ All methods are class methods on `CCOpenInterface`. Completion blocks are `OSCom
 | `getSomethingFromURL:parameters:httpMethod:ignoreCache:completeBlock:` | Authenticated call to any backend path |
 | `sendMultipartData:to:fileName:complete:`                              | Multipart upload                       |
 
-
-## Migrating from SDApiManager
-
-| SDApiManagerInterface                         | CCOpenInterface                                                                    |
-| --------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `initializeWithConfig:urlSuffix:urlProtocol:` | Build a `CCConfig` (set `resetTokenAutomatically = YES`) → `initializeWithConfig:` |
-| `loginWithUsername:password:completeBlock:`   | `loginWithUsername:password:policyNr:completeBlock:` (`policyNr: nil`)             |
-| `getAccountWithCompleteBlock:`                | `getAccountByIgnoringCache:NO completeBlock:`                                      |
-| `getAllVehicles`                              | `getVehicles`                                                                      |
-| `pvu`                                         | `getSelectedVehicle.unitID`                                                        |
-| `userId`                                      | `getUserId.integerValue`                                                           |
-| `username`                                    | `getUsername`                                                                      |
-| `vehicleName`                                 | `getSelectedVehicle.friendlyName`                                                  |
-| `unitSerialNumber`                            | `getSelectedVehicle.unitSerialNumber`                                              |
-| `baseUrl`                                     | `getCurrentServerUrl` (full URL)                                                   |
-| All other methods                             | Same selector                   |
-
-`SDCompleteBlock` → `OSCompleteBlock`. The response is now nullable in Swift.
 
 ## Notes and limitations
 
