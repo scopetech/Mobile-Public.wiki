@@ -233,12 +233,8 @@ Bump the one version and rebuild. Confirm what resolved with `./gradlew :app:dep
 | Consolidated SDK | Date | SmartDrive | PortalAPI Base | BLE | Wellness | Shared classes |
 |---|---|---|---|---|---|---|
 | 1.1.9 | 12 Oct 2026 | 1.6.9 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
-| 1.1.8 | 12 Oct 2026 | 1.6.8 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
-| 1.1.7 | 9 Oct 2026 | 1.6.7 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
-| 1.1.6 | 8 Oct 2026 | 1.6.6 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
-| 1.1.5 | 1 Oct 2026 | 1.6.5 | 1.2.9 | 1.5.5 | 1.1.4 | 1.1.6 |
 
-1.1.9 brings SmartDrive 1.6.9, whose `retryFailedTrips()` is a manual send: it also sends failed trips while `resendFailedTrips` is off, and trips quarantined after repeated backend rejects; nothing to change in the app. 1.1.8 brings SmartDrive 1.6.8 with `ScopeSDK.confirmProcessingTrips`: an app that shows trips fetched from the Portal next to the processing count calls it before the fetch, `confirmProcessingTrips { fetchTrips() }`, so the two agree; the SDK also runs the check on every return to the foreground, so an app without such a screen changes nothing. 1.1.7 brings SmartDrive 1.6.7, whose `tripCounts` flow stays current through the SDK's own trip deletions and logout; nothing to change in the app. 1.1.6 is the first version that requires `compileSdk` 36 (section 3.2). It adds `ScopeSDK.initialize`, so after updating call it from `Application.onCreate` before `start`; the old sequence keeps working without the restore.
+1.1.9 is the 1.1 line in its final form; 1.1.5 to 1.1.8 were interim builds and are superseded by it. The 1.1 line is the first with `ScopeSDK` (1.0.x bundled the same SDKs without an entry point) and the first that requires `compileSdk` 36 (section 3.2). From an interim 1.1 build: bump the version, and add `ScopeSDK.initialize` to `Application.onCreate` before `start` if you do not call it yet; the old sequence keeps working without the restore.
 
 What each SmartDrive version changed is in the [SmartDrive release notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes).
 
