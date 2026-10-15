@@ -23,7 +23,7 @@ Additionally, here is the [demo sample app](https://github.com/scopetech/SmartDr
 
 SDKs:
 
-* Minimum SDK: Android 10 (API 29)
+* Minimum SDK: Android 8.1 (API 27)
 
 Permissions:
 
