@@ -161,6 +161,8 @@ Every member of `TripWrapper` is static (`@JvmStatic`).
 | `getCurrentTrip()` | The trip being recorded, or null. |
 | `getLocalTrips()` | Every trip stored on the phone. |
 | `getTargetTrips()` | Trips not yet delivered, failed ones included. |
+| `startTrip()` | Starts a trip now, on the user's request (since 1.6.29). Required with `manualTripStartOnly`; with automatic detection it serves a start-now button. Ignored while recording is not armed or a trip is already being recorded. |
+| `stopTrip()` | Ends the trip being recorded (since 1.6.29). A trip also ends by itself once the vehicle stands still. |
 | `retryFailedTrips()` | Sends unsent trips now, honouring the mode-of-transport settings. A manual send ignores the automatic-retry settings: it also sends a trip quarantined after repeated backend rejects and, with `resendFailedTrips` off, the failed trips the SDK leaves for the user (since 1.6.9; until then the call ran the SDK's own eligibility check and sent nothing in those cases). The SDK also retries on its own when `resendFailedTrips` is on. |
 | `confirmProcessingTrips(onDone = null)` | Runs the processing-confirmation sweep now and calls `onDone` on the main thread when it is over, `tripCounts` refreshed first: uploaded trips the Portal already lists leave the delivered count. Call it before showing trips fetched from the Portal, `confirmProcessingTrips { fetchTrips() }`. The SDK also sweeps ten minutes after each upload, every eight hours, and on every return to the foreground while such trips exist; a sweep within two minutes of the previous one is skipped. Since 1.6.8. |
 
@@ -182,14 +184,15 @@ Every member of `TripWrapper` is static (`@JvmStatic`).
 
 | Group | Fields |
 |---|---|
+| Trip start | `manualTripStartOnly` (false): trips start only through `startTrip()`, never from automatic detection; `tripStartSpeedKmh` (10): the speed that confirms a trip start. Both since 1.6.29 |
 | Trip end | `autostopThresholdSeconds` (300), `minTripDistanceMeters` (102), `locationAccuracy` (320 m) |
 | Sending | `resendFailedTrips` (false), `beaconTripAutoSend` (null: follow `autoSend`), `pendingTripsManualSendingHoursDelay` (0) |
 | Retention | `tripRetentionDays` (30): days a finished trip stays on the phone before the daily sweep deletes it; unsent trips get twice that, never past the Portal's 30-day processing horizon. `null` keeps trips |
-| Notifications | `showNotificationForValidTripOnly` (false), `showDistractedDriverNotification` (false), `showOldTripReminders` (true) |
+| Notifications | `showNotificationForValidTripOnly` (false), `showDistractedDriverNotification` (false), `showOldTripReminders` (true). The text shown while the service waits for its first trip is the string resource `notification_waiting_for_trip`; an app resource of the same name replaces it (since 1.6.29) |
 | Distraction | `distractedDrivingEnabled` (false), `distractedDrivingPhoneUseEnabled` (true), `distractedDrivingPhoneCallEnabled` (true), `distractionMinSpeedKmh` (0), `distractionSensor` |
-| Mode of transport | `motEnabled` (false), `motSkipTypes`, `motElevationKey`, `motStaticMapsKey`, `motChecks` |
-| Accident | `accidentDetectionEnabled` (false), `accidentValidation` (required when enabled), `positionAfterIncidentDurationSeconds` (300), `positionAfterIncidentIntervalSeconds` (20), `speakerOffAfterCall` (false) |
-| Driving behaviour | `drivingBehaviour` (0.29 g, 0.31 g, 0.25 g, all detectors on, 1000 ms) |
+| Mode of transport | `motEnabled` (false), `motSkipTypes`, `motElevationKey`, `motStaticMapsKey`, `motChecks` (since 1.6.29 also `railwayMinSpeedKmh`, default 30, and `airplaneHighAltitudeMeters`, default 3000) |
+| Accident | `accidentDetectionEnabled` (false), `accidentValidation` (required when enabled; since 1.6.29 with an optional `minImpactMilliG`, default 0 for no minimum), `positionAfterIncidentDurationSeconds` (300), `positionAfterIncidentIntervalSeconds` (20), `speakerOffAfterCall` (false) |
+| Driving behaviour | `drivingBehaviour` (0.31 g acceleration, 0.31 g braking, 0.30 g cornering, all detectors on, 1000 ms; until 1.6.29 the defaults were 0.29 g, 0.31 g and 0.25 g) |
 | MHub | `trackMHubVehicles` (false; requires `realtimeSending`) |
 | Escape hatch | `configureSmartDrive: ((SCPSmartDriveManager) -> Unit)?`, runs after every field |
 

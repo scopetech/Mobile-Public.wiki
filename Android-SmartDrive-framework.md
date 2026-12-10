@@ -1,4 +1,4 @@
-# SmartDrive SDK Documentation - v1.6.9 (12 October, 2026)
+# SmartDrive SDK Documentation - v1.6.29 (10 December, 2026)
 
 > [!TIP]
 > **New integrations: start with the [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).** Since SmartDrive 1.6.5 the SDK ships a facade, `TripWrapper`, that replaces the manual configuration, service control and broadcast handling this page describes with one host class, one typed configuration and five calls. This page remains the reference for the direct `SCPSmartDriveManager` API and for the permission and battery-optimisation requirements, which apply either way. Moving an existing app over: [Android TripWrapper Migration Guide](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-Migration-Guide).
@@ -207,19 +207,19 @@ repositories {
 #### Step 3. Add dependecies to your project in `gradle.build` (module-level) file
 
 ```kotlin
-implementation 'com.scopetechnology:smartdrive:1.6.9' 
+implementation 'com.scopetechnology:smartdrive:1.6.29' 
 
 // the following line is needed to send trips to server 
 implementation 'com.scopetechnology:portal-api-base:1.2.9' 
 
 // the following line is needed to access some helper classes. 
-implementation 'com.scopetechnology:shared-classes:1.1.7'
+implementation 'com.scopetechnology:shared-classes:1.1.8'
 ```
 If it is planned to use beacons for trip recording. Following dependency should be added:
 ```kotlin
 implementation 'com.scopetechnology:ble:1.5.6'
 ```
-Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.9`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
+Or take all of them at matching versions with one dependency, `com.scopetechnology:sdk:1.1.10`; see the [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation).
 
 Since SmartDrive 1.6.6 (BLE 1.5.6, shared classes 1.1.7, consolidated SDK 1.1.6) the artifacts are built against API 36 and their AAR metadata requires the consuming app to use `compileSdk 36` or later; a lower `compileSdk` fails the build at `checkAarMetadata`. `targetSdk` and `minSdk` are the app's own choice.
 
@@ -376,6 +376,9 @@ private fun setupRealtimeTripSending(context: Context) {
 
 > [!NOTE]
 > MProfiler config values in the example are just a placeholders but in reality they will look very similar. To get MProfiler Configuration real values, kindly ask Scope support.
+
+> [!IMPORTANT]
+> Since v1.6.29 the SDK checks the server's certificate on this connection, as on any other HTTPS connection. A gateway with a self-signed or private certificate must be trusted in the app's network security configuration, otherwise real time sending fails.
 
 ####		2.1.9. Accident Detection 
 When enabled, framework will be able to detect if driver has encountered serious accident. SDK will display a fragment view with a timer to the user. If user is not able to take action while timer runs out, we will call configured emergency phone number.

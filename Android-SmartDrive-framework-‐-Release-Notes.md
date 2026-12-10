@@ -3,9 +3,19 @@
 Release notes for each SmartDrive framework - what was changed, fixed, improved or added.
 
 ## Versions
-## **v1.6.9** - 12 October, 2026
+## **v1.6.29** - 10 December, 2026
 > [!IMPORTANT]
-> **LATEST VERSION** — bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.9`. Covers the whole 1.6 line; 1.6.5 to 1.6.8 were interim builds.
+> **LATEST VERSION** — bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.10`. Covers every change since 1.6.9; the builds in between were interim. Pairs with `shared-classes` 1.1.8, `portal-api-base` 1.2.9 and `ble` 1.5.6. No code changes are needed in an existing integration.
+- **Trip recording:** trips start sooner and more reliably on an idle or battery-saving phone, fewer trips split in two after a short stop or end late, and a trip no longer begins with a wrong first position far from the real start.
+- **Driving events:** harsh acceleration, braking and cornering are detected more accurately, with fewer false events from GPS errors or a phone being moved. The default thresholds now match the iOS SDK (0.31 g acceleration, 0.31 g braking, 0.30 g cornering), the reported g-force is the measured value, and cornering is detected above 10 km/h. Every phone-use start has an end, placed where the phone was put down.
+- **Mode of transport:** train and plane journeys are filtered more accurately, in line with the iOS SDK, with two new optional settings, `railwayMinSpeedKmh` and `airplaneHighAltitudeMeters`.
+- **Manual trips:** the app can start and stop a trip itself with `TripWrapper.startTrip()` and `stopTrip()`; with `manualTripStartOnly` trips start only on request. See [Android TripWrapper SDK](https://github.com/scopetech/Mobile-Public/wiki/Android-TripWrapper-SDK).
+- **Other new options:** `tripStartSpeedKmh` for the trip start speed, `minImpactMilliG` for a minimum impact in accident detection, and the string `notification_waiting_for_trip` for the notification shown before the first trip.
+- **Reliability and security:** several rare crashes are fixed, as is a case where a trip could be sent twice or stay unsent. The connection for real-time trip sending now checks the server's certificate; a gateway with a private certificate needs it trusted in the app's network security configuration.
+
+## **v1.6.9** - 12 October, 2026
+> [!NOTE]
+> Bundled by Consolidated SDK `com.scopetechnology:sdk:1.1.9`. Covers the 1.6 line up to this build; 1.6.5 to 1.6.8 were interim builds.
 - **New TripWrapper facade, the recommended way to integrate.** One host class that answers whether a user is logged in, one typed configuration, and five calls: `initialize`, `start`, `authenticated`, `permissionsChanged`, `logout`. Recording starts on its own once a session, a vehicle and the permissions from `requiredPermissions()` are in place, and resumes after a reboot. Through the Consolidated SDK the same API is `ScopeSDK`. The direct `SCPSmartDriveManager` API keeps working. See [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration).
 - **Trip events and counts** come through callbacks for trip started, updated, ended and sent, and through the `tripState` and `tripCounts` flows, which stay current without polling.
 - **Sending:** `retryFailedTrips()` sends every unsent trip on demand, quarantined ones included; `confirmProcessingTrips { fetchTrips() }` keeps the processing count in step with the Portal; `tripRetentionDays` (default 30) runs the retention sweep for you.

@@ -4,7 +4,7 @@ _For teams integrating SmartDrive trip recording on Android. Companion pages:
 [Android Consolidated SDK documentation](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation),
 [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview),
 [Android Diagnostics and Health Snapshot](https://github.com/scopetech/Mobile-Public/wiki/Android-Diagnostics-and-Health-Snapshot).
-Last updated: 12 Oct 2026 for Consolidated SDK 1.1.9 / SmartDrive 1.6.9._
+Last updated: 10 Dec 2026 for Consolidated SDK 1.1.10 / SmartDrive 1.6.29._
 
 The simplified integration is built from **two files you write**. The working reference is the
 [SmartDriveDemo repository](https://github.com/scopetech/SmartDriveDemo-Android).
@@ -27,7 +27,7 @@ What the design retires: the app-side helper that wrote engine preferences in a 
 
 ## 2. Integration, step by step
 
-**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.9'`, with the GitHub Packages repository configured and `compileSdk` 36 or later, which the SDKs require since 1.1.6.
+**Step 1 — add the dependency** as in the [hub page](https://github.com/scopetech/Mobile-Public/wiki/Android-Consolidated-SDK-documentation#3-installation): one line, `implementation 'com.scopetechnology:sdk:1.1.10'`, with the GitHub Packages repository configured and `compileSdk` 36 or later, which the SDKs require since 1.1.6.
 
 **Step 2 — write [`AppScopeHost.kt`](https://github.com/scopetech/SmartDriveDemo-Android/blob/master/app/src/main/java/com/scope/smartdrivedemo/AppScopeHost.kt):**
 

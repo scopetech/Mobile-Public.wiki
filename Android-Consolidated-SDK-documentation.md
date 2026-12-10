@@ -3,17 +3,17 @@
 _The entry point for integrating Scope Technology's Android SDKs. Companion pages:
 [Android Simplified SDK Integration](https://github.com/scopetech/Mobile-Public/wiki/Android-Simplified-SDK-Integration),
 [SmartDriveDemo Android — App Overview](https://github.com/scopetech/Mobile-Public/wiki/SmartDriveDemo-Android-%E2%80%94-App-Overview).
-Last updated: 12 Oct 2026 for Consolidated SDK 1.1.9._
+Last updated: 10 Dec 2026 for Consolidated SDK 1.1.10._
 
 One Maven dependency, `com.scopetechnology:sdk`, brings every Scope SDK at versions released together, and one entry point, `com.scope.sdk.ScopeSDK`, drives trip recording. An app writes two small files, a host that answers whether a user is logged in and a typed configuration, and makes five calls. The SDK works out the rest: when to record, which vehicle, which permissions, and how trips reach the Portal.
 
-| Bundled SDK | Version in 1.1.9 | Purpose |
+| Bundled SDK | Version in 1.1.10 | Purpose |
 |---|---|---|
-| SmartDrive | 1.6.9 | Trip recording, detected from movement or gated on a vehicle beacon. `ScopeSDK` forwards to its `TripWrapper` facade. |
+| SmartDrive | 1.6.29 | Trip recording, detected from movement or gated on a vehicle beacon. `ScopeSDK` forwards to its `TripWrapper` facade. |
 | PortalAPI Base | 1.2.9 | Login, vehicles, trips and settings from the ConnectedCar Portal. |
 | BLE | 1.5.6 | Scope beacons and MHub devices. |
 | Wellness | 1.1.4 | Camera-based vital sign measurement. |
-| Shared classes | 1.1.7 | Models and the event bus shared by the SDKs. |
+| Shared classes | 1.1.8 | Models and the event bus shared by the SDKs. |
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ The whole integration, for an app that logs in through PortalAPI:
 
 ```groovy
 // app/build.gradle
-implementation 'com.scopetechnology:sdk:1.1.9'
+implementation 'com.scopetechnology:sdk:1.1.10'
 ```
 
 ```kotlin
@@ -102,7 +102,7 @@ maven {
 ### 3.1 Add the dependency
 
 ```groovy
-implementation 'com.scopetechnology:sdk:1.1.9'
+implementation 'com.scopetechnology:sdk:1.1.10'
 ```
 
 ### 3.2 Build settings
@@ -126,7 +126,7 @@ android {
 
 ### 3.3 Verify the installation
 
-After `ScopeSDK.start`, `ScopeSDK.getDiagnostics()` reports `isInitialized = true` and `smartDriveVersion = "1.6.9"`. The demo app shows this as a status line reading "SmartDrive 1.6.9: ready to record", or "waiting for" followed by whatever is still missing.
+After `ScopeSDK.start`, `ScopeSDK.getDiagnostics()` reports `isInitialized = true` and `smartDriveVersion = "1.6.29"`. The demo app shows this as a status line reading "SmartDrive 1.6.29: ready to record", or "waiting for" followed by whatever is still missing.
 
 ## 4. Required app configuration
 
@@ -217,8 +217,8 @@ Trips arrive through four main-thread callbacks, `onTripStarted`, `onTripUpdated
 An app that needs only some of the SDKs depends on them directly, at the versions the consolidated SDK bundles:
 
 ```groovy
-implementation 'com.scopetechnology:shared-classes:1.1.7'
-implementation 'com.scopetechnology:smartdrive:1.6.9'
+implementation 'com.scopetechnology:shared-classes:1.1.8'
+implementation 'com.scopetechnology:smartdrive:1.6.29'
 implementation 'com.scopetechnology:portal-api-base:1.2.9'
 implementation 'com.scopetechnology:ble:1.5.6'
 implementation 'com.scopetechnology:wellness:1.1.4'
@@ -232,9 +232,10 @@ Bump the one version and rebuild. Confirm what resolved with `./gradlew :app:dep
 
 | Consolidated SDK | Date | SmartDrive | PortalAPI Base | BLE | Wellness | Shared classes |
 |---|---|---|---|---|---|---|
+| 1.1.10 | 10 Dec 2026 | 1.6.29 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.8 |
 | 1.1.9 | 12 Oct 2026 | 1.6.9 | 1.2.9 | 1.5.6 | 1.1.4 | 1.1.7 |
 
-1.1.9 is the 1.1 line in its final form; 1.1.5 to 1.1.8 were interim builds and are superseded by it. The 1.1 line is the first with `ScopeSDK` (1.0.x bundled the same SDKs without an entry point) and the first that requires `compileSdk` 36 (section 3.2). From an interim 1.1 build: bump the version, and add `ScopeSDK.initialize` to `Application.onCreate` before `start` if you do not call it yet; the old sequence keeps working without the restore.
+1.1.10 brings SmartDrive 1.6.29; coming from 1.1.9, bump the version, no code changes are needed. 1.1.5 to 1.1.8 were interim builds and are superseded by 1.1.9. The 1.1 line is the first with `ScopeSDK` (1.0.x bundled the same SDKs without an entry point) and the first that requires `compileSdk` 36 (section 3.2). From an interim 1.1 build: bump the version, and add `ScopeSDK.initialize` to `Application.onCreate` before `start` if you do not call it yet; the old sequence keeps working without the restore.
 
 What each SmartDrive version changed is in the [SmartDrive release notes](https://github.com/scopetech/Mobile-Public/wiki/Android-SmartDrive-framework-%E2%80%90-Release-Notes).
 

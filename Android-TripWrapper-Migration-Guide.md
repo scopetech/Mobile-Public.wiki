@@ -1,6 +1,6 @@
 # Android TripWrapper — Migration Guide
 
-_Moving an existing app from direct `SCPSmartDriveManager` use onto the TripWrapper facade, or onto the consolidated SDK's `ScopeSDK`, which offers the same calls. Last updated: 12 Oct 2026 for SmartDrive 1.6.9 / Consolidated SDK 1.1.9._
+_Moving an existing app from direct `SCPSmartDriveManager` use onto the TripWrapper facade, or onto the consolidated SDK's `ScopeSDK`, which offers the same calls. Last updated: 10 Dec 2026 for SmartDrive 1.6.29 / Consolidated SDK 1.1.10._
 
 ## Table of Contents
 
@@ -36,14 +36,14 @@ The demo app's integration helper went from 492 lines to 150 in this migration, 
 Either the consolidated SDK, which adds PortalAPI, BLE and Wellness at matching versions:
 
 ```groovy
-implementation 'com.scopetechnology:sdk:1.1.9'
+implementation 'com.scopetechnology:sdk:1.1.10'
 ```
 
 or SmartDrive alone, if you ship your own Portal and BLE integrations:
 
 ```groovy
-implementation 'com.scopetechnology:smartdrive:1.6.9'
-implementation 'com.scopetechnology:shared-classes:1.1.7'
+implementation 'com.scopetechnology:smartdrive:1.6.29'
+implementation 'com.scopetechnology:shared-classes:1.1.8'
 ```
 
 Both require `compileSdk 36` or later since these versions; the artifacts' AAR metadata says so, and a lower `compileSdk` fails the build at `checkAarMetadata`.

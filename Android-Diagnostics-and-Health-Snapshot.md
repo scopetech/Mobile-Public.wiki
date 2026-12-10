@@ -82,7 +82,7 @@ An empty list means everything is wired. Permissions are reported separately, in
   missing: none
   location services: on, GPS provider: on
 [SDK]
-  SmartDrive: 1.6.9
+  SmartDrive: 1.6.29
   initialized: true, authorized: true, armed: true, recording: true
   mode: SMART, realtime sending: false, auto-send: true, beacons: false, distraction-only: false
   current trip: id 42
